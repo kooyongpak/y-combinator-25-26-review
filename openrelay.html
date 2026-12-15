@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenRelay 쉽게 이해하기</title>
+<meta name="claude:search" content="YC S26 기업 OpenRelay(구 VectorLay)를 쉽게 풀어 쓴 한국어 설명 페이지. 고객 앱이 OpenAI·Anthropic 호환 API로 요청을 보내면 OpenRelay 게이트웨이와 라우터가 지연·비용·상태·여유 용량을 보고 22개 거점의 NVIDIA GPU, Google TPU, AWS Trainium, AMD 가속기 중 한 곳으로 보내 오픈 모델을 실행하는 추론 전송 네트워크 구조를 한 장의 그림으로 보여 준다. CDN 비유, Together AI·OpenRouter와의 차이, VectorLay에서의 전환, 사업 현황과 리스크도 설명한다. 남색 바탕의 해설서.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;800&family=Red+Hat+Text:wght@400;600&family=Noto+Sans+KR:wght@400;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b1433;--bg2:#111d45;--ink:#eef1fb;--mute:#a9b3d6;--line:#2a3874;--blue:#3b4fd8;--teal:#4fc1c6;--yel:#f7e463;--red:#e8452c}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{word-break:keep-all;margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "Red Hat Text","Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.doc{max-width:880px;margin:0 auto}
+h1,h2,h3{font-family:"Red Hat Display","Noto Sans KR",sans-serif;line-height:1.15}
+h1{font-size:clamp(32px,5vw,50px);font-weight:800;line-height:1.05;margin:0 0 12px}
+.lede{font-size:clamp(17px,1.8vw,20px);color:var(--mute);max-width:66ch;margin:0 0 22px}
+.lede b{color:var(--ink)}
+h2{font-size:clamp(24px,3vw,32px);font-weight:800;margin:0 0 14px}
+h3{font-size:19px;font-weight:800;margin:28px 0 6px;color:var(--yel)}
+section+section{border-top:1px solid var(--line)}
+p{margin:0 0 12px}
+a{color:var(--teal)}
+figure{margin:8px 0 0}
+svg.map{min-width:720px;width:100%;height:auto;display:block;color:var(--ink);font-family:"Noto Sans KR","Red Hat Text",sans-serif}
+figcaption{color:var(--mute);font-size:14.5px;margin-top:12px;max-width:80ch}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:22px}
+.roles div{background:var(--bg2);border-radius:8px;padding:16px}
+.roles b{display:block;font:800 18px "Red Hat Display","Noto Sans KR",sans-serif;margin-bottom:4px}
+.roles span{color:var(--mute);font-size:15px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg2);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;max-width:1240px;margin:0 auto;padding:8px max(5vw,16px)}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px 14px;border-radius:999px;font-size:15px}
+nav a:hover,nav a:focus-visible{background:var(--line);outline:2px solid var(--teal);outline-offset:-2px}
+@media(max-width:900px){nav{position:static}}
+.scroll{overflow-x:auto}
+ol.steps{list-style:none;padding:0;margin:16px 0;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+ol.steps li::before{content:counter(s);width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font:800 16px "Red Hat Display",sans-serif}
+ol.steps b{display:block}
+ol.steps span{color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.5}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--bg2);font-weight:600}
+.tw{border:1px solid var(--line);border-radius:8px;margin:14px 0}
+.ep{display:grid;gap:10px;margin:16px 0}
+.ep div{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:12px;background:var(--bg2);border-radius:8px;padding:12px 14px}
+.ep i{font-style:normal;font-weight:600;color:var(--teal)}
+.ep .r i{color:var(--yel)}
+.score{display:grid;gap:6px;margin:10px 0 4px}
+.score div{display:grid;grid-template-columns:minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:15px}
+.score em{font-style:normal;text-align:right;font-weight:600}
+.ok{color:var(--teal)}.no{color:var(--red)}
+.note{font-size:14px;color:var(--mute)}
+.tag{font-size:13px;color:var(--mute);white-space:nowrap}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:14px 0}
+.cmp div{border:1px solid var(--line);border-radius:8px;padding:14px}
+.cmp b{display:block;margin-bottom:4px}
+.cmp span{color:var(--mute);font-size:15px}
+footer{color:var(--mute);font-size:14px}
+footer a{color:var(--teal)}
+@media(max-width:600px){table{font-size:13.5px}.ep div{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>OpenRelay 쉽게 이해하기</h1>
+<p class="lede">OpenRelay(YC S26, 구 VectorLay)는 <b>AI 모델 실행(추론) 요청을 여러 회사의 칩과 여러 지역의 데이터센터로 나눠 보내는 "추론 배달망"</b>입니다. 고객은 API 주소 한 줄만 바꾸면 됩니다. 그러면 OpenRelay가 요청마다 <b>NVIDIA GPU, Google TPU, AWS Trainium, AMD 중 지금 가장 빠르고 싸고 여유 있는 곳</b>을 골라 보냅니다. 웹 콘텐츠를 가까운 서버로 보내 주는 CDN의 AI 추론판입니다.</p>
+<figure>
+<div class="scroll">
+<svg class="map" viewBox="0 0 1000 590" role="img" aria-label="고객 앱이 OpenAI나 Anthropic 호환 API로 추론 요청을 보내면 OpenRelay 게이트웨이가 받고, 라우터가 지연, 비용, 상태, 여유 용량을 보고 22개 거점 중 한 곳을 고른다. 거점에는 NVIDIA GPU, Google TPU, AWS Trainium, AMD 가속기가 있고 그 위에서 오픈 모델이 실행된다. 상태 감시와 상시 벤치마크가 라우터에 정보를 주고, 응답은 같은 길로 고객에게 돌아간다">
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+<marker id="ay" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f7e463"/></marker>
+</defs>
+<g font-size="13" fill="currentColor">
+<text x="105" y="40" text-anchor="middle" font-size="15" font-weight="800">고객</text>
+<rect x="20" y="60" width="170" height="120" rx="8" fill="#111d45" stroke="currentColor" stroke-opacity=".35"/>
+<text x="105" y="92" text-anchor="middle" font-size="15" font-weight="800">AI 서비스</text>
+<text x="105" y="116" text-anchor="middle" fill="#a9b3d6">챗봇 · 에이전트</text>
+<text x="105" y="136" text-anchor="middle" fill="#a9b3d6">문서 요약 · 검색</text>
+<text x="105" y="160" text-anchor="middle" fill="#a9b3d6" font-size="12">초당 수많은 요청</text>
+<rect x="20" y="200" width="170" height="96" rx="8" fill="#0b1433" stroke="#4fc1c6"/>
+<text x="105" y="228" text-anchor="middle" font-weight="800">기존 SDK 그대로</text>
+<text x="105" y="250" text-anchor="middle" fill="#a9b3d6" font-size="12">OpenAI · Anthropic SDK</text>
+<text x="105" y="270" text-anchor="middle" fill="#a9b3d6" font-size="12">base_url 한 줄만 변경</text>
+<line x1="105" y1="180" x2="105" y2="198" stroke="currentColor" marker-end="url(#ar)"/>
+
+<rect x="230" y="20" width="330" height="550" rx="12" fill="none" stroke="#4fc1c6" stroke-width="2"/>
+<text x="395" y="45" text-anchor="middle" font-size="16" font-weight="800" fill="#4fc1c6">OpenRelay</text>
+<rect x="250" y="60" width="290" height="80" rx="8" fill="#111d45" stroke="currentColor" stroke-opacity=".35"/>
+<text x="395" y="90" text-anchor="middle" font-size="15" font-weight="800">게이트웨이 (인터페이스)</text>
+<text x="395" y="112" text-anchor="middle" fill="#a9b3d6">OpenAI 호환 · Anthropic 호환 API</text>
+<text x="395" y="130" text-anchor="middle" fill="#a9b3d6" font-size="12">즉시 · 비동기 · 배치 · 전용 엔드포인트</text>
+<rect x="250" y="180" width="290" height="120" rx="8" fill="#3b4fd8"/>
+<text x="395" y="212" text-anchor="middle" font-size="16" font-weight="800" fill="#ffffff">라우터</text>
+<text x="395" y="238" text-anchor="middle" fill="#dfe4ff">요청마다 거점 선택</text>
+<text x="395" y="260" text-anchor="middle" fill="#dfe4ff">가까움(지연) · 비용 · 상태 · 여유 용량</text>
+<text x="395" y="282" text-anchor="middle" fill="#dfe4ff" font-size="12">문제 있는 거점은 자동으로 빼기</text>
+<line x1="395" y1="140" x2="395" y2="178" stroke="#f7e463" stroke-width="2" marker-end="url(#ay)"/>
+<rect x="250" y="340" width="138" height="90" rx="8" fill="#111d45" stroke="currentColor" stroke-opacity=".35"/>
+<text x="319" y="372" text-anchor="middle" font-weight="800">상태 감시</text>
+<text x="319" y="394" text-anchor="middle" fill="#a9b3d6" font-size="12">거점별 응답 속도</text>
+<text x="319" y="412" text-anchor="middle" fill="#a9b3d6" font-size="12">고장 · 혼잡</text>
+<rect x="402" y="340" width="138" height="90" rx="8" fill="#111d45" stroke="currentColor" stroke-opacity=".35"/>
+<text x="471" y="372" text-anchor="middle" font-weight="800">상시 벤치마크</text>
+<text x="471" y="394" text-anchor="middle" fill="#a9b3d6" font-size="12">칩마다 모델 성능·</text>
+<text x="471" y="412" text-anchor="middle" fill="#a9b3d6" font-size="12">결과 품질 비교</text>
+<line x1="319" y1="340" x2="319" y2="302" stroke="currentColor" marker-end="url(#ar)"/>
+<line x1="471" y1="340" x2="471" y2="302" stroke="currentColor" marker-end="url(#ar)"/>
+<rect x="250" y="460" width="290" height="90" rx="8" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-dasharray="5 4"/>
+<text x="395" y="490" text-anchor="middle" font-weight="800">GPU 가상머신 대여</text>
+<text x="395" y="512" text-anchor="middle" fill="#a9b3d6" font-size="12">시간 단위 과금 · 약정 없음</text>
+<text x="395" y="530" text-anchor="middle" fill="#a9b3d6" font-size="12">(직접 모델을 올리고 싶은 고객용)</text>
+
+<line x1="190" y1="248" x2="248" y2="105" stroke="#f7e463" stroke-width="2" marker-end="url(#ay)"/><text x="206" y="160" text-anchor="middle" font-size="12" fill="#f7e463">요청</text>
+
+<text x="780" y="40" text-anchor="middle" font-size="15" font-weight="800">거점 22곳 · 4개 대륙</text>
+<rect x="600" y="60" width="380" height="500" rx="12" fill="none" stroke="currentColor" stroke-opacity=".5"/>
+<rect x="620" y="78" width="165" height="110" rx="8" fill="#111d45" stroke="currentColor" stroke-opacity=".35"/>
+<text x="702" y="106" text-anchor="middle" font-weight="800">NVIDIA GPU</text>
+<text x="702" y="128" text-anchor="middle" fill="#a9b3d6" font-size="12">H100 등</text>
+<rect x="635" y="142" width="135" height="32" rx="6" fill="#f7e463"/><text x="702" y="163" text-anchor="middle" fill="#0b1433" font-size="12" font-weight="800">LLM 실행</text>
+<rect x="795" y="78" width="165" height="110" rx="8" fill="#111d45" stroke="currentColor" stroke-opacity=".35"/>
+<text x="877" y="106" text-anchor="middle" font-weight="800">Google TPU</text>
+<text x="877" y="128" text-anchor="middle" fill="#a9b3d6" font-size="12">구글 전용 칩</text>
+<rect x="810" y="142" width="135" height="32" rx="6" fill="#f7e463"/><text x="877" y="163" text-anchor="middle" fill="#0b1433" font-size="12" font-weight="800">LLM 실행</text>
+<rect x="620" y="200" width="165" height="110" rx="8" fill="#111d45" stroke="currentColor" stroke-opacity=".35"/>
+<text x="702" y="228" text-anchor="middle" font-weight="800">AWS Trainium</text>
+<text x="702" y="250" text-anchor="middle" fill="#a9b3d6" font-size="12">아마존 전용 칩</text>
+<rect x="635" y="264" width="135" height="32" rx="6" fill="#f7e463"/><text x="702" y="285" text-anchor="middle" fill="#0b1433" font-size="12" font-weight="800">LLM 실행</text>
+<rect x="795" y="200" width="165" height="110" rx="8" fill="#111d45" stroke="currentColor" stroke-opacity=".35"/>
+<text x="877" y="228" text-anchor="middle" font-weight="800">AMD GPU</text>
+<text x="877" y="250" text-anchor="middle" fill="#a9b3d6" font-size="12">MI 시리즈 등</text>
+<rect x="810" y="264" width="135" height="32" rx="6" fill="#f7e463"/><text x="877" y="285" text-anchor="middle" fill="#0b1433" font-size="12" font-weight="800">LLM 실행</text>
+<rect x="620" y="330" width="340" height="100" rx="8" fill="#0b1433" stroke="currentColor" stroke-opacity=".35"/>
+<text x="790" y="360" text-anchor="middle" font-weight="800">실행되는 모델 (LLM)</text>
+<text x="790" y="384" text-anchor="middle" fill="#a9b3d6">공개 가중치 모델 (예: gpt-oss-120b)</text>
+<text x="790" y="406" text-anchor="middle" fill="#a9b3d6" font-size="12">같은 모델을 여러 칩에 올려 두고 골라 씀</text>
+<rect x="620" y="450" width="340" height="90" rx="8" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="5 4"/>
+<text x="790" y="480" text-anchor="middle" font-weight="800">여러 클라우드 · 데이터센터 운영사</text>
+<text x="790" y="504" text-anchor="middle" fill="#a9b3d6" font-size="12">남는 용량을 모아 하나의 망으로</text>
+<text x="790" y="522" text-anchor="middle" fill="#a9b3d6" font-size="12">(어느 운영사인지는 비공개)</text>
+
+<line x1="540" y1="230" x2="618" y2="140" stroke="#f7e463" stroke-width="2" marker-end="url(#ay)"/>
+<line x1="540" y1="240" x2="618" y2="250" stroke="currentColor" stroke-dasharray="4 4" marker-end="url(#ar)"/>
+
+<line x1="618" y1="300" x2="540" y2="290" stroke="currentColor" marker-end="url(#ar)"/><text x="578" y="314" text-anchor="middle" font-size="12">응답</text>
+<polyline points="250,290 210,290 210,290 190,290" fill="none" stroke="currentColor" marker-end="url(#ar)"/><text x="214" y="310" text-anchor="middle" font-size="12">응답</text>
+</g>
+</svg>
+</div>
+<figcaption>전체 그림. 고객 서비스는 쓰던 OpenAI·Anthropic SDK에서 <b>API 주소만 바꿔</b> 요청을 보냅니다. OpenRelay의 <b>게이트웨이</b>가 받은 요청을 <b>라우터</b>가 지연·비용·상태·여유 용량을 보고 22개 거점 중 한 곳으로 보냅니다. 거점에는 NVIDIA·Google TPU·AWS Trainium·AMD 칩이 있고, 그 위에서 같은 <b>LLM</b>이 돌아갑니다. 상태 감시와 상시 벤치마크가 라우터의 판단 재료가 되고, 응답은 같은 길로 돌아옵니다. 노란 선이 요청 경로입니다.</figcaption>
+</figure>
+<div class="roles">
+<div><b>고객이 하는 일</b><span>API 주소와 모델 이름만 바꿉니다. 어떤 칩, 어떤 데이터센터에서 돌았는지 신경 쓰지 않아도 됩니다.</span></div>
+<div><b>OpenRelay가 하는 일</b><span>요청마다 가장 알맞은 칩과 거점을 고르고, 고장 난 곳은 빼고, 칩마다 결과가 같은지 계속 확인합니다.</span></div>
+<div><b>얻는 것</b><span>비용 10~20% 절감(회사 주장), 특정 칩·특정 클라우드에 묶이지 않음, 한 곳이 멈춰도 서비스 유지.</span></div>
+</div>
+</div></header>
+
+<nav aria-label="섹션"><div class="scroll">
+<a href="#why">왜 필요한가</a><a href="#cdn">CDN 비유</a><a href="#cmp">기존 방식과 차이</a><a href="#tech">기술 구조</a><a href="#vl">VectorLay에서의 전환</a><a href="#flow">요청 예시</a><a href="#biz">사업·리스크</a>
+</div></nav>
+
+<section id="why" class="band"><div class="doc">
+<h2>왜 필요한가: 추론 비용은 커지고, 칩은 한 회사에 묶여 있다</h2>
+<p>AI 모델에는 두 단계가 있습니다. 모델을 만드는 <b>학습</b>과, 만든 모델에 질문을 넣어 답을 받는 <b>추론</b>입니다. 서비스가 커질수록 돈은 추론에서 더 많이 나갑니다. 챗봇 답변 하나, 에이전트 행동 하나가 모두 추론입니다.</p>
+<ul>
+<li><b>NVIDIA 쏠림:</b> 대부분의 추론 서비스가 NVIDIA GPU에서만 돌아갑니다. GPU가 부족하면 비싸지고, 구하기도 어렵습니다.</li>
+<li><b>놀고 있는 다른 칩:</b> Google TPU, AWS Trainium, AMD GPU는 성능 대비 가격이 좋을 때가 많지만, 칩마다 소프트웨어가 달라 옮겨 쓰기 번거롭습니다.</li>
+<li><b>업체 종속:</b> 한 추론 업체만 쓰면 그 회사의 가격, 장애, 용량에 그대로 묶입니다.</li>
+</ul>
+<p>OpenRelay는 <b>여러 칩과 여러 데이터센터의 남는 용량을 하나의 망으로 묶고</b>, 요청마다 가장 좋은 곳으로 보내는 방식으로 이 문제를 풉니다.</p>
+</div></section>
+
+<section id="cdn" class="band"><div class="doc">
+<h2>CDN 비유로 이해하기</h2>
+<p>넷플릭스 영상을 볼 때, 영상은 미국 본사 서버가 아니라 <b>한국 근처의 가까운 서버</b>에서 옵니다. 이 서버망을 CDN(콘텐츠 전송 네트워크)이라고 합니다. 한 서버가 고장 나면 자동으로 다른 서버가 대신합니다.</p>
+<p>OpenRelay는 스스로를 <b>IDN(추론 전송 네트워크, Inference Delivery Network)</b>이라고 부릅니다.</p>
+<div class="tw scroll"><table>
+<thead><tr><th>구분</th><th>CDN</th><th>OpenRelay (IDN)</th></tr></thead>
+<tbody>
+<tr><td>보내는 것</td><td>영상·이미지 파일</td><td>AI 추론 요청과 답변</td></tr>
+<tr><td>고르는 기준</td><td>가까움, 서버 상태</td><td>가까움, 비용, 상태, 여유 용량, 칩 종류</td></tr>
+<tr><td>서버 종류</td><td>대부분 같은 종류</td><td>NVIDIA·TPU·Trainium·AMD처럼 서로 다른 칩</td></tr>
+<tr><td>어려운 점</td><td>캐시 갱신</td><td>칩이 달라도 <b>같은 답</b>이 나오게 하는 것</td></tr>
+</tbody></table></div>
+<p>마지막 줄이 핵심입니다. 영상 파일은 어느 서버에서 보내도 똑같지만, AI 모델은 칩마다 계산 방식이 조금씩 달라 <b>속도와 결과 품질이 달라질 수 있습니다</b>. 그래서 OpenRelay는 칩마다 계속 성능을 재고 비교합니다.</p>
+</div></section>
+
+<section id="cmp" class="band"><div class="doc">
+<h2>기존 방식과 무엇이 다른가</h2>
+<div class="tw scroll"><table>
+<thead><tr><th>방식</th><th>예</th><th>나누는 단위</th><th>한계</th></tr></thead>
+<tbody>
+<tr><td>추론 전문 클라우드</td><td>Together AI, Fireworks, Baseten</td><td>자사 장비 안에서</td><td>주로 NVIDIA, 그 회사의 용량과 가격에 묶임</td></tr>
+<tr><td>모델 API 중개</td><td>OpenRouter</td><td><b>모델·API 회사</b> 사이</td><td>각 회사 API를 고를 뿐, 그 아래 하드웨어는 고르지 않음</td></tr>
+<tr><td>빅테크 클라우드</td><td>AWS Bedrock, Google Vertex</td><td>자사 데이터센터 안에서</td><td>자사 칩·자사 클라우드 중심</td></tr>
+<tr><td>칩 하나 최적화</td><td>Wafer, Luminal (2025 YC)</td><td>한 칩의 성능을 끌어올림</td><td>여러 칩 사이를 나누지는 않음</td></tr>
+<tr><td>직접 운영</td><td>GPU를 빌려 vLLM 등으로 운영</td><td>내 서버</td><td>운영 인력, 장애 대응, 용량 확보를 직접</td></tr>
+<tr><td><b>OpenRelay</b></td><td>추론 전송 네트워크</td><td><b>칩 종류 · 거점 · 운영사</b> 사이</td><td>칩마다 품질 차이 관리가 과제</td></tr>
+</tbody></table></div>
+<p class="note">비교는 공개 자료를 바탕으로 한 정리입니다 <span class="tag">분석</span>. OpenRouter는 "어느 회사 모델을 쓸까"를 고르고, OpenRelay는 "같은 모델을 어느 칩에서 돌릴까"를 고른다고 이해하면 쉽습니다.</p>
+</div></section>
+
+<section id="tech" class="band"><div class="doc">
+<h2>기술 구조를 하나씩</h2>
+<h3>1. 호환 API: 주소 한 줄만 바꾸기</h3>
+<p>OpenAI 호환 Chat Completions, Anthropic 호환 Messages, Embeddings API를 제공합니다. 고객은 쓰던 SDK에서 <code>base_url</code>을 <code>https://inference.openrelay.inc/v1</code>로 바꾸고, 모델 이름을 <code>openrelay/gpt-oss-120b</code>처럼 적으면 됩니다. 코드를 새로 짤 필요가 거의 없어 도입 장벽이 낮습니다. <span class="tag">회사 문서</span></p>
+<h3>2. 라우터: 요청마다 갈 곳을 고른다</h3>
+<p>각 요청을 <b>가깝고, 건강하고, 지금 여유가 있는</b> 거점으로 보냅니다. 상태가 나빠진 거점은 자동으로 순번에서 뺍니다. 비용도 기준에 들어가서, 같은 품질이면 더 싼 칩으로 보냅니다. <span class="tag">회사 문서</span></p>
+<h3>3. 상시 벤치마크: 칩이 달라도 같은 품질로</h3>
+<p>같은 모델이라도 칩마다 속도와 수치 계산이 조금씩 다릅니다. OpenRelay는 칩별로 성능과 결과를 <b>계속 측정</b>하고, 그 결과를 라우팅에 반영한다고 밝혔습니다. 품질이 떨어지는 조합은 덜 쓰거나 뺍니다. 다만 측정 방법과 기준은 공개되지 않았습니다. <span class="tag">회사 주장</span></p>
+<h3>4. 여러 운영사의 용량을 하나로</h3>
+<p>4개 대륙 22개 거점, 8가지 하드웨어 구성을 묶었다고 밝혔습니다. 직접 데이터센터를 짓기보다 여러 클라우드와 운영사의 <b>남는 용량</b>을 모은 구조로 보입니다 <span class="tag">추론</span>. 이 덕분에 초기 투자 없이 빠르게 규모를 키울 수 있었습니다.</p>
+<h3>5. 네 가지 과금 방식</h3>
+<ul>
+<li><b>즉시(Sync):</b> 일반적인 실시간 응답. 토큰당 과금.</li>
+<li><b>비동기(Async):</b> 조금 늦어도 되는 작업. 여유 있는 거점을 골라 더 싸게.</li>
+<li><b>배치(Batch):</b> 대량 작업을 한꺼번에. 가장 싼 시간과 장소로.</li>
+<li><b>전용 엔드포인트:</b> 월 정액으로 용량을 예약.</li>
+</ul>
+<p>그 밖에 시간 단위로 빌리는 <b>GPU 가상머신</b>도 약정 없이 제공합니다. <span class="tag">회사 문서</span></p>
+</div></section>
+
+<section id="vl" class="band"><div class="doc">
+<h2>VectorLay에서 OpenRelay로</h2>
+<p>이전 이름 VectorLay 시절에는 <b>RTX 4090·3090 같은 소비자용 GPU</b>를 모아 추론용 망을 만드는 회사였습니다. 그때 쓰던 기술이 지금의 기반이 됐습니다.</p>
+<div class="cmp">
+<div><b>VectorLay (이전)</b><span>흩어진 소비자용 GPU를 WireGuard 암호화 가상망으로 연결. Kata Containers와 GPU 직접 할당(VFIO)으로 고객끼리 격리. 복제본을 여러 기계에 나눠 한 대가 죽어도 서비스 유지. 시간당 $0.19부터.</span></div>
+<div><b>OpenRelay (현재)</b><span>대상을 데이터센터급 칩(NVIDIA·TPU·Trainium·AMD)과 22개 거점으로 넓힘. "흩어진 하드웨어를 하나의 망으로 묶고 고장에 강하게 돌린다"는 핵심 기술은 그대로.</span></div>
+</div>
+<p class="note">VectorLay 내용은 회사 자체 페이지 기준입니다 <span class="tag">회사 페이지</span>. 소비자 GPU 시장에서 기업 추론 시장으로 옮긴 것이 매출 급성장의 배경으로 보입니다 <span class="tag">추론</span>.</p>
+</div></section>
+
+<section id="flow" class="band"><div class="doc">
+<h2>요청 하나는 이렇게 흘러간다</h2>
+<p>아래는 이해를 돕기 위한 <b>가상의 예시</b>입니다.</p>
+<div class="ep">
+<div><i>요청</i><span>한국의 고객 상담 챗봇이 오픈 모델로 답변 생성을 요청. 코드에서는 API 주소만 OpenRelay로 바꿔 둔 상태.</span></div>
+<div><i>판단</i><span>라우터가 확인: 도쿄 NVIDIA 거점은 지금 혼잡, 싱가포르 TPU 거점은 여유 있고 이 모델의 최근 벤치마크도 양호.</span></div>
+<div><i>실행</i><span>싱가포르 TPU에서 답변 생성 → 같은 길로 챗봇에 응답.</span></div>
+<div><i>장애</i><span>30분 뒤 싱가포르 거점이 느려짐 → 상태 감시가 감지해 순번에서 빼고, 다음 요청부터 다른 거점으로. 챗봇 쪽은 아무것도 바꾸지 않음.</span></div>
+<div class="r"><i>야간</i><span>하루치 상담 기록 요약은 배치로 걸어 둠 → 가장 싼 시간대·거점의 남는 용량으로 처리.</span></div>
+</div>
+</div></section>
+
+<section id="biz" class="band"><div class="doc">
+<h2>사업 현황과 리스크</h2>
+<div class="tw scroll"><table>
+<thead><tr><th>항목</th><th>내용</th></tr></thead>
+<tbody>
+<tr><td>창업자</td><td>Jaden Wang (Voltage Park에서 가상화와 고성능 컴퓨팅 구축), Prashant Patel (AWS Amazon Bedrock 창립 멤버)</td></tr>
+<tr><td>인원</td><td>창업자 2명 (보고서 기준)</td></tr>
+<tr><td>투자</td><td>$10M 시드 (Uncork Capital 리드, Eniac Ventures·Standard Capital 참여) <span class="tag">검증</span> · 이전에 Uncork 리드 $5.2M 시드(Moxxie 참여)가 있었고, FundedIQ는 $9M으로 표기 <span class="tag">불일치</span></td></tr>
+<tr><td>매출</td><td>2026년 6월 창업 후 5개월이 안 돼 연환산 매출 $10M 이상 <span class="tag">회사 주장 · 출처 1곳</span></td></tr>
+<tr><td>처리량</td><td>보고서에는 "월 5조 토큰 이상", 다른 보도에는 "주 1,000억 토큰"(조기 접근 시점) <span class="tag">회사 주장 · 시점별 차이</span></td></tr>
+<tr><td>규모</td><td>4개 대륙 22개 거점, NVIDIA·TPU·Trainium·AMD, 8가지 하드웨어 구성</td></tr>
+<tr><td>절감 효과</td><td>회사 사이트 10~20%, 보도 "최대 20%", 한 디렉터리는 "최대 90%" <span class="tag">회사 주장 · 불일치</span></td></tr>
+<tr><td>경쟁</td><td>Together AI, Fireworks, Baseten, OpenRouter, AWS Bedrock·Google Vertex, 직접 운영</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>품질 일관성:</b> 같은 모델이라도 칩이 바뀌면 답의 품질이나 속도가 달라질 수 있습니다. 여러 운영사·클라우드·칩에 걸쳐 서비스 수준(SLA)을 지킬 수 있느냐가 가장 큰 미해결 질문으로 지적됩니다.</li>
+<li><b>공급 의존:</b> 거점이 다른 회사의 데이터센터라면, 그 회사들이 용량을 회수하거나 직접 추론 사업을 하면 망이 줄어듭니다.</li>
+<li><b>마진 압박:</b> 중간에서 남는 용량을 모아 파는 구조라, 칩 가격이 내려가거나 큰 클라우드가 가격을 낮추면 차익이 줄어듭니다.</li>
+<li><b>오픈 모델 한정:</b> 실행하는 것은 공개 가중치 모델입니다. 고객이 Claude나 GPT 같은 비공개 최신 모델을 원하면 OpenRelay로 대체할 수 없습니다 <span class="tag">추론</span>.</li>
+<li><b>데이터 경로:</b> 요청이 어느 나라, 어느 운영사의 장비로 가는지가 매번 바뀌면 개인정보·데이터 주권 규제가 있는 고객은 쓰기 어려울 수 있습니다.</li>
+<li><b>이름 혼동:</b> GitHub의 오픈소스 "openrelay"(0xklen/openrelay)는 무관한 프로젝트입니다.</li>
+</ul>
+</div></section>
+
+<footer class="band"><div class="doc">
+<p>작성일 2026-12-15. "YC AI 기업 Top40 2025–2026" 보고서의 OpenRelay(2026 13위) 보충 자료입니다.</p>
+<p>출처: <a href="https://openrelay.inc/">OpenRelay</a> · <a href="https://openrelay.inc/blog/openrelay-raises-10m-seed">시드 투자 발표</a> · <a href="https://openrelay.inc/inference-delivery-network">IDN 설명</a> · <a href="https://openrelay.inc/about">About</a> · <a href="https://docs.openrelay.inc/docs/inference">추론 문서</a> · <a href="https://docs.openrelay.inc/docs/inference/openai-sdks">OpenAI SDK 사용법</a> · <a href="https://runtimewire.com/article/openrelay-launches-hardware-agnostic-ai-inference-network">Runtime Wire</a> · <a href="https://superpowerdaily.com/posts/openrelay-routes-ai-inference-across-gpus-tpus-and-trainium-through-one-api">Superpower Daily</a> · <a href="https://dealroom.co/news/172565-openrelay-raises-10m-seed-to-route-ai-inference-across-any-chip/">Dealroom 투자</a> · <a href="https://app.dealroom.co/news/note/openrelay-launches-from-yc-s26-with-distributed-gpu-cloud-for-ai-inference">Dealroom 출시</a> · <a href="https://www.arr.club/signal/openrelay-reached-10m-annualized-revenue-in-under-five-months-raising-10m-seed">arr.club</a> · <a href="https://www.crunchbase.com/organization/openrelay-inc">Crunchbase</a> · <a href="https://www.linkedin.com/in/jadenswang/">Jaden Wang (LinkedIn)</a> · <a href="https://apis.io/providers/openrelay/">apis.io</a> · <a href="https://www.vectorlay.com/blog/how-vectorlay-works">How VectorLay Works</a> · <a href="https://www.vectorlay.com/about">VectorLay About</a> · <a href="https://www.vectorlay.com/compare/vast-ai">VectorLay vs Vast.ai</a> · <a href="https://www.vectorlay.com/compare/lambda">VectorLay vs Lambda</a></p>
+</div></footer>
+</body>
+</html>
