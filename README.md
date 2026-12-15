@@ -12,6 +12,7 @@ Y Combinator가 2025–2026년에 투자한 AI 기업을 기업가치·투자금
 | [`tasklet.html`](tasklet.html) | Tasklet (X26) 쉽게 이해하기 — 업무를 맡아 처리하는 Claude 기반 에이전트 |
 | [`luel.html`](luel.html) | Luel (W26) 쉽게 이해하기 — 권리가 확보된 멀티모달 학습 데이터 |
 | [`ploy.html`](ploy.html) | Ploy (X26) 쉽게 이해하기 — 웹사이트·광고 마케팅 에이전트 (Ploy Ads 상세 포함) |
+| [`paradev.html`](paradev.html) | Paradev (X26, 구 Superset) 쉽게 이해하기 — 코딩 에이전트 병렬 실행 도구, Claude 기능과 비교 |
 | [`drafts/`](drafts/) | 초기 마크다운 원고 (Top30 판, 수치 검증 부록). 최신 내용은 `index.html` 기준 |
 
 HTML 파일은 각각 독립적으로 열립니다. 브라우저로 열거나 GitHub Pages로 공개할 수 있습니다. 본 보고서의 설명 페이지 링크는 이 저장소 안의 파일을 가리킵니다.
