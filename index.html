@@ -1,0 +1,2809 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YC AI 기업 Top40 2025–2026</title>
+<meta name="claude:search" content="Y Combinator가 투자한 AI 스타트업 40곳(2025년 20곳, 2026년 20곳)을 배치별로 나눠 분석한 한국어 보고서. 배치별 투자 트렌드 변화, 기업별 문제·기존 솔루션 대비 차별점·기술 구성, 투자금·기업가치·인원을 정리했다. 남색 바탕에 기업가치 막대 차트와 2025 대비 2026 구성 변화 막대가 첫 화면에 있다. VC 리서치 리포트, 스타트업 랭킹.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;800&family=Red+Hat+Text:wght@400;600&family=Noto+Sans+KR:wght@400;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b1433;--bg2:#111d45;--ink:#eef1fb;--mute:#a9b3d6;--line:#26336a;--blue:#3b4fd8;--teal:#4fc1c6;--yel:#f7e463;--red:#e8452c}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "Red Hat Text","Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Red Hat Display","Noto Sans KR",sans-serif;line-height:1.15}
+.hero h1{font-size:clamp(32px,5vw,52px);font-weight:800;line-height:1.05;margin:0 0 14px}
+.lede{font-size:clamp(17px,1.8vw,20px);color:var(--mute);max-width:62ch;margin:0 0 28px}
+.lede b{color:var(--ink)}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel h2{font-size:17px;font-weight:500;color:var(--mute);margin:0 0 14px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;align-items:center;margin:8px 0}
+.bar span:first-child{font-size:14px;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track{position:relative;height:28px}
+.fill{height:100%;border-radius:2px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;font:600 13px "Red Hat Text",sans-serif;color:#0b1433;min-width:fit-content}
+.fill.out{justify-content:flex-start}
+.tag{font-size:13px;color:var(--mute)}
+.shift{display:grid;gap:18px}
+.shift .row b{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.pair{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:8px;align-items:center;font-size:13px;color:var(--mute);margin:4px 0}
+.pair .track{height:20px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 28px;margin-top:34px;border-top:1px solid var(--line);padding-top:24px}
+.figs div{font-size:14px;color:var(--mute)}
+.figs strong{display:block;font:800 clamp(26px,3vw,34px)/1.1 "Red Hat Display",sans-serif;color:var(--ink)}
+.figs strong em{font-style:normal;color:var(--yel)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg2);border-block:1px solid var(--line)}
+nav .scroll{display:flex;gap:6px;max-width:1240px;margin:0 auto;padding:8px max(5vw,16px)}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px 14px;border-radius:999px;font-size:15px}
+nav a:hover,nav a:focus-visible{background:var(--line);outline:2px solid var(--teal);outline-offset:-2px}
+@media(max-width:900px){nav{position:static}}
+.part-head{background:var(--blue);color:#fff}
+.part-head h2{margin:0;font-size:clamp(28px,4vw,44px);font-weight:800}
+.part-head p{margin:6px 0 0;color:#dfe4ff}
+.doc{max-width:860px;margin:0 auto}
+.doc h2{font-size:clamp(24px,3vw,32px);font-weight:800;margin:56px 0 14px;padding-top:18px;border-top:2px solid var(--line)}
+.doc h3{font-size:21px;font-weight:800;margin:40px 0 8px;color:var(--yel)}
+.doc a{color:var(--teal)}
+.doc blockquote{margin:16px 0;padding:12px 18px;background:var(--bg2);border-left:4px solid var(--red);color:var(--ink)}
+.doc blockquote p{margin:0}
+.doc strong{color:#fff}
+.doc ul,.doc ol{padding-left:1.3em}
+.doc li{margin:4px 0}
+.scroll{overflow-x:auto}
+.doc .scroll{margin:16px 0;border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.5}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--bg2);font-weight:600;white-space:nowrap}
+td{min-width:6em}
+tr:last-child td{border-bottom:0}
+code{overflow-wrap:anywhere}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:600px){table{font-size:13px}.bar{grid-template-columns:6.2em minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="band hero"><div class="wrap">
+<h1>YC가 투자한 AI 기업 Top40, 2025–2026</h1>
+<p class="lede">AI 비중은 70~90%로 그대로지만, <b>무게중심은 소프트웨어 에이전트에서 에이전트 인프라·물리 세계 AI·결과물을 파는 서비스로</b> 옮겨 갔습니다. 2025 배치는 AI 연구소용 데이터·인프라에서 큰 성과(AfterQuery $3.2B)를 냈고, 2026 배치는 규모가 1.5배로 커지며 하드웨어 비중이 2.5배가 됐습니다.</p>
+<div class="grid">
+<section class="panel" aria-label="공개된 기업가치 상위">
+<h2>공개된 기업가치 상위 (US$)</h2>
+<div id="vals"></div>
+<p class="tag">청록은 2025 배치, 노랑은 2026 배치. Valkai·AfterQuery는 언론 보도, Tasklet은 회사 주장. 2026-12-12 기준.</p>
+</section>
+<section class="panel" aria-label="2025 대비 2026 배치 구성">
+<h2>배치 구성 변화, 2025 → 2026</h2>
+<div class="shift" id="shift"></div>
+<p class="tag">외부 집계 기준이라 범위가 넓습니다. 2026 수치는 S26·F26.</p>
+</section>
+</div>
+<div class="figs">
+<div><strong>~150 → <em>~230</em></strong>배치당 회사 수</div>
+<div><strong>$20M → <em>$40M</em></strong>W26 데모데이 기본 기업가치</div>
+<div><strong>주 10% → <em>14%</em></strong>배치 평균 주간 성장 (Garry Tan)</div>
+<div><strong>0곳</strong>Top40 중 한국인 창업 기업</div>
+</div>
+</div></header>
+<nav aria-label="섹션"><div class="scroll">
+<a href="#p1">2025 Top20</a>
+<a href="#p2">2026 Top20</a>
+<a href="#b-1-2025-vs-2026-투자-트렌드-비교-핵심">2025 vs 2026 비교</a>
+<a href="#b-6-part-1--part-2-통합-top30-최종-목록">Top40 통합 목록</a>
+</div></nav>
+<section id="p1">
+<div class="band part-head"><div class="wrap"><h2>Part 1 · 2025년 배치 Top20</h2><p>W25 · X25 · S25 · F25</p></div></div>
+<div class="band"><article class="doc">
+<p>작성일: 2026-12-12 · 대상 배치: W25(겨울) · X25/P25(봄) · S25(여름) ·
+F25(가을)</p>
+<blockquote>
+<p>2026년 배치 Top20과 2025→2026 투자 트렌드 비교, Top40 통합 목록은
+<strong>Part 2</strong> 파일에 있습니다.</p>
+</blockquote>
+<hr />
+<h2 id="a-0-읽는-법">0. 읽는 법</h2>
+<p><strong>순위 기준</strong></p>
+<ul>
+<li><strong>A그룹:</strong> 기업가치가 공개된 회사는 기업가치 순으로
+놓았습니다. [검증]·[2차]·[회사 주장]만 인정하고, 집계 사이트
+추정치(Dealroom 등)는 제외했습니다.</li>
+<li><strong>B그룹:</strong> 기업가치가 공개되지 않았거나 집계 사이트
+추정치뿐인 회사는 총 투자금 순으로 놓았습니다.</li>
+<li>기업가치와 투자금을 서로 비교하지 않으려고 두 그룹을 나눴습니다.
+그래서 B그룹 1위 Sygaldry(투자금 $139M)가 실제로는 A그룹 일부 회사보다
+클 수 있습니다.</li>
+</ul>
+<p><strong>출처 등급</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>표기</th>
+<th>의미</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>[검증]</td>
+<td>회사 공식 발표·공식 페이지, 또는 주요 매체 여러 곳에서 확인</td>
+</tr>
+<tr class="even">
+<td>[2차]</td>
+<td>2차 매체 한 곳의 보도</td>
+</tr>
+<tr class="odd">
+<td>[회사 주장]</td>
+<td>회사만 밝힌 지표(매출·고객 수 등)</td>
+</tr>
+<tr class="even">
+<td>[미검증]</td>
+<td>집계 사이트이거나 출처가 불분명함</td>
+</tr>
+<tr class="odd">
+<td>[추론]</td>
+<td>작성자의 해석</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>차별화 서술 순서:</strong> 기존 방식 → 한계 → 이 회사의
+접근(기술 분야·스택·하드웨어·연동 방식) → 근거</p>
+<p><strong>조사 한계:</strong> 이번 세션의 네트워크에서는
+ycombinator.com, Dealroom, Crustdata 페이지를 직접 열 수 없었습니다.
+배치 정보는 검색엔진에 색인된 YC 공식 페이지 내용으로 확인했습니다.
+인원수는 YC 프로필 기준이라 실제보다 늦게 갱신됐을 수 있습니다.</p>
+<hr />
+<h2 id="a-1-2025년-top20-요약표">1. 2025년 Top20 요약표</h2>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>기업</th>
+<th>배치</th>
+<th>분야</th>
+<th>기업가치</th>
+<th>총 투자금</th>
+<th>최근 라운드</th>
+<th>인원</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>A그룹 (기업가치 공개)</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>AfterQuery</td>
+<td>W25</td>
+<td>프런티어 AI 연구소용 학습 데이터·RL 환경</td>
+<td><strong>$3.2B</strong> [2차]</td>
+<td>$30M+ (Series B 금액 비공개)</td>
+<td>Series B, 2026-09</td>
+<td>30</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td>Valkai</td>
+<td>W25</td>
+<td>제약 개발·규제 업무 에이전트</td>
+<td><strong>~$1.5B</strong> [2차]</td>
+<td><strong>$250M+</strong> [검증]</td>
+<td>Series B(Index), 2026-12</td>
+<td>17</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>Kernel</td>
+<td>S25</td>
+<td>AI 에이전트용 클라우드 브라우저 인프라</td>
+<td><strong>$600M</strong> [검증]</td>
+<td>$82M [검증]</td>
+<td>$60M Series B(Lightspeed), 2026-12</td>
+<td>비공개</td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td>Wafer (구 Herdora)</td>
+<td>S25</td>
+<td>GPU 추론 최적화 에이전트</td>
+<td><strong>$200M+</strong> [2차] / $220M [회사 페이지]</td>
+<td>~$44M</td>
+<td>$40M Series A(Marathon·Chemistry), 2026-09</td>
+<td>비공개</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td>Spott</td>
+<td>W25</td>
+<td>헤드헌팅 회사용 AI 기반 ATS·CRM</td>
+<td><strong>$100M+</strong> [회사 주장/2차]</td>
+<td>~$24.2M</td>
+<td>$21M Series A(Balderton), 2026-09</td>
+<td>50</td>
+</tr>
+<tr class="odd">
+<td>6</td>
+<td>Casco</td>
+<td>X25</td>
+<td>자율 침투 테스트(펜테스트)</td>
+<td><strong>$100M</strong> [검증]</td>
+<td>$17M [검증]</td>
+<td>Series A(Standard Capital), 2026-07</td>
+<td>10</td>
+</tr>
+<tr class="even">
+<td><strong>B그룹 (총 투자금 순)</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Sygaldry Technologies</td>
+<td>X25</td>
+<td>양자 가속 AI 서버(하드웨어)</td>
+<td>비공개</td>
+<td><strong>$139M</strong> [검증]</td>
+<td>$105M Series A(Breakthrough Energy), 2026-03</td>
+<td>비공개</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Harper</td>
+<td>W25</td>
+<td>AI 기반 기업보험 중개사</td>
+<td>비공개</td>
+<td><strong>$46.8M</strong> [검증]</td>
+<td>Seed+A(Emergence), 2026-02</td>
+<td>25</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Halluminate</td>
+<td>S25</td>
+<td>금융 업무 RL 환경·벤치마크</td>
+<td>$180M [미검증]</td>
+<td><strong>$38.5M</strong> [검증]</td>
+<td>$30M Series A(Oak HC/FT), 2026-10</td>
+<td><strong>9</strong> [검증]</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Mastra</td>
+<td>W25</td>
+<td>TypeScript 에이전트 프레임워크(오픈소스)</td>
+<td>~$88M [미검증]</td>
+<td><strong>$35M</strong> [검증]</td>
+<td>$22M Series A(Spark), 2026-04</td>
+<td>30</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>Solidroad</td>
+<td>W25</td>
+<td>고객지원 품질관리(QA)·상담원 교육</td>
+<td>비공개</td>
+<td>~$31.5M [2차]</td>
+<td>$25M Series A(Hedosophia), 2026-04</td>
+<td>비공개</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>Luminal</td>
+<td>S25</td>
+<td>탐색 기반 ML 컴파일러·추론 클라우드</td>
+<td>비공개</td>
+<td>~$30.3M [2차]</td>
+<td>$25M Series A(Standard Capital), 2026-11</td>
+<td>비공개</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>F2</td>
+<td>S25</td>
+<td>사모 크레딧 심사 자동화</td>
+<td>$56M [미검증]</td>
+<td><strong>$24M</strong> [검증]</td>
+<td>$14M Seed(HighlandX), 2026-06</td>
+<td>15</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>HUD</td>
+<td>W25</td>
+<td>컴퓨터 사용 에이전트용 평가·RL 환경</td>
+<td>비공개</td>
+<td>~$21M [미검증] ($16M A [검증])</td>
+<td>$16M Series A(Standard Capital), 2026-06</td>
+<td>~15</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td>Weave</td>
+<td>W25</td>
+<td>엔지니어링 생산성·AI 코딩 ROI 측정</td>
+<td>비공개</td>
+<td>~$17.7M [2차]</td>
+<td>$13.5M Series A(Standard Capital), 2026-07</td>
+<td>~20</td>
+</tr>
+<tr class="even">
+<td>16</td>
+<td>Browser Use</td>
+<td>W25</td>
+<td>오픈소스 브라우저 에이전트 라이브러리</td>
+<td>비공개</td>
+<td>$17M [검증]</td>
+<td>$17M Seed(Felicis), 2025-03</td>
+<td>16–24 [미검증]</td>
+</tr>
+<tr class="odd">
+<td>17</td>
+<td>Multifactor</td>
+<td>F25</td>
+<td>AI 에이전트와 계정을 안전하게 공유하는 접근 제어</td>
+<td>비공개</td>
+<td>~$15.5M [검증]</td>
+<td>$15M Seed(Nexus), 2025-12</td>
+<td>비공개</td>
+</tr>
+<tr class="even">
+<td>18</td>
+<td>Dedalus Labs</td>
+<td>S25</td>
+<td>모델 무관 에이전트 SDK·MCP 호스팅</td>
+<td>비공개</td>
+<td>~$11.5M [검증]</td>
+<td>$11M Seed(Kindred·Saga), 2025-10</td>
+<td>22 [미검증]</td>
+</tr>
+<tr class="odd">
+<td>19</td>
+<td>Vulcan Technologies</td>
+<td>S25</td>
+<td>정부용 규제 검토 AI</td>
+<td>비공개</td>
+<td>~$11.4M [검증]</td>
+<td>$10.9M Seed(General Catalyst), 2025-10</td>
+<td>비공개</td>
+</tr>
+<tr class="even">
+<td>20</td>
+<td>Vybe</td>
+<td>X25</td>
+<td>사내 업무용 앱을 AI로 생성</td>
+<td>비공개</td>
+<td>~$10.5M [검증]</td>
+<td>$10M Seed(First Round), 2025-12</td>
+<td>8–10</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>순위 밖 주목 기업</strong></p>
+<ul>
+<li><strong>Veritus (S25):</strong> 대출 추심 음성 에이전트. $10.1M Seed
+[2차]</li>
+<li><strong>Throxy (X25):</strong> 성과 보수형 아웃바운드 영업. $6.2M
+[검증]</li>
+<li><strong>Unsiloed AI (F25):</strong> 문서 파싱. $7.5M [2차]</li>
+<li><strong>Aside (F25):</strong> AI 브라우저. 연환산 매출 $4M [회사
+주장]</li>
+<li><strong>AgentMail (S25)</strong>, <strong>Channel3 (S25)</strong>:
+각 $6M</li>
+<li><strong>Icarus (F25):</strong> 성층권 자율 드론. 투자금 $25M이지만
+AI 비중이 불분명해 제외</li>
+<li><strong>Pickle (W25):</strong> 한국인 창업. 아래 6장 참고</li>
+</ul>
+<p><strong>지난 보고서 대비 바뀐 점</strong></p>
+<ul>
+<li>Sygaldry는 지난 보고서에서 "양자 하드웨어라 AI 소프트웨어가 아님"을
+이유로 뺐습니다. 이번에는 제품이 <em>AI 데이터센터용 서버</em>라는 점을
+반영해 넣었습니다.</li>
+<li>Luminal은 배치 정보가 엇갈렸지만, 복수 매체가 S25로 보도해
+포함했습니다. 단, YC 페이지에서는 확인하지 못했습니다.</li>
+<li>Pocket은 W26 배치로 확인돼 Part 2로 옮겼습니다.</li>
+<li>Lucis($20M Series A)는 X25 배치입니다. AI 관련성과 세부 정보를
+확인하지 못해 이번 순위에서는 뺐습니다.</li>
+</ul>
+<hr />
+<h2 id="a-2-2025년-배치-투자-트렌드-요약">2. 2025년 배치 투자 트렌드
+(요약)</h2>
+<ol type="1">
+<li><strong>AI 연구소에 학습 데이터를 파는 회사가 가장 큰 성과를
+냈습니다.</strong>
+<ul>
+<li>AfterQuery는 설립 약 18개월 만에 기업가치 $3.2B로, YC 역사상 가장
+빨리 유니콘이 됐다는 보도가 있습니다.</li>
+<li>HUD와 Halluminate도 같은 영역입니다. 기존 라벨링 회사(Scale AI,
+Surge, Mercor)가 <em>사람 작업 시간을 파는</em> 방식이라면, 이들은
+<em>연구 설계된 환경과 채점기를 제품으로</em> 팝니다.</li>
+</ul></li>
+<li><strong>소프트웨어를 파는 대신 서비스를 직접 수행하는 수직형
+에이전트가 늘었습니다.</strong>
+<ul>
+<li>Harper는 직접 보험 중개사가 됐고, Throxy는 미팅이 잡힐 때만 돈을
+받습니다. Veritus는 부실채권을 직접 사서 추심합니다. Valkai는 제약 규제
+문서 업무를, Casco는 펜테스트를 대신 수행합니다.</li>
+<li>좌석당 SaaS 요금 대신 <em>일의 결과</em>에 값을 매기는
+모델입니다.</li>
+</ul></li>
+<li><strong>에이전트가 웹과 SaaS에 접근하게 해 주는 인프라 회사가
+많았습니다.</strong> 브라우저(Kernel, Browser Use),
+인증·권한(Multifactor, Dedalus), 이메일(AgentMail), 상품
+데이터(Channel3), MCP(Dedalus, Manufact), 문서 파싱(Unsiloed)이 여기에
+속합니다. 이 묶음에서 기업가치가 가장 높은 곳은
+Kernel($600M)입니다.</li>
+<li><strong>추론 비용을 낮추고 Nvidia 대안을 찾는 회사도
+나왔습니다.</strong> Wafer와 Luminal은 2026년에 Series A로 합계 $65M을
+모았습니다. 둘 다 AMD 등 다른 칩에서도 효율적으로 돌아가게 하는 것이
+핵심입니다.</li>
+<li><strong>Series A까지 간 회사는 여전히 드뭅니다.</strong>
+<ul>
+<li>S25(약 160개사)에서 15개월 안에 Series A를 받은 AI 회사는 약
+4곳으로, 2~3% 수준입니다.</li>
+<li>F25에서는 아직 확인된 Series A가 없습니다.</li>
+<li>Standard Capital이 W25/X25 Series A 3건(HUD, Weave, Casco)과 S25
+Luminal을 이끌어 가장 활발한 후속 투자자였습니다.</li>
+</ul></li>
+<li><strong>배치 규모와 AI 비중</strong></li>
+</ol>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>배치</th>
+<th>규모</th>
+<th>AI 비중</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>W25</td>
+<td>약 160–172개사 (YC 디렉터리 166)</td>
+<td>70–80%</td>
+</tr>
+<tr class="even">
+<td>X25</td>
+<td>약 144개사</td>
+<td>AI 에이전트 회사 58–70곳 [2차]</td>
+</tr>
+<tr class="odd">
+<td>S25</td>
+<td>약 160–169개사</td>
+<td>약 88% [미검증]</td>
+</tr>
+<tr class="even">
+<td>F25</td>
+<td>약 146–155개사</td>
+<td>약 92% [미검증], 3분의 2가 B2B</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="a-3-기업별-상세-분석--a그룹">3. 기업별 상세 분석 — A그룹</h2>
+<h3 id="a-1-afterquery-w25--프런티어-ai-연구소용-학습-데이터rl-환경">1.
+AfterQuery (W25) — 프런티어 AI 연구소용 학습 데이터·RL 환경</h3>
+<blockquote>
+<p>쉽게 풀어 쓴 별도 설명: <a href="afterquery.html">AfterQuery 쉽게 이해하기</a> — 전체 구조도(전문가 → RL 환경·인터페이스 → LLM → 보상·학습 루프), RL 환경 구축 단계, 데이터 종류와 채점 방식, LLM 개발사와의 협업 사례.</p>
+</blockquote>
+<ul>
+<li><strong>하는 일:</strong> 전문가가 만든 후학습 데이터, 강화학습(RL)
+환경, 검증 도구를 프런티어 AI 연구소에 판매합니다.</li>
+<li><strong>풀려는 문제:</strong> 최신 모델을 개선하려면
+의사·변호사·엔지니어·애널리스트 같은 전문가의 <em>추론 과정</em>
+데이터와, 에이전트의 행동을 채점할 수 있는 환경이 필요합니다. 일반
+라벨링으로는 이런 데이터를 만들기 어렵습니다.</li>
+<li><strong>차별화</strong>
+<ul>
+<li><strong>기존 방식:</strong>
+<ul>
+<li>Scale AI: 대규모 라벨링·합성 데이터 플랫폼. 2024년 말 연환산 매출 약
+$1.5B [미검증]</li>
+<li>Mercor: 검증된 전문가 약 30만 명을 시간 단위로 중개하고 수수료를
+받는 모델</li>
+<li>Surge AI: 과제·프로젝트 단위로 고품질 RLHF 데이터 판매</li>
+</ul></li>
+<li><strong>한계:</strong> 셋 다 본질적으로 <em>사람의 노동 시간</em>을
+팝니다. 데이터를 어떻게 설계하고 검증할지는 연구소가 직접 해야
+합니다.</li>
+<li><strong>AfterQuery의 접근:</strong>
+<ul>
+<li>사내 연구진이 후학습 파이프라인을 직접 설계하고, 전문가에게 비용을
+지급해 판단 데이터를 만듭니다 [2차].</li>
+<li>데이터셋, 에이전트 환경, 검증 도구를 <em>하나의 시스템</em>으로 묶어
+납품합니다 [미검증].</li>
+<li>기술 분야는 RLHF·RL 환경 설계와 채점기(reward) 설계입니다.</li>
+</ul></li>
+<li><strong>연동 방식:</strong> 연구소가 자체 학습 루프에 데이터셋과
+환경을 그대로 붙입니다.</li>
+</ul></li>
+<li><strong>투자</strong>
+<ul>
+<li>Series A: $30M, 기업가치 $300M, 2026-04, 리드 Altos Ventures
+[검증]</li>
+<li>Series B: 기업가치 $3.2B, 2026-09 (Forbes가 관계자 2명을 인용,
+리드·금액 비공개, 회사는 논평 거부) [2차]</li>
+<li>5개월 만에 기업가치가 약 10배 뛰었습니다.</li>
+</ul></li>
+<li><strong>특이점</strong>
+<ul>
+<li>연환산 매출이 2026-04 기준 $100M을 넘었다고 밝혔습니다 [회사 주장].
+고객으로 Nvidia, Legora, 한국 AI 연구소 Motif Technologies가 거론됩니다
+[2차].</li>
+<li>Anthropic, OpenAI, DeepMind, Meta 초지능 연구소, Microsoft AI 소속
+연구자들이 개인 자격으로 Series A에 참여했습니다.</li>
+<li>CEO Spencer Mateega는 23세로, 공동창업자들은 고교 동창입니다. YC
+프로필 기준 인원은 30명입니다.</li>
+</ul></li>
+<li>출처: <a
+href="https://techcrunch.com/2026/09/01/afterquery-reportedly-becomes-y-combinators-fastest-ever-unicorn-now-valued-at-3-2b/">TechCrunch</a>
+· <a
+href="https://www.businesswire.com/news/home/20260409469482/en">BusinessWire</a>
+· <a
+href="https://decrypt.co/377231/afterquery-ai-tradining-data-unicorn-y-combinator">Decrypt</a>
+· <a
+href="https://www.forbes.com.au/news/innovation/this-23-year-olds-new-ai-data-company-has-already-hit-a-100-million-run-rate/">Forbes
+AU</a> · <a
+href="https://www.ycombinator.com/companies/afterquery">YC</a></li>
+</ul>
+<h3 id="a-2-valkai-w25--제약-개발규제-업무-에이전트">2. Valkai (W25) —
+제약 개발·규제 업무 에이전트</h3>
+<ul>
+<li><strong>하는 일:</strong> 제약 개발 전 과정(임상시험 설계, 근거
+생성, 규제 제출 문서, 안전성 모니터링)에 여러 에이전트를 연결해
+배치합니다.</li>
+<li><strong>풀려는 문제:</strong> 이런 업무는 문서가 많고
+표준작업절차(SOP)에 묶여 있어 몇 달씩 걸립니다.</li>
+<li><strong>차별화</strong>
+<ul>
+<li><strong>기존 방식:</strong>
+<ul>
+<li>Veeva(Vault RIM·임상 시스템), IQVIA(임상시험수탁기관 서비스+기술)
+같은 기록 시스템과 서비스 업체 [추론]</li>
+<li>사내 규제 문서 작성팀이 수작업</li>
+</ul></li>
+<li><strong>한계:</strong> 시스템은 데이터를 <em>저장</em>할 뿐이고,
+판단과 작성은 사람이 합니다. 외주를 주면 비용과 시간이 커집니다.</li>
+<li><strong>Valkai의 접근:</strong>
+<ul>
+<li>기존 기록 시스템을 교체하지 않고 <em>그 위에</em> 에이전트 층을
+얹습니다.</li>
+<li>고객사의 SOP, 과거 사례, 규제 맥락을 학습시켜 그 회사 방식대로
+일하게 합니다.</li>
+<li>생명과학 기업이 이미 쓰는 데이터 소스·시스템 100여 개와 연동합니다
+[회사 주장].</li>
+</ul></li>
+<li><strong>근거:</strong> 업무 기간을 "몇 달에서 몇 주로" 줄였다고
+하지만 공개 벤치마크는 없습니다 [회사 주장]. 상위 10대 제약사 중 절반과
+일한다고 밝혔습니다 [회사 주장, a16z 인용].</li>
+<li>사용하는 기반 모델이나 파인튜닝 여부는 공개되지 않았습니다.</li>
+</ul></li>
+<li><strong>투자</strong>
+<ul>
+<li>2026-12-09 누적 $250M 이상 조달을 발표했습니다 [검증].</li>
+<li>라운드별로 Sequoia(Seed·A), Index(B), a16z가 리드했습니다. a16z는
+자기 라운드를 "Series C"로 표기해 라운드 명칭이 엇갈립니다.</li>
+<li>기업가치 약 $1.5B는 언론 보도이며, 회사가 확인하지 않았습니다
+[2차].</li>
+</ul></li>
+<li><strong>특이점</strong>
+<ul>
+<li>공개된 고객은 AbbVie(2026-09 발표), Bausch + Lomb, Zimmer
+Biomet입니다 [검증].</li>
+<li>창업자 두 명은 프린스턴 컴퓨터공학 출신이고, 팀에
+OpenAI·DeepMind·Palantir 출신이 있습니다. 인원은 17명입니다.</li>
+<li>17명 규모로 $250M을 조달해 <em>인당 조달액</em>이 매우 큽니다.</li>
+</ul></li>
+<li>출처: <a
+href="https://www.indexventures.com/perspectives/investing-in-valkai-agent-systems-for-life-sciences/">Index
+Ventures</a> · <a
+href="https://a16z.com/announcement/investing-in-valkai/">a16z</a> · <a
+href="https://hitconsultant.net/2026/12/09/valkai-raises-250m-accelerate-development-life-sciences-agent-systems/">HIT
+Consultant</a> · <a
+href="https://aifundingtracker.com/valkai-funding/">AI Funding
+Tracker</a></li>
+</ul>
+<h3 id="a-3-kernel-s25--ai-에이전트용-클라우드-브라우저-인프라">3. Kernel
+(S25) — AI 에이전트용 클라우드 브라우저 인프라</h3>
+<blockquote>
+<p>쉽게 풀어 쓴 별도 설명: <a href="kernel.html">Kernel 쉽게 이해하기</a> — 전체 구조도(LLM → 에이전트 코드 → CDP 인터페이스 → 세션 전용 VM 속 Chromium), 헤드리스와 헤드풀 브라우저의 차이, 기존 방식 대비 기술적 발전 7가지.</p>
+</blockquote>
+<ul>
+<li><strong>하는 일:</strong> AI 에이전트가 실제 웹사이트에서 로그인
+상태를 유지하고, 봇 차단을 통과하고, 결제까지 할 수 있는 클라우드
+브라우저를 제공합니다.</li>
+<li><strong>풀려는 문제:</strong> 에이전트가 실제 사이트를 쓰려 하면
+로그인, CAPTCHA, 봇 탐지, 세션 유지에서 자주 막힙니다. 그래서 팀마다
+불안정한 크롬 서버(주로 화면 없는 헤드리스)를 직접 운영하고 있습니다. 헤드리스는 가볍지만 봇 탐지에 걸리기 쉽고, 사람이 화면을 보고 끼어들 수 없습니다.</li>
+<li><strong>차별화</strong>
+<ul>
+<li><strong>기존 방식:</strong>
+<ul>
+<li>Browserbase: 호스팅 헤드리스 브라우저 1위. 2025-06 기업가치
+$300M</li>
+<li>Steel.dev</li>
+<li>AWS에 Playwright/Puppeteer를 직접 운영하는 방식</li>
+</ul></li>
+<li><strong>한계:</strong> 브라우저를 미리 켜 두는 방식이라 비용이 들고
+시작이 느립니다. 로그인 상태나 인증은 사용자가 직접 관리해야
+합니다.</li>
+<li><strong>Kernel의 기술 접근:</strong>
+<ul>
+<li>세션마다 Chromium 하나를 <em>전용 경량 가상머신</em>에서 실행합니다. 처음에는 Unikraft 유니커널(단일 목적의 초경량 가상머신)을 썼고, 이후 실행 중인 VM을 다른 서버로 옮기는 기능과 GPU 연결이 필요해 베어메탈 서버 위 QEMU 가상머신으로 옮겼습니다 [회사 블로그].</li>
+<li>기본값은 화면이 있는 <em>헤드풀</em> 브라우저입니다(약 8GB). 필요하면 헤드리스(약 1GB)를 고를 수 있습니다. 헤드풀이라 사람이 실시간 화면을 보고 조작하는 Live View와 세션 녹화 리플레이가 가능합니다 [검증, Kernel 문서].</li>
+<li>쓰지 않는 브라우저는 상태를 통째로 스냅샷해 "대기"시키고, 최대
+72시간 뒤에도 그대로 이어서 재개합니다 [회사 주장].</li>
+<li>미리 켜 둔 브라우저 풀 대신, Chromium을 한 번 부팅해 저장한
+메모리 스냅샷에서 새 세션을 시작합니다. 매번 5~10초 걸리던 시작이 약 0.03초로 줄고, 대기 중에는 과금되지 않습니다 [회사 블로그·문서].</li>
+<li>그 위에 로그인 프로필 유지, 인증 관리, 결제 기능을 얹었습니다.</li>
+<li>자체 AI 모델은 없고, 어떤 모델과도 함께 쓸 수 있습니다. 브라우저
+이미지는 오픈소스로 공개돼 있습니다.</li>
+</ul></li>
+<li><strong>연동 방식:</strong> 개발자가 기존 Playwright/Puppeteer
+코드에서 브라우저 접속 주소만 Kernel로 바꾸면 됩니다. 직접 운영하던 크롬
+서버나 Browserbase를 대체합니다.</li>
+</ul></li>
+<li><strong>투자</strong>
+<ul>
+<li>$22M Seed+A(Accel), 2025-10</li>
+<li>$60M Series B(Lightspeed, Accel·YC 재참여), 기업가치 $600M, 2026-12
+[검증]</li>
+<li>누적 $82M</li>
+</ul></li>
+<li><strong>특이점</strong>
+<ul>
+<li>기업가치가 경쟁사 Browserbase의 마지막 기업가치의 2배입니다.</li>
+<li>고객 4,000곳 이상, 2026년 1월 이후 연간 반복 매출(ARR)이 매월 50%씩
+늘었다고 밝혔습니다 [회사 주장].</li>
+</ul></li>
+<li>출처: <a
+href="https://finance.yahoo.com/technology/ai/articles/kernel-raises-60m-series-b-130000175.html">Yahoo
+Finance(보도자료)</a> · <a
+href="https://docs.onkernel.com/info/unikernels">Kernel 문서</a> · <a
+href="https://unikraft.com/customer-stories/scaling-browser-infrastructure">Unikraft
+사례</a> · <a
+href="https://github.com/kernel/kernel-images">GitHub</a></li>
+</ul>
+<h3 id="a-4-wafer-s25-구-herdora--gpu-추론-최적화-에이전트">4. Wafer (S25,
+구 Herdora) — GPU 추론 최적화 에이전트</h3>
+<ul>
+<li><strong>하는 일:</strong> AI 추론 성능 튜닝을 자동화합니다. GPU
+커널부터 추론 서버 설정까지 다룹니다.</li>
+<li><strong>풀려는 문제:</strong> 추론 비용이 비싸고 Nvidia에 묶여
+있습니다. 최적화를 하려면 드문 CUDA·커널 엔지니어가 필요합니다.</li>
+<li><strong>차별화</strong>
+<ul>
+<li><strong>기존 방식:</strong>
+<ul>
+<li>사내 커널팀 + Nvidia TensorRT-LLM</li>
+<li>자체 인프라만 최적화하는 추론 클라우드(Together AI, Fireworks,
+Baseten)</li>
+<li>컴파일러 계열(Modular, Luminal)</li>
+</ul></li>
+<li><strong>한계:</strong> 사람이 수작업으로 튜닝하거나 Nvidia 생태계에
+종속됩니다.</li>
+<li><strong>대상 하드웨어:</strong> Nvidia B200·Hopper 계열, AMD
+Instinct MI355X. 자체 하드웨어는 없고, 테스트용 원격 GPU를
+제공합니다.</li>
+<li><strong>Wafer의 기술 접근:</strong>
+<ul>
+<li>GPU 커널 전문 AI 에이전트를 VS Code·Cursor 확장, 명령줄 도구,
+에이전트 형태로 제공합니다 [검증].</li>
+<li>Nvidia Nsight Compute/Systems와 PyTorch 프로파일러의 결과를
+읽습니다. 이를 바탕으로 병목이 메모리인지 연산인지, 스레드 분기(warp
+divergence)가 있는지 진단하고, 컴파일된 GPU 어셈블리(PTX/SASS)를
+분석합니다.</li>
+<li>CUDA·Triton 커널을 최적화하고, CUDA 코드를 AMD용(HIP)으로 옮기는
+작업을 돕습니다.</li>
+<li>후속 제품은 추론 서버(vLLM, SGLang), 양자화, 추측 디코딩, 요청
+스케줄링, 텐서·전문가 병렬화, 하드웨어 선택까지 자동으로
+조정합니다.</li>
+</ul></li>
+<li><strong>연동 방식:</strong> 엔지니어가 쓰던 에디터와 프로파일러 흐름
+안에서 동작합니다. 추론 제품은 고객의 vLLM/SGLang 배포 위에
+얹힙니다.</li>
+<li><strong>근거 [회사 주장]:</strong>
+<ul>
+<li>일부 모델에서 AMD MI355X가 B200 처리량의 약 80%를 <em>절반 이하
+비용</em>으로 냅니다.</li>
+<li>Kimi K3 모델을 8×MI355X 노드 한 대에서 초당 952토큰(전체),
+118토큰(단일 스트림)으로 실행합니다.</li>
+</ul></li>
+</ul></li>
+<li><strong>투자</strong>
+<ul>
+<li>$4M Seed(Fifty Years), 2026-04. Jeff Dean, OpenAI의 Wojciech
+Zaremba가 엔젤로 참여했습니다.</li>
+<li>$40M Series A(Marathon·Chemistry 공동 리드, Wing·AMD Ventures 참여),
+2026-09 [검증]</li>
+<li>기업가치는 $200M 이상 [2차], 회사 페이지 기준 투자 후 $220M입니다.
+5개월 만에 약 50배 올랐습니다.</li>
+</ul></li>
+<li><strong>특이점</strong>
+<ul>
+<li>여러 클라우드·추론 업체의 인수 제안을 거절했다는 보도가 있습니다
+[2차].</li>
+<li>AMD가 직접 투자한 점은 "Nvidia 대안" 전략의 신호입니다.</li>
+</ul></li>
+<li>출처: <a href="https://www.wafer.ai/blog/series-a">Wafer 블로그</a>
+· <a href="https://docs.wafer.ai/agent/overview">Wafer 문서</a> · <a
+href="https://www.wing.vc/content/investing-in-wafer">Wing</a> · <a
+href="https://en.wowtale.net/2026/09/02/234977/">WOWTALE</a></li>
+</ul>
+<h3 id="a-5-spott-w25--헤드헌팅-회사용-ai-기반-atscrm">5. Spott (W25) —
+헤드헌팅 회사용 AI 기반 ATS·CRM</h3>
+<ul>
+<li><strong>하는 일:</strong> 채용 대행사가 후보자와 고객사를 관리하는
+시스템(ATS+CRM)을 AI 중심으로 새로 만들었습니다. 본사는 벨기에
+루뱅입니다.</li>
+<li><strong>차별화</strong>
+<ul>
+<li><strong>기존 방식:</strong>
+<ul>
+<li>Bullhorn: 사용자당 월 $99부터, 연동 300개 이상</li>
+<li>Vincere, Loxo, JobAdder, Recruit CRM</li>
+</ul></li>
+<li><strong>한계:</strong> 오래된 시스템에 AI 기능을 덧붙인 형태라,
+매칭·문서 작업은 여전히 사람이 합니다.</li>
+<li><strong>Spott의 접근:</strong>
+<ul>
+<li>후보자 매칭을 데이터베이스 자체에 내장했습니다.</li>
+<li>이메일, 소셜, WhatsApp을 자동으로 동기화합니다.</li>
+<li>이력서를 자동으로 재구성하고, 후보자 소개 자료를 자동으로
+만듭니다.</li>
+<li>아웃리치 캠페인과 고객사·후보자 포털을 제공합니다.</li>
+<li>전화는 기존 VoIP 업체와 연동합니다.</li>
+</ul></li>
+<li><strong>약점:</strong> 연동 수가 Bullhorn보다 적다는 것을 회사도
+인정합니다.</li>
+<li><strong>근거:</strong> 한 고객이 Vincere에서 4주 안에 전환했다고
+밝혔습니다 [회사 주장]. 가격은 사용자당 월 $139입니다 [미검증].</li>
+</ul></li>
+<li><strong>투자:</strong> $21M Series A(Balderton, Base10·YC 참여),
+2026-09 [검증]. 누적 약 $24.2M, 기업가치 $100M 이상 [2차/회사 주장]</li>
+<li><strong>특이점:</strong>
+<ul>
+<li>매일 쓰는 대행사가 500곳 이상이고, 2026년 매출이 10배 넘게 늘었다고
+밝혔습니다 [회사 주장].</li>
+<li>인원은 50명으로 2025 배치 중 큰 편입니다.</li>
+<li>유럽 회사가 YC를 거쳐 유럽 VC(Balderton)에서 후속 투자를 받은
+사례입니다.</li>
+</ul></li>
+<li>출처: <a
+href="https://thenextweb.com/news/spott-raises-21m-series-a-balderton-recruitment">The
+Next Web</a> · <a
+href="https://tech.eu/2026/09/22/spott-secures-21m-series-a-to-expand-its-ai-platform-for-recruitment-agencies/">Tech.eu</a>
+· <a href="https://www.ycombinator.com/companies/spott">YC</a></li>
+</ul>
+<h3 id="a-6-casco-x25--자율-침투-테스트펜테스트">6. Casco (X25) — 자율
+침투 테스트(펜테스트)</h3>
+<ul>
+<li><strong>하는 일:</strong> 웹 앱, API, 클라우드, AI 시스템을 대상으로
+보안 침투 테스트를 자동으로 수행합니다.</li>
+<li><strong>차별화</strong>
+<ul>
+<li><strong>기존 방식:</strong>
+<ul>
+<li>수동 펜테스트 업체와 Synack 같은 크라우드 해커: 특정 시점
+보고서</li>
+<li>XBOW: 자율 공격 테스트</li>
+<li>Horizon3.ai NodeZero: 네트워크 중심, 웹 앱 테스트를 추가</li>
+</ul></li>
+<li><strong>한계:</strong> 1년에 한두 번 하는 점검이라 그 사이에
+배포되는 코드를 놓칩니다. 로그인 뒤 영역은 테스트하기 어렵습니다.</li>
+<li><strong>Casco의 기술 접근:</strong>
+<ul>
+<li>에이전트가 실시간 공격 표면(계정, 엔드포인트, 데이터 저장소, 그
+사이의 경로)을 지도로 만듭니다.</li>
+<li>CAPTCHA, MFA, SSO, Microsoft Entra ID, 매직링크, SMS 일회용
+비밀번호를 통과해 <em>로그인한 상태로</em> 테스트합니다.</li>
+<li>사람이 범위와 결과를 검토하는 "Casco Supervised" 옵션이
+있습니다.</li>
+<li>영국 보안 인증 CREST를 받았습니다.</li>
+</ul></li>
+<li><strong>차별점 요약:</strong> 애플리케이션·API·AI 에이전트를 상시로
+테스트하고, 사람 검토를 선택할 수 있습니다. 경쟁사와 독립적으로 비교한
+결과는 없습니다.</li>
+</ul></li>
+<li><strong>투자:</strong> Series A(Standard Capital), 기업가치 $100M,
+2026-07, 누적 $17M [검증, 회사 블로그]. Dealroom의 "$100M 라운드" 표기는
+오류로 보입니다.</li>
+<li><strong>특이점:</strong> 고객 300곳 이상 [회사 주장]. 창업자는 AWS
+AI·보안 출신이고, 인원 10명으로 기업가치 $100M을 받았습니다.</li>
+<li>출처: <a href="https://casco.com/blog/series-a-announcement">Casco
+블로그</a> · <a
+href="https://www.ycombinator.com/companies/casco">YC</a></li>
+</ul>
+<hr />
+<h2 id="a-4-기업별-상세-분석--b그룹">4. 기업별 상세 분석 — B그룹</h2>
+<h3 id="a-7-sygaldry-technologies-x25--양자-가속-ai-서버-하드웨어">7.
+Sygaldry Technologies (X25) — 양자 가속 AI 서버 (하드웨어)</h3>
+<ul>
+<li><strong>하는 일:</strong> 데이터센터용 <em>양자 가속 AI 서버</em>를
+만듭니다.</li>
+<li><strong>풀려는 문제:</strong> GPU만으로 학습·추론을 할 때 드는
+에너지와 비용입니다.</li>
+<li><strong>하드웨어와 소프트웨어 구성</strong>
+<ul>
+<li>여러 종류의 큐비트를 결합한 오류 내성 구조입니다. 어떤 큐비트를
+쓰는지는 공개되지 않았고, 초전도·이온트랩·광자가 예시로만
+언급됩니다.</li>
+<li>서버는 데이터센터에서 GPU 옆에 설치됩니다. 고전 하드웨어로 풀기
+어려운 AI 알고리즘 일부를 양자 쪽이 맡고, 나머지는 기존 CPU/GPU가
+처리하는 <em>하이브리드 분업</em> 구조입니다 [2차].</li>
+</ul></li>
+<li><strong>차별화</strong>
+<ul>
+<li><strong>기존 방식:</strong>
+<ul>
+<li>Nvidia GPU 클러스터, TPU·Trainium 같은 맞춤형 칩</li>
+<li>IonQ, Quantinuum, Rigetti: 한 종류의 큐비트로 <em>범용</em>
+양자컴퓨터를 만듦</li>
+</ul></li>
+<li><strong>Sygaldry의 접근:</strong> 여러 큐비트를 결합하고, <em>AI
+전용 서버</em> 형태로 만듭니다.</li>
+<li><strong>근거:</strong> "GPU 대비 일부 비용·에너지로 가속"한다고
+주장하지만 [회사 주장], 제품 일정과 성능 수치는 공개되지 않았습니다.
+양자가 실제 AI 업무에서 GPU를 이길 수 있을지에 대해 업계의 회의론이
+큽니다.</li>
+</ul></li>
+<li><strong>투자:</strong>
+<ul>
+<li>$34M Seed(Initialized), 2025-08</li>
+<li>$105M Series A(Breakthrough Energy Ventures, 빌 게이츠 계열),
+2026-03</li>
+<li>누적 $139M [검증]. 2025 배치 회사 가운데 단일 라운드 기준
+최대급입니다.</li>
+</ul></li>
+<li><strong>특이점:</strong> 창업자 Chad Rigetti는 Rigetti Computing(YC
+S14) 창업자입니다. <em>창업자 이력</em>이 대규모 조달을 이끈 대표적
+사례입니다. 하드웨어 리스크가 매우 커서, 아직은 <em>기대 기반</em>
+조달입니다.</li>
+<li>출처: <a
+href="https://fortune.com/2026/04/14/exclusive-chad-rigettis-sygaldry-raises-139-million-quantum-hardware-ai-data-centers/">Fortune</a>
+· <a
+href="https://www.datacenterdynamics.com/news/ai-and-quantum-startup-sygaldry-raises-139m-across-two-funding-rounds/">DCD</a></li>
+</ul>
+<h3 id="a-8-harper-w25--ai-기반-기업보험-중개사">8. Harper (W25) — AI 기반
+기업보험 중개사</h3>
+<ul>
+<li><strong>하는 일:</strong> 중소기업의 기업보험을 중개합니다.
+중개사에게 소프트웨어를 파는 것이 아니라, <em>직접 면허를 가진
+중개사</em>로서 고객을 확보합니다.</li>
+<li><strong>풀려는 문제:</strong> 어린이집, 제조업체, 자동차 딜러 같은
+중소기업은 기업보험 견적을 받는 데 몇 주가 걸립니다.</li>
+<li><strong>차별화</strong>
+<ul>
+<li><strong>기존 방식:</strong>
+<ul>
+<li>Marsh, Hub International, 지역 대리점: 사람이 수작업으로 견적</li>
+<li>Embroker, Vouch, Corgi: 디지털·MGA형으로 직접 보험을 설계하거나
+스타트업 위주</li>
+</ul></li>
+<li><strong>한계:</strong> 중소기업은 계약 규모가 작아서 수작업 중개사가
+적극적으로 다루지 않습니다.</li>
+<li><strong>Harper의 기술 접근:</strong>
+<ul>
+<li>내부 도구 Harper Hub가 보험사 양식을 자동으로 채웁니다.</li>
+<li>보험사 견적서를 자동으로 파싱합니다.</li>
+<li>음성 에이전트가 고객 인터뷰를 진행합니다.</li>
+<li>고객·소통 데이터를 한곳에서 관리합니다.</li>
+<li>보험사 160곳 이상에 견적을 요청해 산재, 일반 배상, 전문직 배상 등을
+다룹니다.</li>
+</ul></li>
+<li><strong>사업 모델:</strong> SaaS 요금이 아니라 <em>보험
+수수료</em>를 받습니다. 고객의 기존 중개사 관계를 통째로 대체하는,
+서비스를 직접 수행하는 모델의 대표 사례입니다.</li>
+<li><strong>근거:</strong> 견적 기간을 몇 주에서 1~2일로 줄였고, 기업
+고객 5,000곳 이상(일부 보도는 6~7천 곳)에 서비스했다고 밝혔습니다 [회사
+주장].</li>
+</ul></li>
+<li><strong>투자:</strong> Seed+Series A 합산 $46.8M(Emergence 리드,
+YC·Peak XV·Antler), 2026-02 [검증]</li>
+<li><strong>특이점:</strong> 인원 25명. 매출과 기업가치는
+비공개입니다.</li>
+<li>출처: <a
+href="https://techcrunch.com/2026/02/25/ai-insurance-brokerage-harper-raises-45m-series-a-and-seed/">TechCrunch</a>
+· <a
+href="https://www.zenml.io/llmops-database/ai-native-commercial-insurance-quoting-and-voice-intake">ZenML</a></li>
+</ul>
+<h3 id="a-9-halluminate-s25--금융-업무-rl-환경벤치마크">9. Halluminate
+(S25) — 금융 업무 RL 환경·벤치마크</h3>
+<ul>
+<li><strong>하는 일:</strong> 컴퓨터 사용 에이전트(화면을 보고
+소프트웨어를 조작하는 에이전트)와 금융 에이전트를 학습시키는 강화학습
+환경, 모사 웹사이트·앱, 벤치마크를 만듭니다.</li>
+<li><strong>풀려는 문제:</strong> 연구소는 장시간 걸리는 지식 업무를
+학습시킬 <em>현실적이고 채점 가능한</em> 환경이 필요합니다. 고정된 라벨
+데이터로는 에이전트에게 "행동"을 가르치기 어렵습니다.</li>
+<li><strong>차별화</strong>
+<ul>
+<li><strong>기존 방식:</strong>
+<ul>
+<li>Mercor, Surge, Scale: 전문가 라벨링·평가 기준을 판매</li>
+<li>Mechanize, 연구소 내부팀: 환경을 직접 구축</li>
+</ul></li>
+<li><strong>Halluminate의 기술 접근:</strong>
+<ul>
+<li>실제 사이트처럼 CAPTCHA나 데이터 변동이 없도록 웹사이트를
+<em>복제·모사</em>한 환경을 만듭니다.</li>
+<li>공개 벤치마크 Westworld(Yutori와 공동): 시뮬레이터 5개, 과제 100개
+[검증]
+<ul>
+<li>여행: Noodle Flights, Travelpedia</li>
+<li>쇼핑: GoodBuy, Azora, Megamart</li>
+</ul></li>
+<li>2026년에는 <em>투자은행·사모펀드 업무</em>용 RL 환경과 전문가 과제
+데이터로 방향을 바꿨습니다.</li>
+</ul></li>
+<li><strong>영업 방식:</strong> 최신 모델이 낮은 점수(금융 벤치마크 약
+51% [2차])를 받는 벤치마크를 먼저 공개하고, 그 격차를 메울 환경을
+판매합니다.</li>
+<li><strong>연동 방식:</strong> 연구소가 강화학습·후학습 파이프라인에
+환경과 채점기를 연결해 씁니다.</li>
+</ul></li>
+<li><strong>투자:</strong> $30M Series A(Oak HC/FT, YC·FT
+Partners·Heavybit 참여), 2026-10. 누적 $38.5M [검증]</li>
+<li><strong>특이점:</strong>
+<ul>
+<li><strong>인원 9명</strong> [검증, Fortune]으로 2025 배치에서 <em>인당
+조달액이 가장 높은 회사</em> 중 하나입니다.</li>
+<li>10개월 만에 매출 0에서 <em>연환산 수천만 달러 중반</em>까지 성장했고
+흑자라고 밝혔습니다 [회사 주장]. 집계 사이트 추정치($5M)와는 크게
+다릅니다.</li>
+</ul></li>
+<li>출처: <a
+href="https://fortune.com/2026/10/01/halluminate-raises-30-million-series-a-oakhc-ft/">Fortune</a>
+· <a
+href="https://huggingface.co/datasets/Halluminate/westworld/blob/main/README.md">HuggingFace</a></li>
+</ul>
+<h3 id="a-10-mastra-w25--typescript-에이전트-프레임워크-오픈소스">10.
+Mastra (W25) — TypeScript 에이전트 프레임워크 (오픈소스)</h3>
+<ul>
+<li><strong>하는 일:</strong> TypeScript로 AI 에이전트를 만드는 오픈소스
+프레임워크입니다. 에이전트, 워크플로, 메모리, RAG, 평가 기능을
+담았습니다. Gatsby를 만든 팀이 창업했습니다.</li>
+<li><strong>차별화</strong>
+<ul>
+<li><strong>기존 방식:</strong>
+<ul>
+<li>LangChain.js/LangGraph: 생태계가 가장 큼. 2026-01 주간 다운로드 약
+79.5만 [미검증]</li>
+<li>OpenAI Agents SDK</li>
+<li>Vercel AI SDK를 그대로 쓰는 방식</li>
+</ul></li>
+<li><strong>한계:</strong> LangChain은 Python 중심으로 설계돼 웹
+개발자에게 복잡하고, 개별 SDK는 기능이 흩어져 있습니다.</li>
+<li><strong>Mastra의 접근:</strong>
+<ul>
+<li><em>TypeScript 전용</em>이며, 필요한 기능을 다 갖춘
+프레임워크입니다.</li>
+<li>Vercel AI SDK 위에서 동작하고, 특정 모델에 종속되지 않습니다.</li>
+<li>수익은 호스팅과 관측(모니터링)에서 냅니다.</li>
+</ul></li>
+<li><strong>연동 방식:</strong> 개발자가 npm 패키지로 설치해 웹 서비스
+코드 안에서 씁니다.</li>
+<li><strong>근거:</strong>
+<ul>
+<li>GitHub 스타 약 2.5만 [2차]</li>
+<li>주간 npm 다운로드 30만 이상 [회사 주장]</li>
+<li>사용사: Replit, PayPal, WorkOS [회사 주장]</li>
+</ul></li>
+</ul></li>
+<li><strong>투자:</strong> $13M Seed(2025-10), $22M Series A(Spark
+Capital, 2026-04). 누적 $35M [검증]. 기업가치 약 $88M [미검증]</li>
+<li><strong>특이점:</strong> 인원 30명. 오픈소스로 먼저 사용자를 확보한
+뒤 수익화하는 전형적인 사례입니다.</li>
+<li>출처: <a href="https://mastra.ai/blog/series-a">Mastra 블로그</a> ·
+<a href="https://www.ycombinator.com/companies/mastra">YC</a></li>
+</ul>
+<h3 id="a-11-solidroad-w25--고객지원-품질관리qa상담원-교육">11. Solidroad
+(W25) — 고객지원 품질관리(QA)·상담원 교육</h3>
+<ul>
+<li><strong>하는 일:</strong> 고객지원의 음성·채팅·이메일 대화를 100%
+채점하고, 그 결과로 상담원을 교육합니다. 사람 상담원과 AI 상담원 모두
+대상입니다. AI 역할극 훈련 시뮬레이터로 시작했습니다.</li>
+<li><strong>차별화</strong>
+<ul>
+<li><strong>기존 방식:</strong>
+<ul>
+<li>MaestroQA, Klaus(현 Zendesk QA): 티켓 일부를 <em>표본 추출</em>해
+수동 또는 반자동으로 채점</li>
+<li>Observe.AI, Level AI: 콜센터 QA</li>
+</ul></li>
+<li><strong>한계:</strong> 표본 검사라 대부분의 대화를 보지 못하고, 채점
+결과가 교육으로 바로 이어지지 않습니다.</li>
+<li><strong>Solidroad의 접근:</strong> <em>전수 채점</em>을 하고, 그
+결과를 <em>시뮬레이션 기반 코칭</em>에 연결합니다.</li>
+<li><strong>연동 방식:</strong> Intercom, Kustomer 같은 고객지원 도구에
+플러그인 형태로 연결됩니다.</li>
+<li><strong>근거:</strong> 고객사 Podium의 신입 상담원 적응 기간을
+절반으로 줄였다고 밝혔습니다 [회사 주장].</li>
+</ul></li>
+<li><strong>투자:</strong> $6.5M Seed, $25M Series A(Hedosophia, First
+Round·Sony Innovation Fund 참여), 2026-04 [검증]</li>
+<li><strong>주의:</strong> 2026-09에 자동 QA 기능(AutoQA)을 종료했다는
+회사 페이지가 있습니다 [미검증]. 사실이라면 사업 방향을 크게 바꾼
+것이니, 이 회사를 QA 업체로 보기 전에 확인이 필요합니다.</li>
+<li><strong>특이점:</strong> 창업자는 Intercom 출신
+아일랜드인입니다.</li>
+<li>출처: <a
+href="https://www.solidroad.com/resources/series-a-funding">Solidroad</a>
+· <a
+href="https://siliconangle.com/2026/04/16/solidroad-lands-25m-bring-ai-customer-support-interactions/">SiliconANGLE</a></li>
+</ul>
+<h3 id="a-12-luminal-s25--탐색-기반-ml-컴파일러추론-클라우드">12. Luminal
+(S25) — 탐색 기반 ML 컴파일러·추론 클라우드</h3>
+<ul>
+<li><strong>하는 일:</strong> AI 모델을 각 칩에서 가장 빠르게 돌리는
+방법을 <em>탐색</em>으로 찾아내는 컴파일러와, 그 위에 서버리스 추론
+클라우드를 운영합니다.</li>
+<li><strong>차별화</strong>
+<ul>
+<li><strong>기존 방식:</strong>
+<ul>
+<li>Nvidia TensorRT/CUDA 수작업 커널</li>
+<li>Modular(MAX/Mojo)</li>
+<li>TVM/OpenXLA 같은 규칙 기반 컴파일러</li>
+<li>추론 클라우드(Together, Fireworks, Baseten)</li>
+</ul></li>
+<li><strong>한계:</strong> 사람이 짠 커널이나 규칙에 의존해, 칩이 바뀔
+때마다 다시 손봐야 합니다.</li>
+<li><strong>대상 하드웨어:</strong> 현재 Nvidia(CUDA)와 Apple(Metal)
+GPU를 지원하고, CPU 런타임은 순수 Rust입니다. AMD(ROCm)는 로드맵
+단계입니다 [검증, GitHub].</li>
+<li><strong>Luminal의 기술 접근:</strong>
+<ul>
+<li>Rust로 작성했고, 모든 모델을 12~14개의 기본 연산으로
+분해합니다.</li>
+<li>결과가 같은 여러 계산 형태를 e-graph(egglog)라는 자료구조에 저장해
+둡니다.</li>
+<li>후보 구현을 실제 GPU에서 측정해 가장 빠른 것을 고릅니다. 사람이
+설계한 Flash Attention을 이 탐색으로 <em>자동 발견</em>한다고
+밝혔습니다.</li>
+<li>컴파일러는 오픈소스입니다.</li>
+</ul></li>
+<li><strong>연동 방식:</strong> 추론 API를 호출하거나, 오픈소스
+컴파일러를 수작업 CUDA·TensorRT 대신 씁니다.</li>
+<li><strong>근거:</strong> 월 약 90조 토큰을 처리한다고 밝혔습니다 [회사
+주장]. 매출은 비공개입니다.</li>
+</ul></li>
+<li><strong>투자:</strong> $5.3M Seed(Felicis, 2025-11), $25M Series
+A(Standard Capital, 2026-11). 누적 약 $30.3M [검증/2차]</li>
+<li><strong>특이점:</strong> Wafer와 같은 배치의 경쟁사입니다. Wafer는
+<em>에이전트로 튜닝</em>하고, Luminal은 <em>컴파일러가 탐색</em>한다는
+접근 차이가 있습니다. 배치(S25)는 YC 페이지에서 직접 확인하지
+못했습니다.</li>
+<li>출처: <a
+href="https://technode.global/2026/11/12/luminal-raises-25m-series-a-to-cut-ai-inference-costs-beyond-nvidia-gpus/">TechNode
+Global</a> · <a href="https://github.com/luminal-ai/luminal">GitHub</a>
+· <a
+href="https://felicis.com/blog/luminal-announcement">Felicis</a></li>
+</ul>
+<h3 id="a-13-f2-s25--사모-크레딧-심사-자동화">13. F2 (S25) — 사모 크레딧
+심사 자동화</h3>
+<ul>
+<li><strong>하는 일:</strong> 사모 크레딧 펀드와 상업은행을 위한 AI 업무
+플랫폼입니다. 비정형 실사 자료를 Excel 모델과 투자심의 메모로 바꿔
+줍니다.</li>
+<li><strong>풀려는 문제:</strong> 신용 심사는 애널리스트가 재무제표를
+손으로 정리하고 메모를 작성하는 반복 작업입니다.</li>
+<li><strong>차별화</strong>
+<ul>
+<li><strong>기존 방식:</strong>
+<ul>
+<li>Rogo, Hebbia: 범용 금융 리서치 에이전트</li>
+<li>73 Strings, Chronograph: 포트폴리오 모니터링</li>
+<li>무디스·S&amp;P 도구: 업무의 일부만 담당</li>
+<li>나머지는 애널리스트가 Excel로 처리</li>
+</ul></li>
+<li><strong>한계:</strong> 범용 도구는 크레딧 심사 양식과 맞지 않고, AI
+결과물이 감사 기준을 충족하지 못합니다.</li>
+<li><strong>F2의 기술 접근:</strong>
+<ul>
+<li><em>특정 LLM에 종속되지 않고</em> 자체 모델을 학습하지 않습니다
+[검증].</li>
+<li>Excel, PDF, PowerPoint로 된 실사 자료를 받아 Excel 모델과 투자심의
+메모를 만듭니다. AI 층 아래에서 실제 Excel 엔진이 돌아간다고 알려져
+있습니다 [2차].</li>
+<li>"Audit Mode"는 모든 수치를 원본 출처까지 추적합니다.</li>
+<li>AI 딜 담당자 "Adam"은 실사 자료와 회사의 과거 의사결정을 근거로 새
+딜을 검토합니다.</li>
+</ul></li>
+<li><strong>보안 [회사 주장]:</strong> SpreadsheetBench 정확도 95.25%.
+LLM 제공사가 고객 데이터를 보관하지 않고(zero-day retention), 고객
+데이터로 학습하지 않습니다.</li>
+<li><strong>연동·유통:</strong> Google Gemini Enterprise를 통해
+유통되며, Google 금융권 고객이 전체 플랫폼을 쓸 수 있습니다.</li>
+</ul></li>
+<li><strong>투자:</strong> $10M(2025-09), $14M Seed(HighlandX 리드,
+2026-06). 누적 $24M [검증]. 기업가치 $56M [미검증]</li>
+<li><strong>특이점:</strong>
+<ul>
+<li>펀드·은행 100곳 이상에 도입됐다고 밝혔습니다 [회사 주장].</li>
+<li>고객사로 Jefferies Credit Partners, Bain Capital, Live Oak Bank가
+거론됩니다 [2차].</li>
+<li>Arc Technologies에서 분사했고, 인원은 15명입니다.</li>
+</ul></li>
+<li>출처: <a
+href="https://www.businesswire.com/news/home/20260610638134/en/">BusinessWire</a>
+· <a
+href="https://alleywatch.com/2026/06/f2-f2-ai-private-credit-markets-deal-underwriting-analysis-platform-don-muir/">AlleyWatch</a></li>
+</ul>
+<h3 id="a-14-hud-w25--컴퓨터-사용-에이전트용-평가rl-환경">14. HUD (W25) —
+컴퓨터 사용 에이전트용 평가·RL 환경</h3>
+<ul>
+<li><strong>하는 일:</strong> 컴퓨터 사용 에이전트를 평가하고 학습시키는
+환경을 AI 연구소에 판매합니다. 최근에는 로보틱스와 비전-언어-행동(VLA)
+모델 평가로도 넓히고 있습니다.</li>
+<li><strong>차별화</strong>
+<ul>
+<li><strong>기존 방식:</strong>
+<ul>
+<li>Scale AI, Surge AI: 맞춤형 환경 제작 서비스</li>
+<li>OSWorld, WebArena: 공개돼 있지만 고정된 벤치마크</li>
+<li>경쟁사: Mechanize, AfterQuery</li>
+</ul></li>
+<li><strong>한계:</strong> 공개 벤치마크는 평가만 할 수 있고 학습에는
+쓰기 어렵습니다. 맞춤형 제작은 비싸고 느립니다.</li>
+<li><strong>HUD의 기술 접근:</strong>
+<ul>
+<li>MIT 라이선스 SDK를 PyPI의 <code>hud</code> 패키지로 배포합니다.</li>
+<li>에이전트는 VNC(원격 화면), Chrome DevTools Protocol, SSH, MCP 도구로
+환경을 조작합니다.</li>
+<li><em>같은 환경</em>을 평가와 학습에 함께 씁니다. 채점된 실행 결과가
+곧 보상값이 되어 GRPO·PPO 같은 강화학습 루프에 들어갑니다.</li>
+</ul></li>
+<li><strong>연동 방식:</strong> 연구소가 Python SDK를 학습 파이프라인에
+붙입니다.</li>
+</ul></li>
+<li><strong>투자:</strong> $16M Series A(Standard Capital 리드,
+YC·Exceptional Capital·Liquid 2 참여), 2026-06 [검증, 회사 X 게시물].
+누적 약 $21M [미검증]</li>
+<li><strong>특이점:</strong>
+<ul>
+<li>고객사 50곳 이상이 HUD로 RL 환경을 만든다고 밝혔습니다 [회사 주장].
+인원은 약 15명입니다.</li>
+<li>지난 보고서의 "$125K" 표기는 YC 표준 투자금으로 보입니다.</li>
+<li>이스라엘의 동명 회사 Hud($21M 투자)와 혼동하지 않도록 주의가
+필요합니다.</li>
+</ul></li>
+<li>출처: <a
+href="https://x.com/hud_evals/status/2067646134332567770">HUD X
+게시물</a> · <a href="https://pypi.org/project/hud/">PyPI</a> · <a
+href="https://www.rl-list.com/vendors/hud">RL-list</a></li>
+</ul>
+<h3 id="a-15-weave-w25--엔지니어링-생산성ai-코딩-roi-측정">15. Weave (W25)
+— 엔지니어링 생산성·AI 코딩 ROI 측정</h3>
+<ul>
+<li><strong>하는 일:</strong> 개발 조직의 실제 생산량과 AI 코딩 도구의
+투자 대비 효과를 측정합니다. 진척보다 토큰 사용량만 늘리는
+낭비("tokenmaxxing")를 줄이도록 AI 토큰 지출을 배분하는 기능도
+있습니다.</li>
+<li><strong>차별화</strong>
+<ul>
+<li><strong>기존 방식:</strong> LinearB, Jellyfish, DX, Swarmia는 DORA
+지표(배포 빈도 등)와 커밋·PR 수 같은 <em>활동량</em>을 셉니다.</li>
+<li><strong>한계:</strong> AI가 코드를 대량으로 생성하는 시대에는
+활동량이 실제 기여를 반영하지 못합니다.</li>
+<li><strong>Weave의 접근:</strong> <em>자체 모델</em>로 PR마다 복잡도
+가중 점수를 매기고, 작업 주기의 병목을 찾아냅니다.</li>
+<li><strong>연동 방식:</strong> GitHub 등 개발 도구에 연결합니다.</li>
+<li><strong>근거:</strong> 500개사 엔지니어 2만 명 이상의 코드 기여
+200만 건 이상을 분석했다고 밝혔습니다 [회사 주장].</li>
+</ul></li>
+<li><strong>투자:</strong> $4.2M Seed(2025-07), $13.5M Series A(Standard
+Capital, 2026-07). 누적 약 $17.7M [검증/2차]</li>
+<li><strong>특이점:</strong> 인원 약 20명. 기업들이 "AI 코딩 도구에 쓴
+돈이 효과가 있는가"를 묻기 시작하면서 생긴 새로운 시장입니다.</li>
+<li>출처: <a
+href="https://www.citybiz.co/article/880622/weave-nabs-13-5m-series-a-to-give-execs-insight-into-ai-roi/">Citybiz</a>
+· <a href="https://www.ycombinator.com/companies/weave-3">YC</a></li>
+</ul>
+<h3 id="a-16-browser-use-w25--오픈소스-브라우저-에이전트-라이브러리">16.
+Browser Use (W25) — 오픈소스 브라우저 에이전트 라이브러리</h3>
+<ul>
+<li><strong>하는 일:</strong> LLM 에이전트가 웹사이트를 조작하게 해 주는
+오픈소스 Python 라이브러리입니다. 상용 제품으로 Browser Use Cloud(탐지
+회피 브라우저, 에이전트 API)도 제공합니다.</li>
+<li><strong>차별화</strong>
+<ul>
+<li><strong>기존 방식:</strong>
+<ul>
+<li>Browserbase/Stagehand: 브라우저 인프라. 2026-10 연환산 매출 약 $45M
+[미검증]</li>
+<li>Skyvern</li>
+<li>OpenAI Operator, Anthropic computer use: 모델 회사가 직접 만든
+폐쇄형 에이전트</li>
+</ul></li>
+<li><strong>Browser Use의 기술 접근:</strong> 웹페이지 구조(DOM)를 LLM이
+읽기 쉬운 형태로 바꿔 넘깁니다. 어떤 모델과도 함께 쓸 수 있습니다.</li>
+<li><strong>Kernel과의 차이:</strong> Browser Use는 에이전트가
+<em>페이지를 이해하고 조작하는</em> 층이고, Kernel은 <em>브라우저를
+실행하는 인프라</em> 층입니다. 서로 보완 관계입니다.</li>
+<li><strong>근거:</strong>
+<ul>
+<li>GitHub 스타 약 9.6만 [2차]</li>
+<li>화제가 된 에이전트 Manus가 사용</li>
+<li>고객으로 Airbnb, Amazon, Anthropic이 거론됨 [미검증]</li>
+</ul></li>
+</ul></li>
+<li><strong>투자:</strong> $17M Seed(Felicis), 2025-03 [검증]. 2026년
+라운드는 확인되지 않았습니다.</li>
+<li><strong>특이점:</strong>
+<ul>
+<li>2025 배치 중 <em>오픈소스 인지도가 가장 높은</em> 회사입니다.</li>
+<li>다만 후속 투자가 확인되지 않아 수익화 속도는 Kernel보다 느린 것으로
+보입니다 [추론].</li>
+<li>취리히 출신 창업자들이 세웠습니다.</li>
+</ul></li>
+<li>출처: <a
+href="https://techcrunch.com/2025/03/23/browser-use-the-tool-making-it-easier-for-ai-agents-to-navigate-websites-raises-17m">TechCrunch</a>
+· <a href="https://github.com/browser-use/browser-use">GitHub</a></li>
+</ul>
+<h3
+id="a-17-multifactor-f25--ai-에이전트와-계정을-안전하게-공유하는-접근-제어">17.
+Multifactor (F25) — AI 에이전트와 계정을 안전하게 공유하는 접근
+제어</h3>
+<ul>
+<li><strong>하는 일:</strong> 사용자가 온라인 계정 접근 권한을 사람이나
+AI 에이전트와 <em>비밀번호를 넘기지 않고</em> 공유하게 해 줍니다. 공유는
+언제든 회수할 수 있는 권한 기반 링크로 합니다.</li>
+<li><strong>풀려는 문제:</strong> 에이전트가 사람의 계정 안에서 일하려면
+비밀번호나 세션 쿠키를 넘겨야 합니다. 이 방식은 위험하고 감사도
+불가능합니다.</li>
+<li><strong>차별화</strong>
+<ul>
+<li><strong>기존 방식:</strong>
+<ul>
+<li>1Password, Bitwarden: 금고를 공유하지만 결국 비밀번호 원문을
+넘김</li>
+<li>Okta, Auth0: <em>자사 앱</em>의 로그인 보안용이라 제3자 소비자
+계정에는 못 씀</li>
+<li>Anon, Kernel 인증 관리 기능 등 에이전트 인증 스타트업</li>
+</ul></li>
+<li><strong>Multifactor의 기술 접근:</strong>
+<ul>
+<li>자격 증명이 <em>끝까지 노출되지 않습니다</em>.</li>
+<li>접근 범위를 제한하고 언제든 회수할 수 있습니다.</li>
+<li>모든 행동에 <em>양자내성 암호</em>로 서명해 감사 로그를
+남깁니다.</li>
+<li>무료 계정 관리 앱이 이미 출시돼 있습니다.</li>
+</ul></li>
+<li><strong>연동 방식:</strong> 1Password나 Okta를 대체하지 않고
+<em>함께 쓰는</em> 층입니다.</li>
+</ul></li>
+<li><strong>투자:</strong> $15M Seed(Nexus Venture Partners, YC 참여),
+2025-12 [검증]. F25 AI 소프트웨어 회사 중 공개된 시드로는
+최대입니다.</li>
+<li>출처: <a
+href="https://www.prnewswire.com/news-releases/yc-f25-startup-multifactor-raises-15m-seed-round-to-make-online-accounts-safe-for-ai-agents-302633496.html">PR
+Newswire</a></li>
+</ul>
+<h3 id="a-18-dedalus-labs-s25--모델-무관-에이전트-sdkmcp-호스팅">18.
+Dedalus Labs (S25) — 모델 무관 에이전트 SDK·MCP 호스팅</h3>
+<ul>
+<li><strong>하는 일:</strong> 어떤 모델로든 에이전트를 만들 수 있는
+개발자 플랫폼·SDK입니다. MCP 서버(에이전트가 외부 도구를 호출하는 표준
+프로토콜)를 호스팅합니다. 2026-01에는 여러 고객사를 한 시스템에서 다루는
+MCP 인증 기능 "DAuth"를 출시했습니다.</li>
+<li><strong>차별화</strong>
+<ul>
+<li><strong>기존 방식:</strong> Vercel AI SDK, LangChain/LangGraph,
+OpenAI Agents SDK를 쓰고 MCP 서버는 직접 운영합니다. MCP 호스팅 업체로
+Smithery, Composio, Manufact가 있습니다.</li>
+<li><strong>한계:</strong> 에이전트마다 모델, 도구, MCP 서버, 인증을
+일일이 연결해야 합니다.</li>
+<li><strong>Dedalus의 접근:</strong> 모델 라우팅, MCP 호스팅, 인증을
+<em>하나의 API</em>로 묶었습니다.</li>
+<li><strong>근거:</strong> 사용량 지표는 확인되지 않았습니다. S25
+데모데이에서 TechCrunch가 꼽은 "가장 인기 있는 9개사"에 들었습니다.</li>
+</ul></li>
+<li><strong>투자:</strong> $11M Seed(Kindred·Saga), 2025-10 [검증]</li>
+<li><strong>특이점:</strong> 인원이 14명에서 22명(2026-05)으로
+늘었습니다 [미검증].</li>
+<li>출처: <a
+href="https://dedaluslabs.ai/blog/dedalus-seed-round">Dedalus
+블로그</a></li>
+</ul>
+<h3 id="a-19-vulcan-technologies-s25--정부용-규제-검토-ai">19. Vulcan
+Technologies (S25) — 정부용 규제 검토 AI</h3>
+<ul>
+<li><strong>하는 일:</strong> 미국 법률, 규정, 판례를 AI로 지도화하고,
+주 정부의 규제를 에이전트로 검토합니다.</li>
+<li><strong>풀려는 문제:</strong> 규제는 쌓이면서 중복되거나 서로
+충돌하는 조항이 생기는데, 사람이 검토하면 몇 년이 걸립니다.</li>
+<li><strong>차별화</strong>
+<ul>
+<li><strong>기존 방식:</strong>
+<ul>
+<li>Westlaw, LexisNexis: 변호사용 검색 도구</li>
+<li>Harvey, Legora: 로펌용 AI</li>
+<li>Deloitte 같은 컨설팅사: 규제 검토를 수작업으로 수행</li>
+</ul></li>
+<li><strong>한계:</strong> 모두 <em>규제 당국</em> 입장에서 규제 체계
+전체를 다시 설계하는 용도는 아닙니다.</li>
+<li><strong>Vulcan의 접근:</strong> 구매자가 <em>정부</em>입니다.
+버지니아 주지사 행정명령으로 주 규제 제정 절차에 이 회사의 검토 과정이
+포함됐습니다. 회사 표현으로는 "법으로 우리 제품이 의무화됐다"입니다
+[검증, Nextgov].</li>
+</ul></li>
+<li><strong>투자:</strong> $10.9M Seed(General Catalyst·Cubit, SV
+Angel·Dropbox 창업자 참여), 2025-10 [검증, Axios]</li>
+<li><strong>특이점:</strong> 본사는 오스틴입니다. 정부 대상
+AI(GovTech)는 2025 배치에서 드문 분야입니다.</li>
+<li>출처: <a
+href="https://www.axios.com/pro/enterprise-software-deals/2025/10/09/vulcan-technologies-11-million-seed-govtech">Axios</a>
+· <a
+href="https://www.nextgov.com/artificial-intelligence/2025/08/inside-virginias-ai-driven-streamlining-regulations/407641">Nextgov</a></li>
+</ul>
+<h3 id="a-20-vybe-x25--사내-업무용-앱을-ai로-생성">20. Vybe (X25) — 사내
+업무용 앱을 AI로 생성</h3>
+<ul>
+<li><strong>하는 일:</strong> 사내 업무용 도구를 대화로 만들어 줍니다.
+SSO, 실제 회사 데이터 연결, 연동 기능을 갖췄고, "AI 동료" 에이전트로
+확장하고 있습니다. 회사 스스로 "사내 앱용 Lovable"이라고
+소개합니다.</li>
+<li><strong>차별화</strong>
+<ul>
+<li><strong>기존 방식:</strong>
+<ul>
+<li>Retool, Airtable: 로우코드라 만드는 사람이 필요함</li>
+<li>Lovable, Bolt: 대화로 앱을 만들지만 기업 인증·데이터 연결이
+없음</li>
+</ul></li>
+<li><strong>Vybe의 접근:</strong> 보안(SSO)과 사내 데이터 연결을
+처음부터 넣은 <em>사내용</em> 바이브 코딩 도구입니다.</li>
+<li><strong>근거:</strong> Spring 2025 데모데이에서 투자자들이 "확실한
+승자"로 꼽았습니다 [2차, TechCrunch].</li>
+</ul></li>
+<li><strong>투자:</strong> $10M Seed(First Round), 2025-12 [검증].
+보도된 "$13M Series A"는 이름이 같은 다른 회사입니다.</li>
+<li><strong>특이점:</strong> 창업자들이 Plato(W16), Wolfia(S22)를 만든
+<em>연쇄 YC 창업자</em>입니다. 인원은 8~10명입니다.</li>
+<li>출처: <a
+href="https://www.vybe.build/blog/vybe-raises-10m-seed-funding">Vybe
+블로그</a> · <a
+href="https://www.ycombinator.com/companies/vybe">YC</a></li>
+</ul>
+<hr />
+<h2 id="a-5-순위-밖-주목-기업-요약">5. 순위 밖 주목 기업 (요약)</h2>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>기업</th>
+<th>배치</th>
+<th>핵심 차별점</th>
+<th>투자</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Veritus</td>
+<td>S25</td>
+<td>대출 추심용 음성·SMS·이메일 에이전트를 팔면서, <em>부실채권을 직접
+매입</em>해 자사 에이전트로 추심 수익까지 가져가는 구조. 경쟁사는
+TrueAccord, InDebted, Salient, Vapi</td>
+<td>$10.1M Seed(Crosslink·Threshold) [2차]</td>
+</tr>
+<tr class="even">
+<td>Throxy</td>
+<td>X25</td>
+<td>미팅이 잡힐 때만 돈을 받는 아웃바운드 영업. AI는 리서치·타깃팅을
+하고 실제 영업은 사람(SDR)이 함. 11x, Artisan(AI SDR 구독형)과 비교됨.
+인원 55명</td>
+<td>$6.2M Seed(Base10) [검증]</td>
+</tr>
+<tr class="odd">
+<td>Unsiloed AI</td>
+<td>F25</td>
+<td>복잡한 문서(표·차트)를 에이전트가 쓸 수 있는 구조화 데이터로 변환.
+경쟁사는 Reducto, LlamaParse, AWS Textract</td>
+<td>$7.5M Seed(Felicis) [2차]</td>
+</tr>
+<tr class="even">
+<td>Aside</td>
+<td>F25</td>
+<td>사용자가 로그인한 계정 안에서 별도 연동 없이 일하는 AI 브라우저.
+경쟁사는 Perplexity Comet, OpenAI Atlas, Dia</td>
+<td>$6M Seed. 사용자 25만 명 이상, 연환산 매출 $4M [회사 주장]</td>
+</tr>
+<tr class="odd">
+<td>AgentMail</td>
+<td>S25</td>
+<td>에이전트 전용 양방향 이메일 수신함 API</td>
+<td>$6M Seed(General Catalyst) [검증]</td>
+</tr>
+<tr class="even">
+<td>Channel3</td>
+<td>S25</td>
+<td>AI 쇼핑 에이전트용 상품 검색 API. 상품 1억 개 이상 [회사 주장]</td>
+<td>$6M Seed(Matrix) [검증]</td>
+</tr>
+<tr class="odd">
+<td>Icarus</td>
+<td>F25</td>
+<td>풍선에서 투하하는 태양광 성층권 드론 APOLLO. 고도 약 6만 피트에서 몇
+주간 감시·통신 중계. 미 육군 실전 시연. AI 비중이 불분명해 순위에서
+제외</td>
+<td>$25M(Pre-seed+Seed) [2차]</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="a-6-한국인-창업-기업">6. 한국인 창업 기업</h2>
+<ul>
+<li><strong>Pickle (W25):</strong>
+<ul>
+<li>처음에는 화상회의용 "AI 분신"으로 시작했고, 지금은 AR 안경 "Pickle 1
+Soul Computer"로 방향을 바꿨습니다.</li>
+<li><strong>하드웨어:</strong>
+<ul>
+<li>Qualcomm Snapdragon 칩(모델명 비공개)</li>
+<li>풀컬러 AR 디스플레이</li>
+<li>약 68g(일부 매체는 89g) 알루미늄 프레임</li>
+<li>배터리 12시간, 카메라, 공간 음향</li>
+<li>Pickle OS가 경험을 "메모리 버블"로 정리</li>
+<li>처리를 기기에서 하는지 클라우드에서 하는지는 공개되지
+않았습니다.</li>
+</ul></li>
+<li><strong>가격과 출시:</strong> 가격은 $799이고, 2026년 2분기 출하를
+약속했지만 출하는 확인되지 않았습니다.</li>
+<li><strong>신뢰성 논란:</strong> 공개적인 의혹 제기가 있었고,
+"오픈소스"라고 한 GitHub 저장소에는 README만 있습니다.</li>
+<li><strong>투자:</strong> 약 60억 원 Seed(2025-06) [2차]</li>
+<li><strong>창업자:</strong> 경희대 의대 출신 Daniel Park(박
+대표)입니다.</li>
+</ul></li>
+<li><strong>시드 단계 팀:</strong>
+<ul>
+<li>HyprNote(S25): AI 회의록</li>
+<li>At(F25): AI 미팅. 프리시드 10억 원(YC·더벤처스·AUM)</li>
+<li>Aleph Labs(F25)</li>
+</ul></li>
+<li><strong>결론:</strong> 2025 배치 Top20에 한국인 창업 기업은
+없습니다. 간접적인 한국 연결 고리로는 AfterQuery의 고객 Motif
+Technologies(한국 AI 연구소)가 있습니다.</li>
+</ul>
+<hr />
+<h2 id="a-7-남은-공백과-다음-단계">7. 남은 공백과 다음 단계</h2>
+<ul>
+<li><strong>2026년 배치:</strong> Part 2 파일을 참고하세요. Hex
+Security(W26)의 $172M은 Hex Technologies의 수치라 제외했습니다.</li>
+<li><strong>확인하지 못한 정보:</strong>
+<ul>
+<li>대부분 회사가 사용하는 기반 모델과 파인튜닝 여부</li>
+<li>AfterQuery Series B의 금액과 리드 투자사</li>
+<li>Valkai 최근 라운드의 규모</li>
+</ul></li>
+<li><strong>배치를 YC 페이지에서 직접 확인하지 못한 회사:</strong>
+Luminal, Dedalus(2차 자료로만 S25)</li>
+<li><strong>네트워크 제약:</strong> ycombinator.com, Dealroom,
+Crustdata를 이 세션 네트워크에 허용하면 배치와 인원을 직접 확인해 보강할
+수 있습니다.</li>
+</ul>
+</article></div>
+</section>
+<section id="p2">
+<div class="band part-head"><div class="wrap"><h2>Part 2 · 2026년 배치 Top20과 트렌드 비교</h2><p>W26 · X26(P26) · S26 · F26</p></div></div>
+<div class="band"><article class="doc">
+<p>작성일: 2026-12-12 · 대상 배치: W26(겨울, 데모데이 3/24) ·
+X26/P26(봄, 6/16) · S26(여름, 9/10경) · F26(가을, 12/2)</p>
+<blockquote>
+<p>Part 1(2025 Top20)과 같은 기준과 표기를 썼습니다. 무기를 주력으로
+하는 회사(9 Mothers, Isengard, Keres 등)와 AI가 아닌 회사(Apollo Atomics
+원자로, Hop Aero 화물 로켓, Beyond Reach Labs 위성 태양광)는 범위에서
+뺐습니다.</p>
+</blockquote>
+<hr />
+<h2 id="b-0-읽는-법">0. 읽는 법</h2>
+<h3 id="b-순위-기준">순위 기준</h3>
+<ul>
+<li><strong>A그룹:</strong> 기업가치가 공개된 회사입니다.
+[검증]·[2차]·[회사 주장]인 기업가치만 인정했습니다.</li>
+<li><strong>B그룹:</strong> 그 밖의 회사입니다. 총 투자금이 큰 순서로
+놓았습니다.</li>
+<li><strong>동률일 때:</strong> 매출 같은 실적으로 순서를
+정했습니다.</li>
+<li>Pocket의 기업가치 약 $200M은 출처가 집계 사이트 한 곳뿐이라
+[미검증]으로 보고 B그룹에 넣었습니다.</li>
+</ul>
+<h3 id="b-출처-등급">출처 등급</h3>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>표기</th>
+<th>뜻</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>[검증]</td>
+<td>회사 공식 자료나 공식 페이지, 또는 주요 매체 여러 곳에서 확인됨</td>
+</tr>
+<tr class="even">
+<td>[2차]</td>
+<td>2차 매체 한 곳에서만 확인됨</td>
+</tr>
+<tr class="odd">
+<td>[회사 주장]</td>
+<td>회사만 공개한 지표</td>
+</tr>
+<tr class="even">
+<td>[미검증]</td>
+<td>집계 사이트이거나 출처가 불분명함</td>
+</tr>
+<tr class="odd">
+<td>[분석]</td>
+<td>작성자가 경쟁사와 비교해 내린 해석</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="b-2026년-데이터의-한계">2026년 데이터의 한계</h3>
+<ul>
+<li>S26·F26 회사 중에는 <strong>기업가치를 공개한 곳이
+없습니다</strong>.</li>
+<li>F26은 데모데이가 열흘 전이라 투자 발표가 거의 나오지 않았습니다.
+2027년 1분기에 상당수 바뀔 수 있습니다.</li>
+<li>2026년 수치는 상당수가 <strong>연환산 매출(run rate)이나 회사
+발표</strong>입니다. Forbes(2026-04)는 시드 단계 AI 회사의 "매출"이
+연환산이거나 파일럿인 경우가 많다고 경고했습니다.</li>
+<li>봄 배치는 "X26"에서 "P26"으로 이름이 바뀌었습니다. 일부 매체는 봄
+배치를 "S26"으로 잘못 적었고, Sazabi·Silmaril을 W26으로 적은 목록도
+있습니다. 이 보고서에서는 해당 회사들을 바로잡았습니다.</li>
+</ul>
+<hr />
+<h2 id="b-1-2025-vs-2026-투자-트렌드-비교-핵심">1. 2025 vs 2026 투자
+트렌드 비교 (핵심)</h2>
+<h3 id="b-1-1-한눈에-보기">1-1. 한눈에 보기</h3>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>항목</th>
+<th>2025 (W25·X25·S25·F25)</th>
+<th>2026 (W26·X26·S26·F26)</th>
+<th>변화</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>배치 규모</td>
+<td>배치당 약 145–165개사</td>
+<td>상반기 약 190–199개, 하반기 약 220–240개 (S26이 "역대 최대" 약
+235개) [2차]</td>
+<td><strong>약 1.5배로 커짐</strong></td>
+</tr>
+<tr class="even">
+<td>AI 비중</td>
+<td>약 79–92% (집계 방식에 따라 다름)</td>
+<td>약 60–95% (방식에 따라 다름)</td>
+<td><strong>비슷하게 높음.</strong> 바뀐 것은 비중이 아니라 <em>어떤
+AI인지</em></td>
+</tr>
+<tr class="odd">
+<td>B2B 비중</td>
+<td>약 65% (2025 W·X·S 합산 466개사)</td>
+<td>W26 약 64%, X26 약 61% → S26 52%, F26 51% [2차]</td>
+<td><strong>하반기에 급감</strong></td>
+</tr>
+<tr class="even">
+<td>산업·하드웨어 비중</td>
+<td>약 9%</td>
+<td>S26·F26 약 23%. 최근 5년 평균의 3배 이상 (Rebel Fund) [2차]</td>
+<td><strong>2.5배 이상</strong></td>
+</tr>
+<tr class="odd">
+<td>소비자 비중</td>
+<td>약 6%</td>
+<td>약 5–8%</td>
+<td>비슷함</td>
+</tr>
+<tr class="even">
+<td>YC 표준 투자</td>
+<td>$500K ($125K에 지분 7% + 상한 없는 MFN SAFE $375K)</td>
+<td>같음. 봄 배치부터 USDC(스테이블코인)로 받을 수 있게 됨 [2차]</td>
+<td>조건은 그대로, 지급 수단만 추가</td>
+</tr>
+<tr class="odd">
+<td>데모데이 직후 기본 기업가치</td>
+<td>투자 후 약 $20M (1.5–2M 조달) [2차]</td>
+<td>W26 약 $30–40M, 상위권은 약 $200M. S26은 "더 현실적"이라는 평가
+[2차]</td>
+<td><strong>상반기에 정점, 하반기에 진정</strong></td>
+</tr>
+<tr class="even">
+<td>배치 성장률 (YC 발표)</td>
+<td>W25 "배치 전체가 주 10% 성장" (Garry Tan) [검증]</td>
+<td>W26 평균 주 14%, 연환산 매출 $1M 이상인 회사가 W25의 3배인 14곳
+(Garry Tan) [2차]</td>
+<td>더 빨라짐</td>
+</tr>
+<tr class="odd">
+<td>배치 종료 시 월매출 중간값</td>
+<td>$8K</td>
+<td>$20K (YC Lightcone 팟캐스트 요약) [2차]</td>
+<td>2.5배</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="b-1-2-주제가-어떻게-바뀌었나">1-2. 주제가 어떻게 바뀌었나</h3>
+<p><strong>2025년: "X를 하는 에이전트"와 AI 연구소에 파는
+회사</strong></p>
+<ol type="1">
+<li><strong>AI 연구소에 학습 데이터와 RL 환경을 파는 회사</strong>에서
+가장 큰 성과가 나왔습니다. AfterQuery는 기업가치 $3.2B, HUD와
+Halluminate도 이 범주입니다.</li>
+<li><strong>특정 업종의 업무를 대신하는 에이전트</strong>가 많았습니다.
+Valkai(제약), Harper(보험), Casco(보안), F2(사모 크레딧) 등입니다.</li>
+<li><strong>에이전트가 웹에 접근하게 해 주는 인프라</strong>도 주요
+흐름이었습니다. Kernel, Browser Use, Mastra, Multifactor가 여기에
+속합니다.</li>
+<li>하드웨어는 소수였습니다. Sygaldry(양자 AI 서버)와 Pickle(AR 안경)
+정도입니다.</li>
+</ol>
+<p><strong>2026년: 인프라는 한 층 아래로, AI는 물리 세계로, 소프트웨어는
+결과물 판매로</strong></p>
+<ol type="1">
+<li><strong>에이전트 인프라가 한 층 더 내려갔습니다.</strong> 브라우저를
+넘어 <em>컴퓨팅, 비용 라우팅, 웹 데이터, 관측(모니터링)</em> 단계로
+갔습니다.
+<ul>
+<li>OpenRelay: 여러 종류 칩에 걸친 추론 라우팅</li>
+<li>Boat: 에이전트용 클라우드 PC</li>
+<li>Context.dev: 에이전트용 웹 데이터 API</li>
+<li>Sazabi: AI 시대의 모니터링 도구</li>
+<li>Paradev: 코딩 에이전트를 여러 개 동시에 돌리는 도구</li>
+</ul></li>
+<li><strong>물리 세계 AI와 하드테크가 늘었습니다.</strong>
+<ul>
+<li><p>데이터센터와 전력·광통신: Atomarine, Dipole Labs</p></li>
+<li><p>추론 칩: Lamb Labs</p></li>
+<li><p>로봇 데이터: Human Archive, Praxis</p></li>
+<li><p>로봇 평가: Robocurve</p></li>
+<li><p>로봇 본체: Nori</p></li>
+<li><p>로보택시 정비 거점: Aseon</p></li>
+<li><p>TechCrunch는 S26 데모데이 VC 추천이 "예년보다 훨씬 딥테크 쪽으로
+쏠렸다"고 평가했습니다.</p></li>
+<li><p>YC의 Lightcone 팟캐스트(2026-09)에 따르면 1년 사이 비중이 이렇게
+늘었습니다 [2차].</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>분야</th>
+<th>이전</th>
+<th>이후</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>하드테크</td>
+<td>8%</td>
+<td>20%</td>
+</tr>
+<tr class="even">
+<td>로봇</td>
+<td>약 1%</td>
+<td>6–7%</td>
+</tr>
+<tr class="odd">
+<td>방산</td>
+<td>1.5%</td>
+<td>5%</td>
+</tr>
+</tbody>
+</table></div></li>
+</ul></li>
+<li><strong>도구가 아니라 결과물을 파는 "AI 기반 서비스 회사"가
+늘었습니다.</strong>
+<ul>
+<li>General Legal: AI 로펌, 계약서 1건 정액 $500</li>
+<li>Covera: 보험 중개 업무를 대신함</li>
+<li>Elimentary: 사모 크레딧 백오피스를 대신함</li>
+<li>2025년 Harper·Throxy가 시작한 흐름이 하나의 분야로 자리
+잡았습니다.</li>
+</ul></li>
+<li><strong>AI 연구소에 학습 데이터를 파는 흐름은 계속됐고, 데이터
+종류가 넓어졌습니다.</strong>
+<ul>
+<li>Luel: 권리를 확보한 음성·영상 데이터</li>
+<li>Human Archive: 촉각·힘 센서 데이터</li>
+<li>Perit.AI: 전문가가 녹음한 멀티모달 데이터</li>
+<li>2025년에는 <em>텍스트 추론과 컴퓨터 사용</em> 데이터가 중심이었다면,
+2026년에는 <em>멀티모달과 로봇 조작</em> 데이터로 넓어졌습니다.</li>
+</ul></li>
+<li><strong>YC의 공개 수요 목록(Requests for Startups)도 하드웨어로
+기울었습니다.</strong>
+<ul>
+<li>S26: 15개 분야 중 약 8개가 하드웨어이거나 자본이 많이 드는
+분야였습니다. 농업 로봇, 우주 추론 칩, 반도체 공급망 등이
+포함됩니다.</li>
+<li>F26: 13개 아이디어의 공통 주제가 "AI가 물리 세계로 이동한다"였습니다
+[2차].</li>
+</ul></li>
+</ol>
+<h3 id="b-1-3-돈의-흐름-기업가치와-후속-투자">1-3. 돈의 흐름: 기업가치와
+후속 투자</h3>
+<ul>
+<li><strong>2025 배치의 결과물이 2026년에 확인됐습니다.</strong>
+<ul>
+<li>AfterQuery: 기업가치 $3.2B. 2026-09, Series A 이후 5개월 만에 약
+10배. "YC 역사상 가장 빠른 유니콘"</li>
+<li>Valkai: 약 $1.5B</li>
+<li>Kernel: $600M</li>
+<li>세 회사 모두 <em>에이전트와 AI 연구소를 위한 인프라와 데이터</em>
+분야입니다.</li>
+</ul></li>
+<li><strong>2026 배치는 데모데이 시점 가격이 크게 올랐습니다.</strong>
+<ul>
+<li>W26 기본 기업가치는 3년 만에 약 $20M에서 약 $40M으로 2배가 됐습니다
+(Forbes) [2차].</li>
+<li>X26에서는 기업가치 $175M을 넘은 회사가 최소 2곳 나왔습니다
+(TechCrunch) [2차].</li>
+<li>하반기 S26에서는 "기업가치가 최근 배치보다 훨씬 현실적"이라는 평가가
+나왔습니다 [2차]. 공개된 시드 규모는 대부분 $3–11M입니다.</li>
+<li>F26에서는 "텀시트가 철회되고 있다"는 블로그 주장이 있지만 근거는
+없습니다 [미검증].</li>
+</ul></li>
+<li><strong>2026년에는 시드 규모 자체가 커졌습니다.</strong>
+<ul>
+<li>Luel $31.2M, Ploy $27M, Tolmo $22M, Tasklet $20M, Atomarine $19M처럼 <em>시드나
+첫 라운드로 $20–30M</em>을 받는 경우가 나왔습니다.</li>
+<li>2025 배치에서는 Series A가 되어야 나오던 규모입니다.</li>
+</ul></li>
+<li><strong>같은 투자자가 반복해서 등장합니다.</strong>
+<ul>
+<li>Standard Capital: 2025 배치 Series A 4건(HUD, Weave, Casco, Luminal)
++ 2026 OpenRelay</li>
+<li>General Catalyst: Luel, Context.dev, Complir, AgentMail, Vulcan</li>
+<li>Lightspeed: Kernel, Tasklet, Luel</li>
+<li>Accel: Kernel, Pocket, Tolmo</li>
+<li>YC가 시드를 직접 리드한 사례도 있습니다(Atomarine, Ploy 공동
+리드).</li>
+</ul></li>
+</ul>
+<h3 id="b-1-4-투자-관점의-해석-분석">1-4. 투자 관점의 해석 [분석]</h3>
+<ol type="1">
+<li><strong>수익이 확인된 곳은 아직 소프트웨어입니다.</strong> 2026년
+하드웨어 회사들은 대부분 투자의향서(LOI)나 프로토타입 단계입니다. 예를
+들어 Atomarine은 구속력 없는 LOI $4B, Aseon은 운영사 계약이 없습니다.
+반면 OpenRelay, Tasklet, Pocket은 큰 매출을 <em>주장</em>합니다.</li>
+<li><strong>"에이전트를 위한 X"가 이제 각각의 분야로
+나뉘었습니다.</strong> 2025년 Kernel(브라우저)의 성공 뒤로
+<em>에이전트용</em> 이메일(AgentMail), 계정 권한(Multifactor),
+데이터(Context.dev), 컴퓨터(Boat), 추론(OpenRelay)이 각각 따로 투자를
+받았습니다.</li>
+<li><strong>인력은 적고 투자금은 큰 구조가 굳어졌습니다.</strong>
+Halluminate는 9명이 $38.5M, Tasklet은 8명이 기업가치 $175M, Paradev는
+4명이 $11.5M을 받았습니다.
+<ul>
+<li>예외로 데이터·하드웨어 회사는 운영 인력이 필요해 인원이 많습니다.
+Human Archive 100명, Perit.AI 47명, Pocket 15–35명입니다.</li>
+</ul></li>
+<li><strong>불확실성이 남아 있습니다.</strong>
+<ul>
+<li>2026 상위권의 기업가치 상당수가 보도나 회사 주장입니다. Pocket
+$200M, Tasklet $500M 후속 라운드, Luel은 Dealroom 추정입니다.</li>
+<li>하드웨어 비중이 커진 것은 <em>결과가 2~3년 뒤에야 확인되는</em>
+투자가 늘었다는 뜻이기도 합니다.</li>
+</ul></li>
+</ol>
+<hr />
+<h2 id="b-2-2026년-top10-요약표">2. 2026년 Top20 요약표</h2>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>기업</th>
+<th>배치</th>
+<th>분야</th>
+<th>기업가치</th>
+<th>총 투자금</th>
+<th>최근 라운드</th>
+<th>인원</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>A그룹 (기업가치 공개)</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>Tasklet</td>
+<td>X26</td>
+<td>업무를 맡아 처리하는 클라우드 에이전트</td>
+<td><strong>$175M</strong> [회사 주장/2차]</td>
+<td>$29.5M [회사 주장]</td>
+<td>~$20M(USV·Lightspeed), 2026-04</td>
+<td>8–9</td>
+</tr>
+<tr class="odd">
+<td><strong>B그룹 (총 투자금 순)</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Luel</td>
+<td>W26</td>
+<td>권리를 확보한 멀티모달 학습 데이터 마켓</td>
+<td>$100–250M [미검증]</td>
+<td><strong>$31.2M</strong> [검증]</td>
+<td>Seed(General Catalyst·Lightspeed), 2026-05</td>
+<td>12</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Ploy</td>
+<td>X26</td>
+<td>웹사이트·콘텐츠·광고 마케팅 에이전트</td>
+<td>비공개</td>
+<td><strong>$27M</strong> [검증]</td>
+<td>Seed(First Round·YC), 2026-06</td>
+<td>14</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Tolmo</td>
+<td>X26</td>
+<td>에이전트 기반 애플리케이션 보안</td>
+<td>비공개</td>
+<td><strong>$22M</strong> [2차]</td>
+<td>Seed(Accel), 2026-06</td>
+<td>12</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Atomarine</td>
+<td>S26</td>
+<td>해상 부유식 AI 데이터센터 (하드웨어)</td>
+<td>비공개</td>
+<td><strong>$19M</strong> [검증]</td>
+<td>Seed(YC 리드), 2026-11</td>
+<td>창업자 2명</td>
+</tr>
+<tr class="odd">
+<td>6</td>
+<td>Drafted</td>
+<td>X26</td>
+<td>주택 설계도 생성 모델</td>
+<td>비공개 (직전 라운드 $35M)</td>
+<td><strong>$17.5M</strong> [회사 주장]</td>
+<td>$16M Seed(Buckley), 2026-05</td>
+<td>9</td>
+</tr>
+<tr class="even">
+<td>7</td>
+<td>Complir</td>
+<td>X26</td>
+<td>실물 제품 규제 대응 에이전트</td>
+<td>비공개</td>
+<td><strong>~$13M</strong> [검증]</td>
+<td>$11M Seed(General Catalyst), 2026-09</td>
+<td>13</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Clara</td>
+<td>X26</td>
+<td>AI 1차 진료 클리닉</td>
+<td>비공개</td>
+<td><strong>$12M</strong> [2차]</td>
+<td>Pre-seed(YC·A.Capital 등), 2026-06</td>
+<td>9</td>
+</tr>
+<tr class="even">
+<td>9</td>
+<td>Paradev (구 Superset)</td>
+<td>X26</td>
+<td>코딩 에이전트 병렬 실행 도구 (오픈소스)</td>
+<td>비공개</td>
+<td><strong>$11.5M</strong> [2차+SEC]</td>
+<td>Seed(USV), 2026-10 발표</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>10</td>
+<td>General Legal</td>
+<td>W26</td>
+<td>AI 기반 로펌 (계약서 정액)</td>
+<td>비공개</td>
+<td><strong>$11.5M</strong> [2차]</td>
+<td>Seed+Pre(Audacious), 2026-03</td>
+<td>15–25</td>
+</tr>
+<tr class="even">
+<td>11</td>
+<td>Pocket</td>
+<td>W26</td>
+<td>휴대폰 부착형 AI 녹음 기기 (하드웨어)</td>
+<td>~$200M [미검증]</td>
+<td><strong>$11M</strong> [검증]</td>
+<td>$11M(Accel), 2026-06</td>
+<td>15–35</td>
+</tr>
+<tr class="odd">
+<td>12</td>
+<td>Stilta</td>
+<td>W26</td>
+<td>특허 소송·수익화 에이전트</td>
+<td>비공개</td>
+<td><strong>$10.5M</strong> [검증]</td>
+<td>Seed(a16z), 2026-05</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>13</td>
+<td>OpenRelay (구 VectorLay)</td>
+<td>S26</td>
+<td>여러 칩에 걸친 분산 추론 클라우드</td>
+<td>비공개</td>
+<td><strong>$10M</strong> [검증]</td>
+<td>Seed(Uncork), 2026-09–10</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>14</td>
+<td>Robocurve</td>
+<td>S26</td>
+<td>실제 로봇으로 AI 모델을 평가하는 독립 기관</td>
+<td>비공개</td>
+<td><strong>$10M</strong> [검증]</td>
+<td>Seed(Initialized)</td>
+<td>비공개</td>
+</tr>
+<tr class="even">
+<td>15</td>
+<td>Aseon Labs</td>
+<td>X26</td>
+<td>로보택시 정비 거점 (하드웨어)</td>
+<td>비공개</td>
+<td><strong>$10M</strong> [검증]</td>
+<td>Seed(Crane)</td>
+<td>비공개</td>
+</tr>
+<tr class="odd">
+<td>16</td>
+<td>Moritz</td>
+<td>W26</td>
+<td>AI 기반 로펌 (당일 처리)</td>
+<td>비공개</td>
+<td><strong>$9M</strong> [검증]</td>
+<td>Seed(20VC 등), 2026-05</td>
+<td>10</td>
+</tr>
+<tr class="even">
+<td>17</td>
+<td>Context.dev</td>
+<td>S26</td>
+<td>에이전트용 웹 데이터 API</td>
+<td>비공개</td>
+<td><strong>$9M</strong></td>
+<td>Seed(General Catalyst)</td>
+<td>비공개</td>
+</tr>
+<tr class="odd">
+<td>18</td>
+<td>Human Archive</td>
+<td>W26</td>
+<td>촉각까지 기록하는 로봇 학습 데이터</td>
+<td>비공개</td>
+<td><strong>$8.2M</strong> [2차]</td>
+<td>Seed(Wing·NVP)</td>
+<td>100</td>
+</tr>
+<tr class="even">
+<td>19</td>
+<td>Sazabi</td>
+<td>X26</td>
+<td>AI 기반 장애 모니터링·자동 수정</td>
+<td>비공개</td>
+<td><strong>$8M</strong> [검증]</td>
+<td>비공개</td>
+<td>비공개</td>
+</tr>
+<tr class="odd">
+<td>20</td>
+<td>Agentcard</td>
+<td>S26</td>
+<td>AI 에이전트용 결제 카드</td>
+<td>비공개</td>
+<td><strong>$8M</strong> [2차]</td>
+<td>Seed(Peak XV·Fin Capital·YC), 2026-11</td>
+<td>4</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>순위 해설</strong></p>
+<ul>
+<li><strong>Pocket:</strong> 투자금 기준으로는 11위입니다. 하지만
+<em>실적은 2026 배치 중 가장 큽니다</em>. 회사 주장으로는 연환산 매출 약
+$100M, 기기 30만 대 이상입니다. 실적까지 반영하면 1~2위로 볼 수
+있습니다.</li>
+<li><strong>13–15위 동률($10M):</strong> 연환산 매출 $10M 이상(회사 주장)인 OpenRelay를 앞에 두고 Robocurve, Aseon Labs 순으로 놓았습니다.</li>
+<li><strong>16–17위($9M), 19–20위($8M) 동률:</strong> 실적이 공개되지 않아 순서는 임의에 가깝습니다.</li>
+<li><strong>2026-12-13 갱신:</strong> Tolmo($22M, 2026-06)가 지난판에서 빠져 있었습니다. 4위로 넣으면서 Atomarine 이하가 한 칸씩 내려갔고, Complir·Clara가 Paradev 앞에 들어왔습니다.</li>
+</ul>
+<p><strong>순위 밖 주목 기업</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>기업</th>
+<th>배치</th>
+<th>내용</th>
+<th>투자</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Didit</td>
+<td>W26</td>
+<td>AI 기반 신원 확인·사기 방지 API. 고객 1,500곳 이상 [회사 주장]. 21위 후보</td>
+<td>누적 $7.5M (Seed $6M)</td>
+</tr>
+<tr class="even">
+<td>Perit.AI</td>
+<td>F26</td>
+<td>전문가가 만든 멀티모달 학습 데이터, 47명</td>
+<td>$5M. F26 공개 투자 중 최대</td>
+</tr>
+<tr class="odd">
+<td>Boat</td>
+<td>F26</td>
+<td>에이전트용 클라우드 PC, 3명</td>
+<td>금액 비공개</td>
+</tr>
+<tr class="even">
+<td>Lamb Labs</td>
+<td>S26</td>
+<td>모델 가중치를 칩에 새긴 추론 칩</td>
+<td>~$500K</td>
+</tr>
+<tr class="odd">
+<td>Dipole Labs</td>
+<td>S26</td>
+<td>AI 클러스터용 광 스위치</td>
+<td>비공개</td>
+</tr>
+<tr class="even">
+<td>Nori Robotics</td>
+<td>S26</td>
+<td>$1,688 양팔 가정용 로봇</td>
+<td>비공개</td>
+</tr>
+<tr class="odd">
+<td>The Subvocal Company</td>
+<td>F26</td>
+<td>소리 내지 않고 입 모양만으로 입력하는 레이더 안경</td>
+<td>$1.3M</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="b-3-기업별-상세-분석">3. 기업별 상세 분석</h2>
+<h3 id="b-1-tasklet-x26--업무를-맡아-처리하는-클라우드-에이전트">1.
+Tasklet (X26) — 업무를 맡아 처리하는 클라우드 에이전트</h3>
+<blockquote>
+<p>쉽게 풀어 쓴 별도 설명: <a href="tasklet.html">Tasklet 쉽게 이해하기</a> — 전체 구조도(계기 → Claude 대화로 움직이는 에이전트 → 커넥터·샌드박스·브라우저 인터페이스 → 회사 앱, 승인 게이트), Zapier·Make·UiPath·Lindy와의 비교, 기술 구조 7가지, 가상의 작업 예시, 가격과 리스크.</p>
+</blockquote>
+<ul>
+<li><strong>하는 일:</strong> 사용자가 업무를 자연어로 설명하면,
+에이전트가 그 업무를 <em>맡아서</em> 계속 처리합니다. 실행 계기는 일정,
+웹훅, 이메일, Slack 메시지입니다.</li>
+<li><strong>풀려는 문제:</strong> 지식 노동의 반복 업무를 자동화하려면
+지금은 누군가 흐름도를 짜야 합니다. 그렇게 만든 자동화는 예외 상황이
+생기면 깨집니다.</li>
+<li><strong>차별화</strong>
+<ul>
+<li><strong>기존 방식과 한계</strong>
+<ul>
+<li>Zapier, Make, n8n: 정해진 흐름도대로만 움직이는 자동화입니다. 예외
+상황에서 깨지고, 만드는 사람이 필요합니다.</li>
+<li>UiPath(RPA): 화면을 조작하는 스크립트라 깨지기 쉽고, 도입 작업이
+무겁습니다.</li>
+<li>Lindy, Relevance AI: 에이전트 빌더지만 여전히 템플릿과 흐름
+중심입니다.</li>
+</ul></li>
+<li><strong>Tasklet의 기술 접근</strong>
+<ul>
+<li>에이전트 하나가 오래 유지되는 <em>Claude 대화</em> 하나입니다.
+파인튜닝 없이 프롬프트와 도구 호출로 동작합니다 (Anthropic 사례 연구)
+[검증].</li>
+<li>미리 만든 커넥터가 약 3,000개 있고, 어떤 HTTP API나 MCP 서버에도
+붙습니다. 에이전트가 API 문서를 읽고 <em>그 자리에서 커넥터를
+만듭니다</em>.</li>
+<li>에이전트마다 <em>격리된 클라우드 컴퓨터</em>(파일시스템, DB,
+브라우저)가 주어집니다. API가 없는 시스템은 브라우저로 처리합니다.</li>
+<li>에이전트별 권한 설정과 사람 승인 단계가 있습니다.</li>
+</ul></li>
+<li><strong>업무에 끼워 넣는 방식:</strong> Zapier·Make 워크플로와 RPA
+스크립트를 대체합니다.</li>
+</ul></li>
+<li><strong>투자</strong>
+<ul>
+<li>약 $20M(USV·Lightspeed 리드, YC·Jeff Dean·Collison 형제 참여),
+기업가치 $175M, 2026-04 [회사 주장/2차]</li>
+<li>총 투자금 $29.5M (YC 채용 페이지) [회사 주장]</li>
+<li>2026-07 $13M 브리지 투자, 2026-10 기업가치 $500M에 $12.8M 투자설이
+있습니다. 둘 다 출처가 하나뿐입니다 [미검증].</li>
+</ul></li>
+<li><strong>특이점</strong>
+<ul>
+<li>창업자 Andrew Lee는 <strong>Firebase 창업자</strong>(Google에
+매각)이자 Shortwave CEO입니다. <em>연쇄 창업자</em>라는 점이 높은
+기업가치의 근거입니다.</li>
+<li>2026년 4월 초 연환산 매출 $5M 이상, 1분기 성장률 1,200%라고
+밝혔습니다 [회사 주장]. Sacra는 5월 약 $10M으로 추정했습니다
+[미검증].</li>
+<li>인원 8–9명으로 기업가치 $175M입니다.</li>
+</ul></li>
+<li>출처: <a href="https://claude.com/customers/tasklet">Anthropic
+사례</a> · <a
+href="https://traded.co/deals/national/all/sale/tasklet-secures-20-million-investment-from-union-square-ventures-and-lightspeed-at-175-million-valuation/">traded.co</a>
+· <a href="https://www.ycombinator.com/companies/tasklet-2">YC</a></li>
+</ul>
+<h3 id="b-2-luel-w26--권리를-확보한-멀티모달-학습-데이터-마켓">2. Luel
+(W26) — 권리를 확보한 멀티모달 학습 데이터 마켓</h3>
+<blockquote>
+<p>쉽게 풀어 쓴 별도 설명: <a href="luel.html">Luel 쉽게 이해하기</a> — 전체 구조도(연구소 명세 → 참여자 앱 미션 → 수집·센서 동기화 → 다단계 검수 → 동의·출처 기록 → 학습 → 모델), 웹 크롤링·라이선스 계약·Scale AI·Kled와의 비교, 구매자와 참여자 양쪽의 흐름, 가상의 주문 예시, 사업 현황과 리스크.</p>
+</blockquote>
+<ul>
+<li><strong>하는 일:</strong> AI 연구소가 필요한 데이터셋 명세를 올리면,
+Luel이 96개국 50만 명 이상의 참여자에게서 음성·영상·행동 데이터를
+모읍니다 [회사 주장]. 데이터는 <em>출처와 라이선스 기록</em>을 붙여
+납품합니다.</li>
+<li><strong>풀려는 문제:</strong> 웹 크롤링이나 계약으로 얻은 데이터는
+저작권과 출처 리스크가 있습니다. 반면 동의를 받은 대규모 원본 멀티모달
+데이터는 구하기 어렵습니다.</li>
+<li><strong>차별화</strong>
+<ul>
+<li><strong>기존 방식과 한계</strong>
+<ul>
+<li>Scale AI, Surge: 전문가 라벨링과 RLHF 중심이라 대규모 원본 멀티모달
+데이터는 다루지 않습니다.</li>
+<li>Mercor: 전문가 계약직을 중개합니다.</li>
+<li>웹 크롤링, Reddit 같은 데이터 라이선스 계약: 저작권과 출처 문제가
+남습니다.</li>
+</ul></li>
+<li><strong>Luel의 접근</strong>
+<ul>
+<li>설계 단계부터 <em>동의와 출처 증명</em>을 넣었습니다.</li>
+<li>품질검수 파이프라인이 제출물 100만 건 이상을 처리했습니다 [회사
+주장].</li>
+<li>감사에 대비한 출처 기록을 함께 줍니다.</li>
+</ul></li>
+<li><strong>업무에 끼워 넣는 방식:</strong> SDK가 아니라 <em>데이터와
+문서</em>를 연구소 데이터팀에 납품합니다.</li>
+<li><strong>경쟁:</strong> 직접 경쟁사 Kled AI가 Luel이 자기 모델을
+베꼈다고 공개적으로 문제를 제기했습니다.</li>
+</ul></li>
+<li><strong>투자:</strong> $31.2M Seed(General Catalyst·Lightspeed 공동
+리드, SV Angel·Bloomberg Beta 참여), 2026-05 [검증. 리드는 매체마다
+다름]. W26 공개 투자 1위입니다.</li>
+<li><strong>기업가치:</strong> Dealroom 추정 $100–250M [미검증]</li>
+<li><strong>2025와의 연결:</strong> AfterQuery가 <em>텍스트 추론</em>
+데이터로 $3.2B가 된 뒤, <em>멀티모달 원본 데이터</em>로 같은 시장을
+노리는 후속 세대입니다.</li>
+<li>출처: <a
+href="https://startupsdigest.com/posts/luel-raises-31m-seed/">startupsdigest</a>
+· <a href="https://www.ycombinator.com/companies/luel">YC</a></li>
+</ul>
+<h3 id="b-3-ploy-x26--웹사이트콘텐츠광고-마케팅-에이전트">3. Ploy (X26) —
+웹사이트·콘텐츠·광고 마케팅 에이전트</h3>
+<ul>
+<li><strong>하는 일:</strong> 여러 에이전트가 자사와 경쟁사 사이트를
+감시합니다. 그 결과로 페이지를 만들고 고치며, 콘텐츠를 쓰고, 광고를
+집행·최적화하고, CRM과 동기화합니다. 제품은 Ploy Web, Grow,
+Ads입니다.</li>
+<li><strong>차별화</strong>
+<ul>
+<li><strong>기존 방식과 한계</strong>
+<ul>
+<li>Webflow, Framer: 사람이 직접 조작하는 사이트 빌더입니다.</li>
+<li>HubSpot: 운영자가 필요한 CRM·마케팅 자동화입니다.</li>
+<li>Jasper, Copy.ai: 콘텐츠 생성만 합니다.</li>
+<li>결과적으로 사이트, 콘텐츠, 광고를 각각 다른 사람과 도구가
+맡습니다.</li>
+</ul></li>
+<li><strong>Ploy의 접근:</strong> 사이트, 콘텐츠, 광고를 <em>하나의
+에이전트 시스템</em>이 처음부터 끝까지 맡습니다.</li>
+<li><strong>근거:</strong> 고객 사례가 있습니다. Hex는 특정 기업을
+겨냥한 마케팅 페이지에, Clay는 대량 SEO 페이지에 씁니다.</li>
+</ul></li>
+<li><strong>투자:</strong> $27M Seed(First Round·YC 공동 리드, Lenny
+Rachitsky·Sherwin Wu 엔젤), 2026-06 [검증]</li>
+<li><strong>특이점:</strong> 단독 창업자 Bryant Chou는 <strong>Webflow
+공동창업자이자 전 CTO</strong>입니다. Webflow의 CMS와 호스팅을 만든
+사람이 <em>사람 대신 에이전트가 사이트를 운영하는</em> 제품을 만든
+셈입니다. Tasklet처럼 <em>연쇄 창업자</em> 프리미엄 사례입니다.</li>
+<li>출처: <a href="https://ploy.ai/blog/ploy-raises-27m">Ploy 블로그</a>
+· <a
+href="https://www.techtimes.com/articles/319406/20260630/webflows-bryant-chou-bets-ai-favors-40-year-old-founder-ploy-raises-27-million.htm">TechTimes</a></li>
+</ul>
+<h3 id="b-4-atomarine-s26--해상-부유식-ai-데이터센터-하드웨어">5.
+Atomarine (S26) — 해상 부유식 AI 데이터센터 (하드웨어)</h3>
+<ul>
+<li><strong>하는 일:</strong> 75–100MW급 데이터센터 바지선을 <em>한
+생산라인에서 표준화해</em> 만듭니다. 완성된 바지선은 해안에서 10–12해리
+밖으로 예인합니다.</li>
+<li><strong>풀려는 문제:</strong> 육상 데이터센터는 전력망 연결 대기와
+지역 주민 반대에 막힙니다. 회사는 2025년 이후 계획된 프로젝트의 절반
+이상이 반대로 무산됐다고 주장합니다 [회사 주장].</li>
+<li><strong>하드웨어 구성</strong>
+<ul>
+<li>전력은 옆에 정박한 <em>전력선</em>에서 받습니다. 장기적으로는
+소형모듈원자로(SMR)를, 2028년 예정 파일럿에서는 가스 발전을 쓴다고
+보도됐습니다.</li>
+<li>냉각은 바닷물로 합니다.</li>
+<li>"여러 SMR 업체"와 협력하고 있고 [회사 주장], 개념 증명을
+마쳤습니다.</li>
+</ul></li>
+<li><strong>차별화</strong>
+<ul>
+<li><strong>기존 방식과 한계</strong>
+<ul>
+<li>Equinix, Digital Realty, QTS: 육상 건설이라 전력망 연결과 인허가에
+수년이 걸립니다.</li>
+<li>Microsoft Project Natick(해저), Nautilus Data Technologies(부유식):
+수랭 효과는 입증했지만 규모가 작고 전력망에 의존했습니다.</li>
+</ul></li>
+<li><strong>Atomarine의 접근:</strong> 공장에서 만든 바지선에 <em>자체
+전력</em>을 붙였습니다. 2배 또는 4배 빠르게 배치할 수 있다고 주장하는데,
+YC 페이지에 두 수치가 모두 있어 서로 맞지 않습니다.</li>
+<li><strong>업무에 끼워 넣는 방식:</strong> 하이퍼스케일러와 AI 연구소에
+연산 용량을 팝니다. 육상 코로케이션의 대체재입니다.</li>
+</ul></li>
+<li><strong>투자:</strong> $19M Seed(<strong>YC가 직접 리드</strong>,
+Pantera·Seven Seven Six 등 참여), 2026-11 [검증]</li>
+<li><strong>리스크:</strong> 염분에 의한 부식과 장기 신뢰성 문제가
+지적됩니다 (Tom's Hardware). 구속력 없는 고객 LOI가 $4B 이상이라고
+하지만 [회사 주장], 실제 가동은 2028년 이후입니다.</li>
+<li><strong>특이점:</strong> MIT 학생 2명이 창업했습니다. 2026년 "AI
+데이터센터·전력" 흐름의 대표 사례입니다.</li>
+<li>출처: <a
+href="https://datacenterdynamics.com/en/news/atomarine-raises-19m-for-nuclear-powered-floating-data-centers">DCD</a>
+· <a
+href="https://www.tomshardware.com/tech-industry/data-centers/startup-plans-to-put-nuclear-powered-data-centers-in-the-sea-modular-units-could-be-much-faster-to-deploy-but-questions-about-reliability-and-longevity-remain">Tom's
+Hardware</a> · <a
+href="https://www.ycombinator.com/companies/atomarine">YC</a></li>
+</ul>
+<h3 id="b-5-drafted-x26--주택-설계도-생성-모델">6. Drafted (X26) — 주택
+설계도 생성 모델</h3>
+<ul>
+<li><strong>하는 일:</strong> <em>자체 개발한 멀티모달 생성 모델</em>로
+주택 설계를 만듭니다. 사용자가 스케치와 공간 정보를 넣으면 앞뒤가 맞는
+평면도와 입면도를 2D·3D로 보여 줍니다. 현재는 단층이고, 복층은 개발
+중입니다.</li>
+<li><strong>차별화</strong>
+<ul>
+<li><strong>기존 방식과 한계</strong>
+<ul>
+<li>건축가: 몇 주가 걸리고 비쌉니다.</li>
+<li>기성 설계도 카탈로그: 맞춤이 안 됩니다.</li>
+<li>범용 이미지 생성 모델: <em>실제로 지을 수 없는</em> 그림이
+나옵니다.</li>
+</ul></li>
+<li><strong>Drafted의 접근:</strong> 주택 설계에 특화해 학습한 모델이
+<em>구조화된 설계 데이터</em>를 만듭니다.</li>
+<li><strong>업무에 끼워 넣는 방식:</strong> CAD와 PDF로 내보낼 수 있어,
+시공사나 건축가가 쓰던 도구에서 바로 이어서 작업합니다.</li>
+</ul></li>
+<li><strong>실적:</strong> 한 달 동안 사용자 12만 명, 설계도 32.5만 건
+이상이라고 밝혔습니다 [회사 주장].</li>
+<li><strong>투자:</strong> $16M Seed(Buckley Ventures, YC·Ben
+Silbermann(Pinterest 창업자)·Ryan Tedder 참여), 2026-05 [검증]. 총
+$17.5M입니다. 직전 $1.65M 라운드의 기업가치는 $35M이었습니다 [2차].</li>
+<li><strong>특이점:</strong> 2026년 Top20 중 드문
+<em>소비자·부동산(프롭테크)</em> 회사입니다. 범용 모델이 아니라 <em>자체
+모델을 학습</em>한다는 점도 2026 상위권에서는 드뭅니다.</li>
+<li>출처: <a
+href="https://dealroom.co/news/130402-drafted-raises-16m-seed-to-bring-vibe-coding-to-home-design/">Dealroom
+뉴스</a> · <a
+href="https://www.ycombinator.com/companies/drafted">YC</a></li>
+</ul>
+<h3 id="b-6-paradev-x26-구-superset--코딩-에이전트-병렬-실행-도구">9.
+Paradev (X26, 구 Superset) — 코딩 에이전트 병렬 실행 도구</h3>
+<ul>
+<li><strong>하는 일:</strong> Claude Code, Codex, OpenCode 같은 코딩
+에이전트 여러 개를 <em>동시에</em> 돌리는 오픈소스(MIT) 데스크톱
+앱입니다.</li>
+<li><strong>차별화</strong>
+<ul>
+<li><strong>기존 방식과 한계</strong>
+<ul>
+<li>Cursor, Windsurf: 에이전트 하나 중심의 IDE입니다.</li>
+<li>Conductor: 병렬 실행을 하지만 Mac 전용이고 소스가 비공개입니다.</li>
+<li>터미널 tmux: 수동으로 관리해야 합니다.</li>
+</ul></li>
+<li><strong>Paradev의 기술 접근</strong>
+<ul>
+<li>작업마다 <em>별도의 git 작업 폴더(worktree)와 브랜치</em>를 줘서
+에이전트끼리 서로의 코드를 덮어쓰지 않게 합니다.</li>
+<li>특정 에이전트에 묶이지 않고, 소스가 공개돼 있습니다.</li>
+</ul></li>
+<li><strong>업무에 끼워 넣는 방식:</strong> 개발자가 이미 쓰는 코딩
+에이전트를 그대로 가져와 <em>관리하는 층</em>입니다. 팀 요금은 사용자당
+월 $20이고 클라우드 사용 시간이 포함됩니다.</li>
+</ul></li>
+<li><strong>실적:</strong> 포춘 500 기업 8곳 중 1곳의 개발자가 쓴다고
+밝혔습니다 [회사 주장].</li>
+<li><strong>투자:</strong> $11.5M Seed(USV, YC 참여). SEC Form D에 첫
+판매일이 7/31로 적혀 있고, 발표는 2026-10입니다 [2차+SEC]</li>
+<li><strong>특이점:</strong> 인원 4명입니다. 창업자 3명이 모두 <em>전직
+YC 회사 CTO</em>입니다. 2025년이 "에이전트를 만드는 도구"(Mastra)의
+해였다면, 2026년에는 "여러 에이전트를 운영하는 도구"로 한 단계
+나아갔습니다.</li>
+<li>출처: <a
+href="https://automater.ai/news/paradev-superset-rebrand-11-5m-seed-parallel-coding-agents/">automater</a>
+· <a href="https://www.ycombinator.com/companies/paradev">YC</a></li>
+</ul>
+<h3 id="b-7-general-legal-w26--ai-기반-로펌-계약서-정액">10. General Legal
+(W26) — AI 기반 로펌 (계약서 정액)</h3>
+<ul>
+<li><strong>하는 일:</strong> <em>면허를 가진 로펌</em>입니다. 계약서
+작성·검토·협상을 <strong>정액 $500, 1시간 이내</strong>로 처리하고,
+결과물은 Slack으로 전달합니다.</li>
+<li><strong>차별화</strong>
+<ul>
+<li><strong>기존 방식과 한계</strong>
+<ul>
+<li>대형 로펌과 전통적인 로펌: 시간당 과금이라 며칠이 걸립니다.</li>
+<li>Harvey, Legora: 변호사에게 <em>소프트웨어를 팔 뿐</em>이고, 결과물을
+파는 것은 아닙니다.</li>
+</ul></li>
+<li><strong>General Legal의 접근:</strong> AI가 실제 작업을 하고,
+로펌으로서 <em>결과에 책임을 지며</em>, 정액으로 받습니다. 2025년
+Harper(보험 중개)와 같은 "서비스를 직접 수행하는" 모델을 법률 분야에
+적용한 것입니다.</li>
+<li><strong>업무에 끼워 넣는 방식:</strong> 고객 회사의 Slack 채널
+안에서 외부 법무팀처럼 일합니다.</li>
+</ul></li>
+<li><strong>실적:</strong> 연환산 매출 $2M (Bloomberg Law 인용)
+[2차/회사 주장]</li>
+<li><strong>투자:</strong> Seed+Pre-seed 합산 $11.5M(Audacious Ventures
+리드), 2026-03 [2차]</li>
+<li>출처: <a
+href="https://seedtable.com/companies/general-legal">seedtable</a> · <a
+href="https://general.legal/newsroom">General Legal 뉴스룸</a></li>
+</ul>
+<h3 id="b-8-pocket-w26--휴대폰-부착형-ai-녹음-기기-하드웨어">11. Pocket
+(W26) — 휴대폰 부착형 AI 녹음 기기 (하드웨어)</h3>
+<ul>
+<li><strong>하는 일:</strong> 화면이 없는 원형 기기를 휴대폰 뒷면에
+MagSafe나 접착 링으로 붙입니다. 대면 대화와 <em>통화</em>를 녹음하면,
+앱이 녹취록·요약·할 일 목록으로 바꿔 줍니다.</li>
+<li><strong>하드웨어 구성</strong>
+<ul>
+<li>마이크
+<ul>
+<li>듀얼 마이크로 주변 대화를 녹음합니다.</li>
+<li><em>접촉식 마이크</em>가 휴대폰 몸체의 진동으로 통화 음성을
+잡습니다.</li>
+</ul></li>
+<li>처리 위치
+<ul>
+<li><strong>기기에서:</strong> 녹음과 로컬 저장을 하므로 오프라인에서도
+작동합니다.</li>
+<li><strong>클라우드에서:</strong> 휴대폰 앱과 동기화한 뒤 받아쓰기와
+요약을 합니다. 리뷰에서 확인된 내용이고, 회사가 처리 위치를 공식적으로
+밝힌 적은 없습니다.</li>
+</ul></li>
+<li>칩과 사용하는 AI 모델은 공개되지 않았습니다.</li>
+<li><strong>수익 구조:</strong> 기기 판매에 소프트웨어 구독을
+더합니다.</li>
+</ul></li>
+<li><strong>차별화</strong>
+<ul>
+<li><strong>기존 방식과 한계</strong>
+<ul>
+<li>Plaud NotePin·Note: 시장 1위지만 카드형·펜던트형이라 따로 챙겨
+다녀야 합니다.</li>
+<li>Limitless Pendant(Meta 인수), Bee(Amazon 인수): 항상 켜져 있는
+웨어러블이라 사생활 우려가 있고, 빅테크 플랫폼에 묶여 있습니다.</li>
+<li>Otter 같은 휴대폰 앱: iOS에서는 통화 녹음이 사실상 안 됩니다.</li>
+</ul></li>
+<li><strong>Pocket의 접근:</strong> <em>휴대폰에 붙어 있으니 늘 함께
+다니고</em>, 접촉식 마이크로 통화까지 녹음하며, 소비자 기기 가격입니다.
+가격은 $129로 보도되는데 매체마다 다릅니다.</li>
+</ul></li>
+<li><strong>투자:</strong> $11M(Accel 리드, YC·Peak XV·Guillermo
+Rauch(Vercel)·Mati Staniszewski(ElevenLabs) 참여), 2026-06 [검증].
+매체에 따라 Seed 또는 Series A로 표기합니다.</li>
+<li><strong>실적 (모두 회사 주장)</strong> | 시점 | 판매량 | 연환산 매출
+| |---|---|---| | 2026년 초 | 3만 대 | — | | 데모데이(3월) | — | $27M |
+| 2026-06 | 13만 대 | — | | 2026-08 | 27만 대 이상 | $100M | | 2026-09 |
+30만 대 | — |
+<ul>
+<li>YC 채용 공고에는 "연환산 매출 $100M, 30만 대 이상"이라고 적혀
+있습니다.</li>
+</ul></li>
+<li><strong>기업가치:</strong> 데모데이 당시 약 $200M이라는 보도가
+있습니다 [미검증].</li>
+<li><strong>특이점:</strong> 2026 배치에서 <em>가장 큰 매출을 주장하는
+회사</em>이자, <em>하드웨어로 수익을 낸</em> 드문 사례입니다. 인원은
+15–35명입니다.</li>
+<li>출처: <a href="https://www.ycombinator.com/companies/pocket">YC</a>
+· <a
+href="https://techcrunch.com/2026/06/29/pocket-raises-11m-in-bet-on-rising-demand-for-ai-note-taking-devices/">TechCrunch</a>
+· <a href="https://www.arr.club/pocket">arr.club</a> · <a
+href="https://www.maestrolabs.com/pocket-ai-review">리뷰</a></li>
+</ul>
+<h3 id="b-9-stilta-w26--특허-소송수익화-에이전트">12. Stilta (W26) — 특허
+소송·수익화 에이전트</h3>
+<ul>
+<li><strong>하는 일:</strong> 특허 번호를 넣으면 에이전트가 충돌·침해
+사례를 찾고 출원·소송 이력을 모읍니다. 특허 1.8억 건, 논문 2.5억 건,
+보관된 웹페이지 1조 건 이상을 근거로 분석합니다.</li>
+<li><strong>차별화</strong>
+<ul>
+<li><strong>기존 방식과 한계</strong>
+<ul>
+<li>PatSnap, Derwent: 검색 데이터베이스라 분석가가 직접 판단해야
+합니다.</li>
+<li>소송 전문 로펌: 법률 보조 인력이 수작업으로 처리합니다.</li>
+</ul></li>
+<li><strong>Stilta의 접근:</strong> 기업이 <em>쓰지 않고 묵혀 둔
+특허</em>에서 침해 사례와 수익화 기회를 에이전트가 스스로 찾아냅니다.
+검색 도구가 아니라 <em>특허를 돈으로 바꾸는 도구</em>입니다.</li>
+</ul></li>
+<li><strong>투자:</strong> $10.5M Seed(a16z 리드, YC 참여,
+Legora·OpenAI·Lovable 소속 엔젤), 2026-05 [검증]</li>
+<li><strong>특이점:</strong> 스톡홀름에 있고 인원은 4명입니다. 창업자
+4명이 모두 전직 McKinsey 엔지니어입니다. Spott(2025, 벨기에)에 이어
+<em>유럽 팀이 YC를 거쳐 미국 최상위 VC의 투자를 받은</em>
+사례입니다.</li>
+<li>출처: <a
+href="https://techcrunch.com/2026/05/19/legal-tech-announced-stilta-announces-10m-seed-backed-by-yc-and-a16z-months-after-launch/">TechCrunch</a>
+· <a
+href="https://www.lawnext.com/2026/05/stilta-a-stockholm-startup-bringing-agentic-ai-to-patent-litigation-raises-10-5m-seed-led-by-andreessen-horowitz.html">LawNext</a></li>
+</ul>
+<h3
+id="b-10-openrelay-s26-구-vectorlay--여러-칩에-걸친-분산-추론-클라우드">13.
+OpenRelay (S26, 구 VectorLay) — 여러 칩에 걸친 분산 추론 클라우드</h3>
+<ul>
+<li><strong>하는 일:</strong> "추론 전송 네트워크"를 운영합니다. 실제
+서비스의 추론 요청을 <strong>NVIDIA, TPU, Trainium, AMD</strong>
+하드웨어가 있는 20곳 이상의 연산 거점에 나눠 보냅니다.</li>
+<li><strong>풀려는 문제:</strong> 추론 비용이 크고, 특정 칩과 특정
+업체에 묶여 있습니다.</li>
+<li><strong>차별화</strong>
+<ul>
+<li><strong>기존 방식과 한계</strong>
+<ul>
+<li>Together AI, Fireworks, Baseten: 주로 <em>자사 NVIDIA
+장비</em>에서만 돌립니다.</li>
+<li>OpenRouter: <em>모델 API 사이</em>에서 요청을 나눌 뿐, <em>하드웨어
+사이</em>에서는 나누지 않습니다.</li>
+</ul></li>
+<li><strong>OpenRelay의 접근:</strong> CDN처럼 <em>여러 하드웨어와 거점
+사이의 가격 차이</em>를 활용합니다. 고객은 특정 가속기나 업체에 묶이지
+않고, 추론 비용을 최대 20% 줄일 수 있다고 합니다 [회사 주장].</li>
+<li><strong>업무에 끼워 넣는 방식:</strong> 추론 API 형태입니다. 기존
+단일 업체 추론 서비스를 대체하거나 함께 씁니다.</li>
+<li><strong>2025와의 연결:</strong> Wafer와 Luminal(2025)이 <em>칩
+하나의 성능을 끌어올리는</em> 방식이라면, OpenRelay는 <em>여러 칩
+사이에서 요청을 나눠 보내는</em> 방식으로 같은 "Nvidia 의존 탈피" 문제를
+풉니다.</li>
+</ul></li>
+<li><strong>실적:</strong> 5개월이 안 돼 연환산 매출 $10M 이상, 월 5조
+토큰 이상을 처리한다고 밝혔습니다 [회사 주장].</li>
+<li><strong>투자:</strong> $10M Seed(Uncork 리드, Eniac·Standard Capital
+참여) [검증]. FundedIQ는 $9M으로 적었고, 창업자 LinkedIn에는 $5.2M으로
+나와 있습니다. 앞선 트랜치 금액으로 보입니다.</li>
+<li>출처: <a
+href="https://openrelay.inc/blog/openrelay-raises-10m-seed">OpenRelay
+블로그</a> · <a
+href="https://www.arr.club/signal/openrelay-reached-10m-annualized-revenue-in-under-five-months-raising-10m-seed">arr.club</a>
+· <a href="https://www.ycombinator.com/companies/openrelay">YC</a></li>
+</ul>
+<hr />
+<h2 id="b-3b-이번에-추가한-기업">3-2. 이번에 추가한 기업 상세 (2026-12-13 갱신)</h2>
+<p>지난판에서 빠졌던 Tolmo(4위)와, Top20으로 늘리면서 들어온 회사들입니다. Robocurve(14위), Aseon Labs(15위), Context.dev(17위), Human Archive(18위), Sazabi(19위)는 4장에 기술 내용이 있어 여기서는 생략했습니다.</p>
+<h3 id="b-new-tolmo">4. Tolmo (X26) — 에이전트 기반 애플리케이션 보안</h3>
+<ul>
+<li><strong>하는 일:</strong> 여러 AI 에이전트가 코드, CI, 클라우드, 애플리케이션, 설계 문서에서 보안 문제를 찾고, 우선순위를 정하고, 고칩니다. 사람에게는 필요할 때만 넘깁니다.</li>
+<li><strong>차별화</strong>
+<ul>
+<li><strong>기존 방식과 한계:</strong> Aikido Security(2026-01 기업가치 $1B) 같은 통합 보안 스캐너와 수동 펜테스트는 발견 건수가 많아, 분류와 수정은 사람이 해야 합니다 [분석].</li>
+<li><strong>Tolmo의 기술 접근:</strong> 데이터 저장소, 코드, 배포, 런타임, 외부 도구를 잇는 "Production Knowledge Graph"를 계속 갱신하고, 그 위에서 펜테스트 에이전트, 자산 탐색 에이전트, 수정 에이전트가 일합니다. 수정 에이전트는 코딩 에이전트에 맥락을 넘겨 수정 PR을 제안하고 영향 범위를 추정합니다 [2차].</li>
+<li><strong>2025와의 연결:</strong> Casco(2025)가 <em>공격 테스트</em>를 자동화했다면, Tolmo는 발견부터 <em>수정 PR</em>까지 한 흐름으로 잇습니다.</li>
+</ul></li>
+<li><strong>실적:</strong> 프로덕션 디자인 파트너 40곳 이상 [회사 주장]. 매출과 유료 고객 수는 비공개입니다.</li>
+<li><strong>투자:</strong> $22M Seed(Accel 리드, YC 참여, Datadog CEO Olivier Pomel·Tenable 창업자 Renaud Deraison 등 엔젤), 2026-06 [2차]</li>
+<li><strong>특이점:</strong> 공동창업자들은 Datadog에 매각된 보안 회사 Sqreen 출신이고, 인원은 12명입니다.</li>
+<li>출처: <a href="https://runtimewire.com/article/startup-spotlight-tolmo-puts-the-sqreen-founders-back-on-application-security">RuntimeWire</a> · <a href="https://www.ycombinator.com/companies/tolmo">YC</a></li>
+</ul>
+<h3 id="b-new-complir">7. Complir (X26) — 실물 제품 규제 대응 에이전트</h3>
+<ul>
+<li><strong>하는 일:</strong> 소매업체와 브랜드의 상품 정보를 시장별 규제와 대조하고, 출시에 필요한 문서와 라벨을 만들고, 규제가 바뀌면 영향받는 상품을 표시합니다. 스스로 "실물 제품용 Vanta"라고 소개합니다.</li>
+<li><strong>차별화</strong>
+<ul>
+<li><strong>기존 방식과 한계:</strong> 사내 품질·규제 팀이 스프레드시트와 외부 컨설턴트로 처리해, 국가가 늘수록 비용과 출시 지연이 커집니다 [분석].</li>
+<li><strong>Complir의 접근:</strong> 상품 카탈로그 전체를 시장별 규제와 계속 맞춰 감사에 대비한 상태로 유지합니다.</li>
+<li><strong>근거:</strong> 반복 업무 최대 90% 감소, 제품 변경 1회당 평균 15시간·$700 절감, 출시 기간 3개월 단축 [회사 주장].</li>
+</ul></li>
+<li><strong>투자:</strong> $11M Seed(General Catalyst 리드), 2026-09. 2025-12 Pre-seed $2M을 합쳐 누적 약 $13M [검증]</li>
+<li><strong>특이점:</strong> 코펜하겐, 13명입니다. Spott(2025)·Stilta에 이은 유럽 팀 사례입니다.</li>
+<li>출처: <a href="https://tech.eu/2026/09/16/copenhagens-complir-raises-11m-to-tackle-product-compliance-bottlenecks/">Tech.eu</a> · <a href="https://www.ycombinator.com/companies/complir">YC</a></li>
+</ul>
+<h3 id="b-new-clara">8. Clara (X26) — AI 1차 진료 클리닉</h3>
+<ul>
+<li><strong>하는 일:</strong> AI가 환자 기록을 읽고 처방과 검사 오더 초안을 만들면, 면허를 가진 의사가 최종 승인합니다. 요금은 월 $25·$50·$150이고 보험은 받지 않습니다(HSA·FSA 환급 가능).</li>
+<li><strong>차별화</strong>
+<ul>
+<li><strong>기존 방식과 한계:</strong> One Medical, Teladoc 같은 1차·원격 진료는 의사 시간에 묶여 있고, AI 진료 보조 도구는 의사에게 소프트웨어만 팝니다 [분석].</li>
+<li><strong>Clara의 접근:</strong> General Legal처럼 <em>서비스를 직접 수행</em>하는 모델을 의료에 적용했습니다. 규제 약물은 처방하지 않습니다.</li>
+</ul></li>
+<li><strong>투자:</strong> $12M Pre-seed(YC, A.Capital, SV Angel, Liquid 2 참여), 2026-06 [2차]</li>
+<li><strong>특이점:</strong> Circle Medical을 만든 George Favvas가 창업했습니다. 인원 9명이고, 매출과 사용자 수는 공개되지 않았습니다.</li>
+<li>출처: <a href="https://dealroom.co/news/134983-circle-medical-founders-launch-clara-ai-primary-care-with-12m/">Dealroom 뉴스</a> · <a href="https://ycombinator.com/companies/clara-2">YC</a></li>
+</ul>
+<h3 id="b-new-moritz">16. Moritz (W26) — AI 기반 로펌 (당일 처리)</h3>
+<ul>
+<li><strong>하는 일:</strong> 상업 계약 업무를 AI가 처리하고 변호사가 검토해 당일 넘겨 주는 로펌입니다.</li>
+<li><strong>차별화:</strong> General Legal과 같은 "결과물을 파는 로펌" 모델이고, 유럽·미국·호주 고객을 함께 다룹니다. W26에는 AI 로펌이 여럿(General Legal, Moritz, Vector Legal 등) 있어 경쟁이 붙은 분야입니다 [분석].</li>
+<li><strong>실적:</strong> 100곳 이상의 기업이 총 $2B 이상 규모의 계약을 맺도록 지원했다고 밝혔습니다 [회사 주장].</li>
+<li><strong>투자:</strong> $9M(20VC, Urban Innovation Fund, Inception, 유니콘 창업자 20명 참여), 2026-05 [검증]</li>
+<li><strong>특이점:</strong> 오슬로에 있고 인원은 10명입니다.</li>
+<li>출처: <a href="https://tech.eu/2026/05/05/backed-by-y-combinator-and-20-unicorn-founders-moritz-lands-9m/">Tech.eu</a> · <a href="https://www.ycombinator.com/companies/moritz">YC</a></li>
+</ul>
+<h3 id="b-new-agentcard">20. Agentcard (S26) — AI 에이전트용 결제 카드</h3>
+<ul>
+<li><strong>하는 일:</strong> AI 에이전트가 사용자의 카드로 온라인 구매를 하게 해 줍니다. 카드 번호는 에이전트에게 보이지 않고, 사용자는 패스키·Face ID·음성으로 승인합니다. 일회용·재사용 카드 발급과 5,000곳 이상 소매점의 검색·구매 도구도 제공합니다.</li>
+<li><strong>차별화:</strong> 지금은 사용자가 카드 번호를 에이전트에 그대로 넘기는 경우가 많습니다 [분석]. 2025년 Multifactor(계정 공유)와 같은 "에이전트를 위한 X" 흐름의 결제 버전입니다.</li>
+<li><strong>투자:</strong> $8M Seed(Peak XV, Fin Capital, YC; Paul Graham, Tobi Lütke 등 엔젤), 2026-11 [2차]</li>
+<li><strong>특이점:</strong> 인원 4명이고, 거래량이나 매출은 공개되지 않았습니다.</li>
+<li>출처: <a href="https://www.thesaasnews.com/news/agentcard-raises-8m-seed/">The SaaS News</a> · <a href="https://ycombinator.com/companies/agentcard">YC</a></li>
+</ul>
+<hr />
+<h2 id="b-4-순위-밖-주목-기업-물리-ai하드웨어-상세">4. 순위 안팎 주목 기업:
+물리 AI·하드웨어 상세</h2>
+<p>Human Archive(18위), Aseon Labs(15위), Robocurve(14위)는 이번 갱신으로 Top20에 들어왔고, 표의 나머지는 순위 밖입니다. 2026년 트렌드의 핵심이 하드웨어이므로, 하드웨어
+회사는 기술 내용을 조금 더 적었습니다.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>기업</th>
+<th>하드웨어</th>
+<th>소프트웨어와의 관계</th>
+<th>기존 방식과의 차이</th>
+<th>투자</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Human Archive</strong> (W26, 100명)</td>
+<td>직접 만든 <em>웨어러블 녹화 장비</em>. 1인칭 영상, 스테레오 깊이,
+촉각·힘 센서, 몸의 움직임 센서(IMU) 데이터를 동시에 기록</td>
+<td>인도의 인력 파트너를 통해 실제 작업장에 장비를 배치. 수집한 데이터를
+로봇 조작 학습·평가용으로 연구소와 로봇 회사에 판매</td>
+<td>원격조종 데이터 농장은 비싸고 느림. Ego4D 같은 영상 데이터에는
+<em>촉각</em>이 없음</td>
+<td>$8.2M Seed(Wing·NVP 공동 리드) [2차]</td>
+</tr>
+<tr class="even">
+<td><strong>Aseon Labs</strong> (X26)</td>
+<td>옮겨 설치할 수 있는 소형 로봇 <em>정비 거점</em>. 로보택시를
+충전·세척·점검</td>
+<td>로보택시가 차고지까지 빈 차로 오가는 거리를 줄임</td>
+<td>Waymo·Zoox는 대형 차고지에서 사람이 세척함</td>
+<td>$10M Seed(Crane), 시제품 5기 제작용 [검증]. 운영사 계약 없음</td>
+</tr>
+<tr class="odd">
+<td><strong>Robocurve</strong> (S26)</td>
+<td>실제 로봇(젠가, 샌드위치 만들기, "데이터센터 조립" 과제)</td>
+<td>공익법인. 오픈소스 평가 도구 "Inspect Robots" 제공 (영국 AI
+안전연구소 Inspect 기반)</td>
+<td>기존 벤치마크(LIBERO, RoboArena)는 시뮬레이션이거나 회사 자체
+채점</td>
+<td>$10M Seed(Initialized) [검증]</td>
+</tr>
+<tr class="even">
+<td><strong>Lamb Labs</strong> (S26)</td>
+<td>모델 가중치를 하드웨어에 고정한 "모델 처리 장치(MPU)". 현재 FPGA에서
+80억 파라미터 모델을 10W 미만으로 구동, 목표는 1W 미만</td>
+<td>초당 2만 토큰 이상, "전력당 지능 63배"가 목표 [회사 주장]</td>
+<td>GPU, Groq, Cerebras는 프로그래밍이 가능함. 가장 가까운 경쟁사는
+Taalas. 단점은 모델을 바꾸려면 칩을 새로 만들어야 한다는 것</td>
+<td>~$500K [미검증]</td>
+</tr>
+<tr class="odd">
+<td><strong>Dipole Labs</strong> (S26)</td>
+<td>AI 클러스터용 <em>광 회로 스위치</em></td>
+<td>네트워크 연결 구조를 소프트웨어로 바꿔 GPU의 네트워크 대기 시간을
+줄임. GPU 1만 개가 1.25만 개처럼 동작한다고 함 [회사 주장]</td>
+<td>전기 패킷 스위치(Broadcom, NVIDIA InfiniBand), Google 자체 광
+스위치, nEye</td>
+<td>비공개. Cisco Investments 투자설 [미검증]</td>
+</tr>
+<tr class="even">
+<td><strong>Nori Robotics</strong> (S26)</td>
+<td>바퀴로 움직이는 양팔 로봇 Nori A3. 관절 19개,
+<strong>$1,688</strong></td>
+<td>공개 SDK. 가정용에서 개발자 플랫폼으로 방향 전환</td>
+<td>1X NEO, Figure는 약 $2만 이상</td>
+<td>비공개. 판매 약 $50만 [2차]</td>
+</tr>
+<tr class="odd">
+<td><strong>The Subvocal Company</strong> (F26)</td>
+<td><strong>레이더 센서</strong> 안경. 카메라나 근전도(EMG) 없이 소리
+내지 않은 입 모양을 읽음. 분당 200단어 이상이라고 주장</td>
+<td>텍스트로 바꿔 컴퓨터나 AI 비서에 입력. 칩과 기기·클라우드 처리
+분담은 공개되지 않음</td>
+<td>음성 받아쓰기(Whisper, Wispr Flow)는 조용한 곳에서 쓰기 어려움.
+Meta의 EMG 밴드는 손 신호를 읽음</td>
+<td>$1.3M Pre-seed [2차]. $499, 2027년 1분기 출하 예정</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>소프트웨어 주목 기업</strong> (Context.dev 17위, Sazabi 19위는 이번 갱신으로 Top20에 포함)</p>
+<ul>
+<li><strong>Sazabi (X26):</strong> "AI 시대의 Datadog"을 내세웁니다.
+에이전트가 로그·코드·인프라를 감시해 원인을 찾고, Cursor나 Claude Code로
+<em>수정 PR까지 엽니다</em>. Datadog Bits AI, Resolve.ai와 경쟁합니다.
+투자는 $8M [검증]입니다.</li>
+<li><strong>Context.dev (S26):</strong> URL을 넣으면 Markdown, 스크린샷,
+기업 정보, 스키마에 맞춘 JSON을 돌려주는 API입니다. 웹 크롤러 Firecrawl,
+검색 인덱스 Exa와 달리 <em>기업·브랜드 정보 보강</em>까지 API 하나로
+합니다. 고객 800곳 이상 [회사 주장], 투자 $9M입니다.</li>
+<li><strong>Perit.AI (F26, 47명):</strong> 16,000명 이상의 숙련자가 12개
+이상 언어권에서 음성·영상·코드 데이터와 RL 환경을 만듭니다 [회사 주장].
+YC 기간에 매출이 약 $2M에서 $11M 이상으로 늘었다고 하는데, 연환산인지
+누적인지 출처마다 다릅니다. 투자는 $5M입니다.</li>
+<li><strong>Boat (F26, 파리, 3명):</strong> 초 단위로 과금하는
+<em>에이전트용 Ubuntu 가상 PC</em>(브라우저, 데스크톱, Docker
+포함)입니다. 가격은 경쟁사의 약 1/9이라고 주장합니다. 연간 구독 매출 약
+$1.7M, 손익분기 도달이라고 밝혔습니다 [회사 주장]. 단점으로 유럽 리전만
+있고 CPU 전용이라는 점이 지적됩니다.</li>
+</ul>
+<hr />
+<h2 id="b-5-한국인-창업-기업-2026">5. 한국인 창업 기업 (2026)</h2>
+<ul>
+<li><strong>2026 Top20에는 한국인 창업 기업이 없습니다.</strong></li>
+<li><strong>Light Anchor (X26):</strong> 센드버드 출신 박상하 대표가
+이끕니다. YC 이전에 Krew Capital과 A Square에서 투자를 받았고, 전체
+투자는 약 $500K입니다 (CB Insights).
+<ul>
+<li>국내 언론은 "데이터 운영 AI 에이전트" 회사로 소개합니다.</li>
+<li>Threads 게시물 하나는 한국 상품을 Amazon·TikTok에서 파는 AI 기반
+소비재 모델로 연환산 매출 $7M을 냈다고 주장합니다 [미검증].</li>
+<li>두 설명이 서로 맞지 않아 확인이 필요합니다.</li>
+</ul></li>
+<li><strong>2025와 비교하면:</strong> 2025년의 Pickle(W25), HyprNote,
+At(F25)처럼 이번에도 <em>시드 단계 1~2팀</em>에 그칩니다. 한국계 팀이
+상위권에 들지 못하는 상황은 2년째 그대로입니다.</li>
+<li><strong>간접적 연결:</strong> AfterQuery(W25)의 고객 중에 한국 AI
+연구소 Motif Technologies가 있습니다.</li>
+</ul>
+<hr />
+<h2 id="b-6-part-1--part-2-통합-top30-최종-목록">6. Part 1 + Part 2 통합:
+Top40 최종 목록</h2>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>구분</th>
+<th>순위</th>
+<th>기업</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2025 A그룹 (기업가치순)</td>
+<td>1–6</td>
+<td>AfterQuery · Valkai · Kernel · Wafer · Spott · Casco</td>
+</tr>
+<tr class="even">
+<td>2025 B그룹 (투자금순)</td>
+<td>7–20</td>
+<td>Sygaldry · Harper · Halluminate · Mastra · Solidroad · Luminal · F2
+· HUD · Weave · Browser Use · Multifactor · Dedalus Labs · Vulcan ·
+Vybe</td>
+</tr>
+<tr class="odd">
+<td>2026 A그룹</td>
+<td>21</td>
+<td>Tasklet</td>
+</tr>
+<tr class="even">
+<td>2026 B그룹</td>
+<td>22–40</td>
+<td>Luel · Ploy · Tolmo · Atomarine · Drafted · Complir · Clara · Paradev · General Legal · Pocket · Stilta · OpenRelay · Robocurve · Aseon Labs · Moritz · Context.dev · Human Archive · Sazabi · Agentcard</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>분야별로 보면</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>분야</th>
+<th>2025 (20곳)</th>
+<th>2026 (20곳)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>AI 연구소용 데이터·RL 환경</td>
+<td>3곳 (AfterQuery, Halluminate, HUD)</td>
+<td>2곳 (Luel, Human Archive)</td>
+</tr>
+<tr class="even">
+<td>에이전트·개발자 인프라</td>
+<td>7곳</td>
+<td>6곳 (Tasklet, Paradev, OpenRelay, Context.dev, Sazabi, Agentcard)</td>
+</tr>
+<tr class="odd">
+<td>특정 업종 에이전트·서비스</td>
+<td>8곳</td>
+<td>8곳 (Ploy, Tolmo, Drafted, Complir, Clara, General Legal, Stilta, Moritz)</td>
+</tr>
+<tr class="even">
+<td>하드웨어·로봇</td>
+<td>1곳 (Sygaldry)</td>
+<td>4곳 (Atomarine, Pocket, Robocurve, Aseon Labs)</td>
+</tr>
+</tbody>
+</table></div>
+<p>순위 밖까지 넓히면 2026년 하드웨어 비중은 더 큽니다. 순위 밖의 Lamb Labs, Dipole, Nori, Subvocal도 모두 하드웨어 회사입니다.</p>
+<hr />
+<h2 id="b-7-남은-공백">7. 남은 공백</h2>
+<ul>
+<li><strong>2026 상위권 기업가치는 대부분 확인되지 않았습니다.</strong>
+<ul>
+<li>Pocket $200M: 집계 사이트 한 곳의 보도</li>
+<li>Luel: Dealroom 추정치</li>
+<li>Tasklet $500M 후속 라운드: 출처 하나</li>
+</ul></li>
+<li><strong>2026-12-13 갱신에서 빼거나 보류한 것</strong>
+<ul>
+<li>Whitespace(S26): 집계 사이트에 $13M Series A로 나오지만, 2014년에 설립된 다른 회사의 2025-11 라운드로 보여 뺐습니다.</li>
+<li>Cova(S26) $8M: 집계 사이트 한 곳에만 있고 YC 페이지에는 투자 정보가 없어 뺐습니다 [미검증].</li>
+<li>Didit(W26): 발표 기준 누적 $7.5M으로 21위 후보입니다. 집계 사이트의 $8.5M이 맞다면 Top20에 들어갑니다.</li>
+<li>Tasklet 총 투자금: YC 채용 페이지 $29.5M과 Dealroom $13.1M이 서로 다릅니다.</li>
+<li>Apollo Atomics(X26, $31.1M)는 AI가 아닌 원자로 회사라 지난판처럼 뺐습니다.</li>
+</ul></li>
+<li><strong>F26</strong> 투자 발표는 2027년 1분기까지 계속 나올 것으로
+보입니다. 이후 갱신하는 것을 권합니다.</li>
+<li><strong>배치 규모와 AI 비중</strong>은 외부 집계라 방법에 따라
+편차가 큽니다. 그래서 범위로 표기했습니다.</li>
+<li><strong>YC Lightcone 팟캐스트 수치</strong>(하드테크 8%→20% 등)는
+2차 요약입니다. 원문 녹취는 확인하지 못했습니다.</li>
+<li><strong>비교 항목은 [분석]입니다.</strong> "기존 방식과 한계" 부분의
+일부는 회사 설명과 시장 지식을 바탕으로 작성자가 해석한 것입니다.</li>
+</ul>
+</article></div>
+</section>
+<footer class="band"><div class="wrap">작성일 2026-12-12, 2026 배치 Top20 확장 2026-12-13. 수치에는 [검증]·[2차]·[회사 주장]·[미검증]·[분석] 등급을 붙였습니다. 기업가치·매출 상당수는 회사 발표나 언론 보도이며 감사된 수치가 아닙니다.</div></footer>
+<script>
+{
+const vals=[["AfterQuery",3200,"$3.2B",25],["Valkai",1500,"~$1.5B",25],["Kernel",600,"$600M",25],["Wafer",220,"$220M",25],["Tasklet",175,"$175M",26],["Spott",100,"$100M+",25],["Casco",100,"$100M",25]];
+const max=3200;
+const col=y=>y===26?"var(--yel)":"var(--teal)";
+document.getElementById("vals").innerHTML=vals.map(([n,v,l,y],i)=>{const w=Math.max(v/max*100,2);const out=w<25;return `<div class="bar"><span>${n}</span><div class="track">${out?`<div style="display:flex;align-items:center;height:100%"><div class="fill" style="width:${w}%;background:${i<1?"var(--blue)":col(y)};min-width:4px"></div><span style="margin-left:8px;font-size:13px;font-weight:600">${l}</span></div>`:`<div class="fill" style="width:${w}%;background:${i<1?"var(--teal)":col(y)}">${l}</div>`}</div></div>`}).join("");
+const shift=[["B2B 비중",65,52,"%"],["산업·하드웨어 비중",9,23,"%"],["소비자 비중",6,8,"%"]];
+document.getElementById("shift").innerHTML=shift.map(([n,a,b,u])=>`<div class="row"><b>${n}</b><div class="pair"><span>2025</span><div class="track"><div class="fill" style="width:${a}%;background:var(--blue);color:#fff">${a}${u}</div></div></div><div class="pair"><span>2026</span><div class="track"><div class="fill" style="width:${b}%;background:${b>a?"var(--red)":"var(--teal)"};color:${b>a?"#fff":"#0b1433"}">${b}${u}</div></div></div></div>`).join("");
+}
+</script>
+</body>
+</html>

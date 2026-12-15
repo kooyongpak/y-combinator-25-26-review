@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ploy 쉽게 이해하기</title>
+<meta name="claude:search" content="YC X26 기업 Ploy를 쉽게 풀어 쓴 한국어 설명 페이지. Webflow 공동창업자 Bryant Chou가 만든 마케팅 에이전트 플랫폼으로, 자사·경쟁사 사이트와 방문자·광고·CRM 신호를 보고 LLM과 PloyBooks 플레이북이 Web·Grow·Ads 에이전트를 움직여 페이지, 영업 연락, 광고를 만들고 사람 승인 후 게시하는 구조를 한 장의 그림으로 보여 준다. Webflow·HubSpot·Jasper 등과의 차이, 가격, 사업 현황과 리스크도 설명한다. 남색 바탕의 해설서.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;800&family=Red+Hat+Text:wght@400;600&family=Noto+Sans+KR:wght@400;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b1433;--bg2:#111d45;--ink:#eef1fb;--mute:#a9b3d6;--line:#2a3874;--blue:#3b4fd8;--teal:#4fc1c6;--yel:#f7e463;--red:#e8452c}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{word-break:keep-all;margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "Red Hat Text","Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.doc{max-width:880px;margin:0 auto}
+h1,h2,h3{font-family:"Red Hat Display","Noto Sans KR",sans-serif;line-height:1.15}
+h1{font-size:clamp(32px,5vw,50px);font-weight:800;line-height:1.05;margin:0 0 12px}
+.lede{font-size:clamp(17px,1.8vw,20px);color:var(--mute);max-width:66ch;margin:0 0 22px}
+.lede b{color:var(--ink)}
+h2{font-size:clamp(24px,3vw,32px);font-weight:800;margin:0 0 14px}
+h3{font-size:19px;font-weight:800;margin:28px 0 6px;color:var(--yel)}
+section+section{border-top:1px solid var(--line)}
+p{margin:0 0 12px}
+a{color:var(--teal)}
+figure{margin:8px 0 0}
+svg.map{min-width:720px;width:100%;height:auto;display:block;color:var(--ink);font-family:"Noto Sans KR","Red Hat Text",sans-serif}
+figcaption{color:var(--mute);font-size:14.5px;margin-top:12px;max-width:80ch}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:22px}
+.roles div{background:var(--bg2);border-radius:8px;padding:16px}
+.roles b{display:block;font:800 18px "Red Hat Display","Noto Sans KR",sans-serif;margin-bottom:4px}
+.roles span{color:var(--mute);font-size:15px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg2);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;max-width:1240px;margin:0 auto;padding:8px max(5vw,16px)}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px 14px;border-radius:999px;font-size:15px}
+nav a:hover,nav a:focus-visible{background:var(--line);outline:2px solid var(--teal);outline-offset:-2px}
+@media(max-width:900px){nav{position:static}}
+.scroll{overflow-x:auto}
+ol.steps{list-style:none;padding:0;margin:16px 0;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+ol.steps li::before{content:counter(s);width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font:800 16px "Red Hat Display",sans-serif}
+ol.steps b{display:block}
+ol.steps span{color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.5}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--bg2);font-weight:600}
+.tw{border:1px solid var(--line);border-radius:8px;margin:14px 0}
+.ep{display:grid;gap:10px;margin:16px 0}
+.ep div{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:12px;background:var(--bg2);border-radius:8px;padding:12px 14px}
+.ep i{font-style:normal;font-weight:600;color:var(--teal)}
+.ep .r i{color:var(--yel)}
+.score{display:grid;gap:6px;margin:10px 0 4px}
+.score div{display:grid;grid-template-columns:minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:15px}
+.score em{font-style:normal;text-align:right;font-weight:600}
+.ok{color:var(--teal)}.no{color:var(--red)}
+.note{font-size:14px;color:var(--mute)}
+.tag{font-size:13px;color:var(--mute);white-space:nowrap}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:14px 0}
+.cmp div{border:1px solid var(--line);border-radius:8px;padding:14px}
+.cmp b{display:block;margin-bottom:4px}
+.cmp span{color:var(--mute);font-size:15px}
+footer{color:var(--mute);font-size:14px}
+footer a{color:var(--teal)}
+@media(max-width:600px){table{font-size:13.5px}.ep div{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Ploy 쉽게 이해하기</h1>
+<p class="lede">Ploy(YC X26)는 <b>회사 웹사이트를 중심으로, 마케팅팀이 하던 일을 AI 에이전트가 대신 돌리는 플랫폼</b>입니다. 페이지 만들기, 방문자 중 살 만한 회사 찾기, 광고 만들고 집행하기를 하나의 시스템이 맡습니다. 만든 사람은 <b>Webflow 공동창업자이자 전 CTO인 Bryant Chou</b>입니다. 사람이 직접 사이트를 만드는 도구를 만들던 사람이, 이번에는 <b>에이전트가 사이트를 운영하는</b> 제품을 내놓았습니다.</p>
+<figure>
+<div class="scroll">
+<svg class="map" viewBox="0 0 1000 600" role="img" aria-label="자사 사이트, 경쟁사 사이트, 방문자 행동, 광고 성과, CRM 같은 신호를 Ploy가 감시한다. LLM이 PloyBooks 플레이북에 따라 Web, Grow, Ads 에이전트를 움직이고, 결과는 승인 대기열에 쌓였다가 사람이 승인하면 웹사이트 페이지, 영업 연락과 CRM, 광고로 게시·집행된다. 그 성과가 다시 신호로 돌아온다">
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+<marker id="ay" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f7e463"/></marker>
+</defs>
+<g font-size="13" fill="currentColor">
+<text x="110" y="40" text-anchor="middle" font-size="15" font-weight="800">신호 (보는 것)</text>
+<rect x="20" y="55" width="180" height="275" rx="10" fill="none" stroke="currentColor" stroke-opacity=".35"/>
+<rect x="32" y="66" width="156" height="44" rx="6" fill="#111d45"/><text x="110" y="93" text-anchor="middle">자사 사이트 · 콘텐츠</text>
+<rect x="32" y="118" width="156" height="44" rx="6" fill="#111d45"/><text x="110" y="145" text-anchor="middle">경쟁사 사이트</text>
+<rect x="32" y="170" width="156" height="44" rx="6" fill="#111d45"/><text x="110" y="197" text-anchor="middle">방문자 행동 · 회사</text>
+<rect x="32" y="222" width="156" height="44" rx="6" fill="#111d45"/><text x="110" y="249" text-anchor="middle">광고 성과</text>
+<rect x="32" y="274" width="156" height="44" rx="6" fill="#111d45"/><text x="110" y="301" text-anchor="middle">CRM 거래 단계</text>
+<rect x="20" y="410" width="180" height="100" rx="8" fill="#111d45" stroke="currentColor" stroke-opacity=".35"/>
+<text x="110" y="442" text-anchor="middle" font-size="15" font-weight="800">마케터 · 창업자</text>
+<text x="110" y="466" text-anchor="middle" fill="#a9b3d6">아침에 보고서 확인</text>
+<text x="110" y="486" text-anchor="middle" fill="#a9b3d6">골라서 승인 · 말로 지시</text>
+
+<rect x="240" y="20" width="450" height="540" rx="12" fill="none" stroke="#4fc1c6" stroke-width="2"/>
+<text x="465" y="45" text-anchor="middle" font-size="16" font-weight="800" fill="#4fc1c6">Ploy</text>
+<rect x="260" y="60" width="410" height="70" rx="8" fill="#f7e463"/>
+<text x="465" y="90" text-anchor="middle" font-size="17" font-weight="800" fill="#0b1433">LLM (모델 비공개)</text>
+<text x="465" y="114" text-anchor="middle" fill="#0b1433">문구 작성 · 판단 · 페이지와 광고 소재 생성</text>
+<line x1="465" y1="130" x2="465" y2="163" stroke="currentColor" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<rect x="260" y="165" width="410" height="64" rx="8" fill="#3b4fd8"/>
+<text x="465" y="192" text-anchor="middle" font-size="15" font-weight="800" fill="#ffffff">PloyBooks (성장 전략 플레이북)</text>
+<text x="465" y="214" text-anchor="middle" fill="#dfe4ff">일정 · 이벤트 · Ploy 판단으로 실행 · 직접 작성 가능</text>
+<rect x="260" y="262" width="130" height="96" rx="8" fill="#111d45" stroke="#4fc1c6" stroke-width="1.5"/>
+<text x="325" y="290" text-anchor="middle" font-size="15" font-weight="800">Web</text>
+<text x="325" y="314" text-anchor="middle" fill="#a9b3d6">페이지 생성·수정</text>
+<text x="325" y="334" text-anchor="middle" fill="#a9b3d6">SEO · 스키마</text>
+<rect x="400" y="262" width="130" height="96" rx="8" fill="#111d45" stroke="#4fc1c6" stroke-width="1.5"/>
+<text x="465" y="290" text-anchor="middle" font-size="15" font-weight="800">Grow</text>
+<text x="465" y="314" text-anchor="middle" fill="#a9b3d6">방문 회사 식별</text>
+<text x="465" y="334" text-anchor="middle" fill="#a9b3d6">의도 점수 · 연락</text>
+<rect x="540" y="262" width="130" height="96" rx="8" fill="#111d45" stroke="#4fc1c6" stroke-width="1.5"/>
+<text x="605" y="290" text-anchor="middle" font-size="15" font-weight="800">Ads</text>
+<text x="605" y="314" text-anchor="middle" fill="#a9b3d6">광고 소재 생성</text>
+<text x="605" y="334" text-anchor="middle" fill="#a9b3d6">Meta 집행 · 성과 추적</text>
+<text x="465" y="252" text-anchor="middle" font-size="12" fill="#4fc1c6">전문 에이전트</text>
+<line x1="325" y1="229" x2="325" y2="260" stroke="#f7e463" stroke-width="2" marker-end="url(#ay)"/>
+<line x1="465" y1="229" x2="465" y2="240" stroke="#f7e463" stroke-width="2"/>
+<line x1="605" y1="229" x2="605" y2="260" stroke="#f7e463" stroke-width="2" marker-end="url(#ay)"/>
+<rect x="260" y="390" width="410" height="66" rx="8" fill="#111d45" stroke="#e8452c" stroke-width="1.5"/>
+<text x="465" y="418" text-anchor="middle" font-size="15" font-weight="800">승인 대기열</text>
+<text x="465" y="441" text-anchor="middle" fill="#a9b3d6">밤사이 한 일을 보고 → 사람이 골라 반영</text>
+<line x1="325" y1="358" x2="325" y2="388" stroke="currentColor" marker-end="url(#ar)"/>
+<line x1="465" y1="358" x2="465" y2="388" stroke="currentColor" marker-end="url(#ar)"/>
+<line x1="605" y1="358" x2="605" y2="388" stroke="currentColor" marker-end="url(#ar)"/>
+<rect x="260" y="480" width="410" height="60" rx="8" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-dasharray="5 4"/>
+<text x="465" y="505" text-anchor="middle" font-size="14" font-weight="800">공통 바탕: 디자인 시스템 · 브랜드 규칙</text>
+<text x="465" y="526" text-anchor="middle" fill="#a9b3d6">기존 사이트를 1분 남짓에 읽어 자동 추출</text>
+
+<line x1="200" y1="195" x2="258" y2="195" stroke="#f7e463" stroke-width="2" marker-end="url(#ay)"/><text x="229" y="187" text-anchor="middle" font-size="12" fill="#f7e463">감시</text>
+<line x1="258" y1="415" x2="202" y2="445" stroke="currentColor" marker-end="url(#ar)"/><text x="222" y="412" text-anchor="middle" font-size="12">보고</text>
+<line x1="202" y1="478" x2="258" y2="440" stroke="currentColor" marker-end="url(#ar)"/><text x="232" y="492" text-anchor="middle" font-size="12">승인</text>
+
+<text x="855" y="40" text-anchor="middle" font-size="15" font-weight="800">결과물 (하는 것)</text>
+<rect x="730" y="60" width="250" height="90" rx="8" fill="#111d45" stroke="currentColor" stroke-opacity=".35"/>
+<text x="855" y="92" text-anchor="middle" font-size="15" font-weight="800">웹사이트 페이지</text>
+<text x="855" y="116" text-anchor="middle" fill="#a9b3d6">기업별 맞춤 랜딩(ABM)</text>
+<text x="855" y="136" text-anchor="middle" fill="#a9b3d6">대량 SEO 페이지</text>
+<rect x="730" y="180" width="250" height="80" rx="8" fill="#111d45" stroke="currentColor" stroke-opacity=".35"/>
+<text x="855" y="212" text-anchor="middle" font-size="15" font-weight="800">영업 연락 · CRM</text>
+<text x="855" y="236" text-anchor="middle" fill="#a9b3d6">HubSpot · Salesforce 동기화</text>
+<rect x="730" y="290" width="250" height="80" rx="8" fill="#111d45" stroke="currentColor" stroke-opacity=".35"/>
+<text x="855" y="322" text-anchor="middle" font-size="15" font-weight="800">광고</text>
+<text x="855" y="346" text-anchor="middle" fill="#a9b3d6">Meta 캠페인 · 소재 다수</text>
+<polyline points="670,423 705,423 705,105" fill="none" stroke="currentColor" stroke-width="2"/>
+<line x1="705" y1="105" x2="728" y2="105" stroke="currentColor" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="705" y1="220" x2="728" y2="220" stroke="currentColor" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="705" y1="330" x2="728" y2="330" stroke="currentColor" stroke-width="2" marker-end="url(#ar)"/>
+<text x="715" y="400" font-size="12">승인 후</text><text x="715" y="416" font-size="12">게시 · 집행</text>
+<polyline points="855,370 855,580 220,580 220,300 204,300" fill="none" stroke="#4fc1c6" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+<text x="855" y="574" text-anchor="end" font-size="12" fill="#4fc1c6" dx="-8">성과가 다시 신호로 (반복 개선)</text>
+</g>
+</svg>
+</div>
+<figcaption>전체 그림. Ploy는 자사·경쟁사 사이트, 방문자, 광고 성과, CRM을 <b>신호</b>로 계속 봅니다. <b>LLM</b>이 <b>PloyBooks</b>(미리 만든 성장 전략)에 따라 Web·Grow·Ads <b>전문 에이전트</b>를 움직이고, 결과는 <b>승인 대기열</b>에 쌓입니다. 사람이 아침에 보고서를 보고 고른 것만 사이트·CRM·광고에 반영됩니다. 그 성과가 다시 신호가 되어 다음 작업을 바꿉니다. 노란 선이 에이전트의 작업 경로입니다.</figcaption>
+</figure>
+<div class="roles">
+<div><b>Ploy Web</b><span>기존 사이트를 읽어 디자인 규칙을 뽑고, 새 페이지를 만들고 고칩니다. 검색 노출용 구조(스키마·사이트맵)도 자동으로 붙입니다.</span></div>
+<div><b>Ploy Grow</b><span>사이트에 들른 회사를 알아내고, 살 가능성을 점수로 매겨, 영업 연락과 CRM 등록까지 이어 줍니다.</span></div>
+<div><b>Ploy Ads</b><span>광고 소재를 대량으로 만들고 Meta에 집행하며, 광고 노출부터 계약까지 어떤 광고가 효과 있었는지 추적합니다.</span></div>
+</div>
+</div></header>
+
+<nav aria-label="섹션"><div class="scroll">
+<a href="#why">왜 필요한가</a><a href="#cmp">기존 도구와 차이</a><a href="#mod">세 가지 제품</a><a href="#ads">Ploy Ads 자세히</a><a href="#tech">작동 방식</a><a href="#flow">하루 예시</a><a href="#price">가격·고객</a><a href="#biz">사업·리스크</a>
+</div></nav>
+
+<section id="why" class="band"><div class="doc">
+<h2>왜 필요한가: 마케팅은 도구도 사람도 너무 많다</h2>
+<p>작은 B2B 회사가 마케팅을 하려면 보통 이런 사람과 도구가 필요합니다.</p>
+<ul>
+<li><b>웹사이트:</b> Webflow·Framer로 페이지를 만드는 디자이너와 웹 담당자</li>
+<li><b>콘텐츠·SEO:</b> 글을 쓰고 검색 순위를 관리하는 콘텐츠 마케터</li>
+<li><b>광고:</b> 소재를 만들고 예산을 조정하는 퍼포먼스 마케터</li>
+<li><b>영업 연결:</b> 어떤 회사가 사이트에 왔는지 보고 연락하는 SDR, 그리고 HubSpot 같은 CRM</li>
+</ul>
+<p>각 일이 다른 사람, 다른 도구에 흩어져 있어서 <b>"광고를 바꿨더니 어떤 페이지에서 어떤 회사가 들어와 계약까지 갔는지"</b>를 한눈에 보기 어렵고, 고치는 데 며칠씩 걸립니다. Ploy는 이 일들을 <b>웹사이트를 중심에 둔 하나의 에이전트 시스템</b>으로 묶어, 처음 마케팅 인력을 뽑는 대신 쓰게 하겠다는 회사입니다. <span class="tag">회사 발표</span></p>
+</div></section>
+
+<section id="cmp" class="band"><div class="doc">
+<h2>기존 도구와 무엇이 다른가</h2>
+<div class="tw scroll"><table>
+<thead><tr><th>분야</th><th>기존 도구</th><th>기존 방식</th><th>Ploy</th></tr></thead>
+<tbody>
+<tr><td>사이트 제작</td><td>Webflow, Framer</td><td>사람이 화면에서 직접 디자인 (AI는 보조)</td><td>에이전트가 페이지를 만들고 고침, 사람은 승인</td></tr>
+<tr><td>마케팅 자동화·CRM</td><td>HubSpot</td><td>운영자가 규칙과 캠페인을 설정</td><td>방문 신호를 보고 에이전트가 연락과 CRM 등록</td></tr>
+<tr><td>콘텐츠 생성</td><td>Jasper, Copy.ai</td><td>글만 써 줌, 게시·측정은 별도</td><td>쓰고, 사이트에 올리고, 성과까지 봄</td></tr>
+<tr><td>방문 회사 식별·개인화</td><td>Clearbit 계열, Mutiny</td><td>식별·개인화만 담당</td><td>식별 결과로 맞춤 페이지와 연락까지 연결</td></tr>
+<tr><td>광고</td><td>광고 대행사, 소재 생성 도구</td><td>소재 제작과 집행이 분리</td><td>소재 생성 · 집행 · 계약까지 귀속을 한곳에서</td></tr>
+</tbody></table></div>
+<p class="note">비교는 공개 제품 설명을 바탕으로 한 정리입니다 <span class="tag">분석</span>.</p>
+<p>쉽게 말해 기존 방식은 <b>전문가 여럿이 각자 도구를 들고 릴레이</b>하는 것이고, Ploy는 <b>한 팀처럼 움직이는 에이전트들에게 일을 맡기고 사람은 결재만</b> 하는 것입니다. Webflow를 만든 사람이 사이트 제작부터 성과 측정까지 직접 묶었다는 점이 차별점입니다. 사이트를 Ploy가 직접 만들고 관리하므로, 다른 도구처럼 남의 사이트 위에 덧붙이는 것보다 바꿀 수 있는 범위가 넓습니다 <span class="tag">추론</span>.</p>
+</div></section>
+
+<section id="mod" class="band"><div class="doc">
+<h2>세 가지 제품을 하나씩</h2>
+<h3>Ploy Web: 사이트를 만들고 고치는 에이전트</h3>
+<ul>
+<li>기존 회사 사이트 주소를 넣으면 <b>1분 남짓</b>(자료에 따라 약 60초 또는 75초) 만에 페이지를 읽어 들이고, 색·글꼴·컴포넌트 같은 <b>디자인 시스템</b>을 뽑아냅니다. 이후 만드는 모든 페이지가 이 규칙을 따릅니다. <span class="tag">2차</span></li>
+<li>새 랜딩 페이지, 비교 페이지, 블로그 글을 만들고, 검색엔진이 읽는 <b>스키마 마크업과 사이트맵</b>을 자동으로 붙입니다.</li>
+<li>쓰임새 예: Hex는 특정 기업을 겨냥한 맞춤 페이지(ABM)에, Clay는 검색어별로 대량으로 찍어 내는 SEO 페이지에 씁니다. <span class="tag">회사 발표</span></li>
+</ul>
+<h3>Ploy Grow: 방문자를 영업 기회로</h3>
+<ul>
+<li>사이트에 들른 방문자가 <b>어느 회사 사람인지</b> 알아냅니다. 업계에서는 보통 IP 주소를 회사와 대조하는 방식을 씁니다 <span class="tag">추론</span>.</li>
+<li>어떤 페이지를 얼마나 봤는지로 <b>구매 의도 점수</b>를 매기고, 높은 회사에는 연락(아웃리치)을 하거나 영업팀에 넘기며 CRM에 기록합니다.</li>
+</ul>
+<h3>Ploy Ads: 광고를 만들고 끝까지 추적</h3>
+<ul>
+<li>광고 소재(이미지·문구)를 <b>대량으로</b> 만들고 Meta 캠페인을 관리합니다.</li>
+<li>광고 노출 → 클릭 → 페이지 방문 → 영업 기회 → 계약까지 이어서 추적합니다(풀퍼널 귀속). 그래서 "어떤 광고가 실제 계약을 만들었는지"를 보고 예산을 옮길 수 있습니다.</li>
+</ul>
+<p class="note">Ploy Ads가 구체적으로 무엇을 하는지는 바로 아래 섹션에서 자세히 설명합니다.</p>
+</div></section>
+
+<section id="ads" class="band"><div class="doc">
+<h2>Ploy Ads 자세히: 광고 업무의 한 바퀴를 묶는다</h2>
+<p>Ploy Ads를 한 문장으로 말하면, 광고 담당자가 하던 <b>"광고 만들기 → 연결 페이지 만들기 → 집행 → 계약까지 효과 추적 → 잘된 광고 늘리기"</b>를 한 시스템으로 묶어 자동화하는 제품입니다. 공개 자료가 적어서 아래에서는 <span class="tag">Ploy 발표</span>와 업계의 <span class="tag">일반 방식</span>, 그리고 <span class="tag">추론</span>을 나누어 표시했습니다.</p>
+<h3>지금 광고 담당자는 이렇게 일한다</h3>
+<ol class="steps">
+<li><div><b>소재 제작</b><span>광고 이미지와 문구를 여러 버전 만듭니다. 보통 디자이너에게 요청합니다.</span></div></li>
+<li><div><b>랜딩 페이지</b><span>광고를 누르면 도착할 페이지를 만듭니다. 보통 웹 담당자에게 요청합니다.</span></div></li>
+<li><div><b>집행</b><span>Meta 광고 관리자에 올리고 예산을 정합니다.</span></div></li>
+<li><div><b>효과 확인</b><span>Meta는 클릭과 신청서 제출까지만 압니다. 그 신청자가 실제로 계약했는지는 CRM에 있어서 따로 맞춰 봐야 합니다.</span></div></li>
+<li><div><b>조정</b><span>잘된 광고는 늘리고 안 된 광고는 끕니다. 이 한 바퀴에 몇 주가 걸립니다.</span></div></li>
+</ol>
+<h3>Ploy Ads가 하는 5가지</h3>
+<div class="tw scroll"><table>
+<thead><tr><th>단계</th><th>하는 일</th><th>근거</th></tr></thead>
+<tbody>
+<tr><td>① 소재 대량 생성</td><td>이미지·문구 조합을 한꺼번에 많이 만듭니다. Ploy Web이 뽑아 둔 디자인 시스템(색·글꼴·로고)을 써서 브랜드 톤을 맞춥니다.</td><td><span class="tag">Ploy 발표</span> · 디자인 시스템 활용은 <span class="tag">추론</span></td></tr>
+<tr><td>② 광고마다 전용 랜딩 페이지</td><td>소재와 문구 버전마다 맞춤 페이지를 하나씩 붙입니다. TNT Growth는 이렇게 해서 고객사 전환율이 오르고 외주 웹 개발자가 필요 없어졌다고 밝혔습니다.</td><td><span class="tag">고객 사례</span></td></tr>
+<tr><td>③ Meta 캠페인 집행</td><td>만든 소재를 Meta에 올리고 캠페인을 관리합니다. 예산 자동 조정 여부와 Google·LinkedIn 지원은 공개되지 않았습니다.</td><td><span class="tag">Ploy 발표</span></td></tr>
+<tr><td>④ 노출부터 계약까지 추적</td><td>광고 → 클릭 → 방문 → 신청 → 영업 기회 → 계약을 광고 단위로 잇습니다.</td><td><span class="tag">Ploy 발표</span> · 구현 방식은 비공개</td></tr>
+<tr><td>⑤ 잘된 광고 기준으로 재생성</td><td>계약으로 이어진 광고의 메시지로 새 소재와 페이지를 만들고, 안 된 광고는 줄이자고 제안합니다.</td><td><span class="tag">추론</span></td></tr>
+</tbody></table></div>
+<h3>② 전용 랜딩 페이지가 핵심인 이유</h3>
+<p>광고에서 "보안 감사 준비 시간 40% 단축"을 보고 눌렀는데 일반 홈페이지가 나오면 사람들은 바로 떠납니다. <b>광고 문구와 페이지 첫 문장이 맞아야</b> 신청이 늘어납니다. 그래서 광고를 10개 만들면 페이지도 10개가 필요한데, 사람이 하면 이게 병목입니다. AdCreative·Creatify 같은 소재 생성 도구는 광고만 만듭니다. Ploy는 <b>사이트 빌더를 겸하기 때문에</b> 광고와 페이지를 같이 찍어 낼 수 있습니다.</p>
+<h3>④ 계약까지 추적하는 일반적인 방법</h3>
+<ol class="steps">
+<li><div><b>꼬리표</b><span>광고 링크에 추적 꼬리표(UTM, 클릭 ID)를 붙입니다.</span></div></li>
+<li><div><b>숨은 칸</b><span>랜딩 페이지 신청서가 그 꼬리표를 보이지 않는 칸에 함께 담아 보냅니다.</span></div></li>
+<li><div><b>CRM 기록</b><span>HubSpot·Salesforce의 리드에 "어느 광고, 어느 페이지에서 왔는지"가 남습니다.</span></div></li>
+<li><div><b>거꾸로 집계</b><span>몇 주 뒤 계약이 성사되면 그 매출을 광고 단위로 되돌려 집계하고, 필요하면 Meta에도 "이 광고가 계약을 만들었다"고 알려 줍니다(오프라인 전환).</span></div></li>
+</ol>
+<p class="note">위는 업계의 일반 방식입니다 <span class="tag">일반 방식</span>. Ploy는 페이지와 CRM 동기화를 직접 하므로 이 연결을 사람이 따로 만들 필요가 없다는 것이 장점으로 보입니다 <span class="tag">추론</span>. Ploy가 실제로 이렇게 구현했는지는 공개되지 않았습니다.</p>
+<h3>왜 B2B에서 "계약 기준"이 중요한가</h3>
+<p>Meta 자체 자동화(Advantage+)도 소재를 섞어 가며 성과를 최적화합니다. 하지만 Meta가 아는 목표는 보통 <b>신청서 제출</b>까지입니다. B2B에서는 신청은 많아도 학생·구직자·경쟁사가 섞여 계약은 0건인 광고가 흔합니다. 진짜 효과는 CRM의 계약 데이터로만 알 수 있습니다. <b>사이트·광고·CRM을 한 시스템이 쥐고 있다</b>는 것이 Ploy Ads의 논리입니다.</p>
+<h3>2주 예시</h3>
+<p>이해를 돕기 위한 <b>가상의 예시</b>입니다.</p>
+<div class="ep">
+<div><i>1일차</i><span>Ads가 소재 12개와 전용 페이지 12개를 생성 → 마케터가 8개 승인 → Meta 집행.</span></div>
+<div><i>7일차</i><span>신청서는 C 광고가 가장 많음. Meta 기준으로는 C가 1등.</span></div>
+<div><i>14일차</i><span>CRM을 보니 C 광고 신청자는 대부분 학생이라 계약 0건. 계약 2건은 모두 F 광고("보안 감사 대응" 메시지)에서 나옴.</span></div>
+<div class="r"><i>다음 바퀴</i><span>Ploy가 C 예산 축소를 제안하고, F의 메시지로 새 소재 6개와 페이지 6개를 만들어 승인 대기열에 올림.</span></div>
+</div>
+<h3>아직 모르는 것</h3>
+<ul>
+<li>쓰는 LLM과 이미지 생성 모델</li>
+<li>Meta 외 광고 채널(Google, LinkedIn) 지원 여부</li>
+<li>예산을 자동으로 바꾸는지, 사람 승인이 필요한지</li>
+<li>계약 귀속을 실제로 어떻게 계산하는지</li>
+<li>TNT Growth 사례 외의 성과 개선 수치</li>
+</ul>
+</div></section>
+
+<section id="tech" class="band"><div class="doc">
+<h2>작동 방식</h2>
+<h3>1. PloyBooks: 전략을 담은 플레이북</h3>
+<p>에이전트는 아무렇게나 움직이지 않고 <b>PloyBooks</b>라는 미리 만든 성장 전략을 따릅니다. 예를 들면 "경쟁사가 가격을 바꾸면 비교 페이지를 갱신한다", "목표 회사가 방문하면 그 회사용 페이지를 만들고 연락한다" 같은 것입니다. 실행 시점은 세 가지입니다. <b>정해진 일정</b>, <b>사건 발생</b>(경쟁사 변경, 방문 등), 또는 <b>Ploy가 스스로 판단</b>. 사용자가 직접 플레이북을 쓸 수도 있습니다. <span class="tag">2차</span></p>
+<h3>2. 전문 에이전트 팀</h3>
+<p>하나의 만능 AI가 아니라 Web·Grow·Ads처럼 <b>역할별로 나뉜 에이전트</b>가 일을 나눠 맡습니다. 페이지 디자인, 문구, 캠페인, CRM 동기화를 각각 처리하고 결과를 서로 넘깁니다.</p>
+<h3>3. 사람은 결재자</h3>
+<p>에이전트가 밤사이 한 일을 아침에 보고서로 보여 주고, 사람이 반영할 것을 골라 승인하는 흐름이 소개됐습니다. 다만 리뷰에 따라 "설정 후에는 에이전트가 독립적으로 실행한다"는 설명도 있어, 승인 범위는 설정에 따라 다른 것으로 보입니다. <span class="tag">2차·출처 간 차이</span></p>
+<h3>4. 성과가 다시 입력으로</h3>
+<p>광고 성과, 페이지별 전환, CRM의 거래 단계가 다시 신호가 됩니다. 사람이 대시보드를 보고 다음 실험을 고르던 일을 에이전트가 반복합니다.</p>
+<h3>5. 기업용 기본기</h3>
+<p>출시 시점에 SOC 2 Type II 보안 인증을 갖췄습니다. SSO/SAML은 준비 중으로 표시됐습니다. 쓰는 LLM 모델은 공개되지 않았습니다. <span class="tag">회사 발표·2차</span></p>
+</div></section>
+
+<section id="flow" class="band"><div class="doc">
+<h2>하루는 이렇게 흘러간다</h2>
+<p>아래는 이해를 돕기 위한 <b>가상의 예시</b>입니다.</p>
+<div class="ep">
+<div><i>밤 11시</i><span>Web 에이전트가 경쟁사 가격 페이지가 바뀐 것을 발견 → 비교 페이지 수정안 작성.</span></div>
+<div><i>새벽 2시</i><span>Grow 에이전트가 목표 기업 A사 직원들이 가격 페이지를 세 번 본 것을 포착 → 의도 점수 상승 → A사 전용 랜딩 페이지와 연락 메일 초안 작성.</span></div>
+<div><i>새벽 4시</i><span>Ads 에이전트가 지난주 광고 중 실제 상담으로 이어진 소재를 찾아, 비슷한 소재 10개를 새로 만듦.</span></div>
+<div><i>아침 9시</i><span>마케터가 보고서 확인 → 비교 페이지와 A사 페이지 승인, 메일 문구 한 줄 수정, 광고는 6개만 승인.</span></div>
+<div class="r"><i>그 후</i><span>사이트 게시 · 메일 발송 · HubSpot에 A사 기록 · 광고 집행 → 결과가 다시 다음 밤의 신호로.</span></div>
+</div>
+</div></section>
+
+<section id="price" class="band"><div class="doc">
+<h2>가격과 고객</h2>
+<div class="tw scroll"><table>
+<thead><tr><th>요금제</th><th>월 가격</th><th>비고</th></tr></thead>
+<tbody>
+<tr><td>Free</td><td>$0</td><td>카드 없이 시작, 매일 크레딧 제공</td></tr>
+<tr><td>Starter</td><td>$50</td><td>다른 자료는 $129로 표기</td></tr>
+<tr><td>Pro</td><td>$300</td><td>다른 자료는 Growth $359로 표기</td></tr>
+<tr><td>Enterprise</td><td>문의</td><td>SOC 2 Type II</td></tr>
+</tbody></table></div>
+<p class="note">가격은 2차 자료끼리 다릅니다 <span class="tag">2차·불일치</span>. 월 단위 계약이고 언제든 바꿀 수 있다고 합니다. 최신 내용은 ploy.ai/pricing에서 확인하세요.</p>
+<ul>
+<li><b>스타트업:</b> Hex(기업 맞춤 페이지), Clay(대량 SEO 페이지) <span class="tag">회사 발표</span></li>
+<li><b>대행사:</b> Tonik, TNT Growth. TNT는 50곳이 넘는 고객사의 페이지를 Ploy로 만든다고 알려졌습니다. 대행사는 "한 사람이 여러 고객사를 관리"할 수 있어 초기 핵심 사용자층입니다. <span class="tag">2차</span></li>
+</ul>
+</div></section>
+
+<section id="biz" class="band"><div class="doc">
+<h2>사업 현황과 리스크</h2>
+<div class="tw scroll"><table>
+<thead><tr><th>항목</th><th>내용</th></tr></thead>
+<tbody>
+<tr><td>창업자</td><td>Bryant Chou 단독 창업. Webflow 공동창업자이자 전 CTO로, Webflow의 CMS와 호스팅을 만든 사람</td></tr>
+<tr><td>투자</td><td>$27M 시드 (First Round Capital·YC 공동 리드, Lenny Rachitsky·Sherwin Wu 등 엔젤), 2026-06 <span class="tag">검증</span></td></tr>
+<tr><td>출시</td><td>2026-06-17 공개 출시, 바로 일반 사용 가능 <span class="tag">회사 발표</span></td></tr>
+<tr><td>인원</td><td>약 14명 (디렉터리 추정 11–50명) <span class="tag">2차</span></td></tr>
+<tr><td>배치</td><td>X26 (일부 보도는 P26. 둘 다 봄 배치를 뜻함)</td></tr>
+<tr><td>경쟁</td><td>Webflow·Framer의 AI 기능, HubSpot의 AI 에이전트, Jasper, 개인화·방문자 식별 도구, 마케팅 대행사</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>큰 회사의 반격:</b> HubSpot, Webflow, Framer도 AI 에이전트를 빠르게 붙이고 있습니다. 이미 고객의 사이트와 CRM을 가진 쪽이 유리할 수 있습니다.</li>
+<li><b>사이트 이전 부담:</b> 모든 기능을 쓰려면 사이트 운영을 Ploy로 옮겨야 할 가능성이 큽니다. 이미 Webflow나 자체 개발 사이트를 쓰는 회사에는 큰 결정입니다 <span class="tag">추론</span>.</li>
+<li><b>품질과 브랜드:</b> 에이전트가 대량으로 만든 페이지와 광고가 브랜드 톤을 해치거나, 검색엔진에서 저품질 대량 페이지로 취급될 위험이 있습니다.</li>
+<li><b>방문자 식별과 개인정보:</b> 방문 회사 식별과 자동 연락은 지역별 개인정보 규제(GDPR 등)와 충돌할 수 있습니다.</li>
+<li><b>검증 부족:</b> 매출, 고객 수, 성과 개선 수치는 공개되지 않았습니다. 리뷰 사이트 G2에도 출시 직후 리뷰가 없었습니다.</li>
+</ul>
+</div></section>
+
+<footer class="band"><div class="doc">
+<p>작성일 2026-12-15. "YC AI 기업 Top40 2025–2026" 보고서의 Ploy(2026 3위) 보충 자료입니다.</p>
+<p>출처: <a href="https://ploy.ai/blog/ploy-raises-27m">Ploy 블로그 – 투자 발표</a> · <a href="https://www.ycombinator.com/companies/ploy">YC</a> · <a href="https://finance.yahoo.com/small-business/articles/ploy-raises-27m-turn-companys-141900716.html">Yahoo Finance 보도자료</a> · <a href="https://www.techtimes.com/articles/319406/20260630/webflows-bryant-chou-bets-ai-favors-40-year-old-founder-ploy-raises-27-million.htm">TechTimes</a> · <a href="https://www.finsmes.com/2026/06/ploy-raises-27m-in-seed-funding.html">FinSMEs</a> · <a href="https://www.thesaasnews.com/news/ploy-raises-27m-seed/">The SaaS News</a> · <a href="https://www.lhc.media/en/media/ai-watch/ploy-raises-27-million-to-automate-website-and-marketing">LHC</a> · <a href="https://blog.automatedsalesmachine.com/ploy-raises-27m-marketing-platform/">The Conversion Feed</a> · <a href="https://theaiagentindex.com/agents/ploy">AI Agent Index</a> · <a href="https://www.everydev.ai/tools/ploy">EveryDev</a> · <a href="https://toolradar.com/compare/ploy-ai-vs-robynn-ai">Toolradar</a> · <a href="https://www.capterra.com/p/10015898/Ploy/">Capterra</a> · <a href="https://simplify.jobs/c/Ploy">Simplify</a> · <a href="https://www.hunted.space/product/ploy-ai">Product Hunt (TNT Growth 사례)</a> · <a href="https://topaiagent.ai/ai-directory/ploy/">TopAIAgent</a> · <a href="https://moge.ai/product/ploy">Moge</a> · 일반 방식 참고: <a href="https://saashero.net/strategy/enterprise-b2b-saas-ad-metrics/">SaaS Hero</a> · <a href="https://www.claravine.com/blog/ad-variant-tracking/">Claravine</a> · <a href="https://shhots.ai/blog/meta-attribution-settings/">Meta 귀속 설정</a></p>
+</div></footer>
+</body>
+</html>
